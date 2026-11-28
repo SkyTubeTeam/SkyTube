@@ -7,18 +7,17 @@ apply plugin: "de.mannodermaus.android-junit5"
 apply plugin: 'checkstyle'
 
 android {
-    compileSdkVersion 34
-    buildToolsVersion '34.0.0'
-    namespace 'free.rm.skytube'
+    compileSdk = 34
+    namespace = 'free.rm.skytube'
 
     defaultConfig {
-        applicationId "free.rm.skytube"
-        minSdkVersion 19
+        applicationId = "free.rm.skytube"
+        minSdk = 19
         //noinspection ExpiredTargetSdkVersion
-        targetSdkVersion 28
+        targetSdk = 28
 
-        versionName "3.004"
-        versionCode 64
+        versionName = "3.004"
+        versionCode = 64
 
         // Third party devs:  pls be ethical and change the below keys
         buildConfigField 'String', 'YOUTUBE_API_KEYS_DEBUG', '""'
@@ -28,60 +27,55 @@ android {
         buildConfigField 'String', 'SKYTUBE_ISSUES_URL', '"https://github.com/SkyTubeTeam/SkyTube/issues/new/choose"'
         buildConfigField 'String', 'SKYTUBE_UPDATES_URL', '"https://api.github.com/repos/SkyTubeTeam/SkyTube/releases/latest"'
         buildConfigField 'long', 'BUILD_TIME', String.valueOf(System.currentTimeMillis()) + 'L'
-        vectorDrawables.useSupportLibrary true
-        multiDexEnabled true    // as we have over 65536 lines of code...
+        vectorDrawables.useSupportLibrary = true
+        multiDexEnabled = true    // as we have over 65536 lines of code...
     }
     buildTypes {
         release {
-            minifyEnabled true
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            minifyEnabled = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             buildConfigField "String", "CHROMECAST_APP_ID", "\"39E8D587\""
         }
         debug {
-            minifyEnabled false
+            minifyEnabled = false
             buildConfigField "String", "CHROMECAST_APP_ID", "\"29A66E17\"" // dev
         }
         snapshot {
             initWith debug
-            applicationIdSuffix ".snapshot"
+            applicationIdSuffix = ".snapshot"
             resValue "string", "app_name", "SkyTube Snapshot"
         }
     }
-    flavorDimensions "skytube"
+    flavorDimensions = ["skytube"]
     productFlavors {
         // 100% Open-Source Edition
         oss {
-            applicationIdSuffix ".oss"
+            applicationIdSuffix = ".oss"
             resValue "string", "app_name", "SkyTube"
             resValue "string", "app_flavor", "OSS"
-            dimension "skytube"
+            dimension = "skytube"
             buildConfigField 'String[]', 'YOUTUBE_API_KEYS', '{}'
         }
         // 99% Open-source edition:  uses the YouTube Player Jar [i.e. proprietary module - optional usage]
         extra {
-            applicationIdSuffix ".extra"
+            applicationIdSuffix = ".extra"
             resValue "string", "app_name", "SkyTube Extra"
             resValue "string", "app_flavor", "Extra"
-            dimension "skytube"
+            dimension = "skytube"
         }
     }
     // Generate APK filenames as follows:  <App Name>-<Flavor><Version>
-    applicationVariants.all { variant ->
-        outputs.all { output ->
-            outputFileName = "${parent.name}-${productFlavors[0].name.capitalize()}-${versionName}.apk"
-        }
-    }
     // Ignore missing translations
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
 
-        coreLibraryDesugaringEnabled true
+        coreLibraryDesugaringEnabled = true
     }
     testOptions {
         unitTests.returnDefaultValues = true
     }
-    packagingOptions {
+    packaging {
         jniLibs {
             excludes += ['META-INF/*']
         }
@@ -90,20 +84,21 @@ android {
         }
     }
     buildFeatures {
-        viewBinding true
-        buildConfig true
+        viewBinding = true
+        buildConfig = true
+        resValues = true
     }
     androidResources {
-        generateLocaleConfig true
+        generateLocaleConfig = true
     }
     lint {
-        abortOnError false
-        checkReleaseBuilds false
+        abortOnError = false
+        checkReleaseBuilds = false
     }
 }
 
 checkstyle {
-    toolVersion = rootProject.checkstyleVersion
+    toolVersion = rootProject.ext.checkstyleVersion
     configFile = rootProject.file('config/checkstyle/checkstyle.xml')
     ignoreFailures = false
     maxWarnings = 0
@@ -132,7 +127,7 @@ configurations {
     }
 }
 dependencies {
-    errorprone "com.google.errorprone:error_prone_core:$errorproneVersion"
+    errorprone "com.google.errorprone:error_prone_core:${rootProject.ext.errorproneVersion}"
 }
 
 tasks.withType(JavaCompile).configureEach { task ->
@@ -154,7 +149,7 @@ dependencies {
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.2'
 
 /** Kotlin **/
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlinVersion"
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:${rootProject.ext.kotlinVersion}"
 
 /** AndroidX **/
     implementation 'androidx.appcompat:appcompat:1.6.1'
@@ -277,24 +272,29 @@ dependencies {
     testImplementation "xpp3:xpp3:1.1.4c"
 }
 
-afterEvaluate {
+tasks.register('fastlaneCheck') {
+    group = "Verification"
+    description = 'Tasks which validates the fastlane requirements'
+    doLast {
+        var buildNumber = android.defaultConfig.versionCode
+        var changelogPath = file("./../fastlane/metadata/android/en-US/changelogs/${buildNumber}.txt")
+        assert changelogPath.exists()
+        assert changelogPath.length() <= 500
+        println("Fastlane check successful for $buildNumber - file exists and smaller than 500 bytes")
+    }
+}
 
-    task fastlaneCheck {
-        group "Verification"
-        description 'Tasks which validates the fastlane requirements'
-        doLast {
-            var buildNumber = android.defaultConfig.versionCode
-            var path = file("./../fastlane/metadata/android/en-US/changelogs/${buildNumber}.txt")
-            assert path.exists()
-            assert path.length() <= 500
-            println("Fastlane check successful for $buildNumber - file exists and smaller than 500 bytes")
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        variant.outputs.each { output ->
+            def flavor = variant.flavorName
+            if (flavor) {
+                output.outputFileName.set("${project.parent.name}-${flavor.capitalize()}-${android.defaultConfig.versionName}.apk")
+            }
+        }
+        tasks.matching { it.name == "assemble${variant.name.capitalize()}" }.configureEach {
+            finalizedBy('fastlaneCheck')
         }
     }
-
-    // Find all tasks whose names end with 'assemble' and make them depend on fastlaneCheck
-    tasks.matching { it.name.toLowerCase().startsWith('assemble') }.all { Task task ->
-        task.finalizedBy(fastlaneCheck)
-    }
-
 }
 

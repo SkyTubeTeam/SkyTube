@@ -12,27 +12,25 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
-    - uses: gradle/actions/wrapper-validation@v3
-
-    - name: set up JDK 17
-      uses: actions/setup-java@v4
+    - name: Set up JDK 17
+      uses: actions/setup-java@v6
       with:
-        java-version: 17
-        distribution: "adopt"
+        java-version: '17'
+        distribution: temurin
 
-    - name: Cache Gradle packages
-      uses: actions/cache@v4
+    - name: Set up Gradle
+      uses: gradle/actions/setup-gradle@v6
       with:
-        path: ~/.gradle/caches
-        key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle') }}
-        restore-keys: ${{ runner.os }}-gradle
+        cache-provider: basic
 
     - name: Setup Keystore
       id: setup_keystore
-      uses: timheuer/base64-to-file@v1.2
+      uses: timheuer/base64-to-file@v2
       with:
         fileName: 'release.keystore'
         encodedString: ${{ secrets.SIGNING_KEY }}
