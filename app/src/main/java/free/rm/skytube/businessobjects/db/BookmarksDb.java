@@ -321,15 +321,15 @@ public class BookmarksDb extends CardEventEmitterDatabase implements OrderableDa
     }
 
     /**
-     * @return all the bookmarked video's id.
+     * @return the ids of bookmarked videos which have been fully watched. The playback status is
+     * joined in SQL, so no unnecessary rows are loaded into memory.
      */
-	public @NonNull Set<VideoId> getAllBookmarkedVideoIds() {
+	public @NonNull Set<VideoId> getWatchedBookmarkedVideoIds() {
 		SkyTubeApp.nonUiThread();
 
-		SQLiteDatabase db = getReadableDatabase();
 		Set<VideoId> results = new HashSet<>();
-		try (Cursor	cursor = db.rawQuery(BookmarksTable.QUERY_ALL_IDS, new String[0] )) {
-			while(cursor.moveToNext()) {
+		try (Cursor cursor = getReadableDatabase().rawQuery(BookmarksTable.QUERY_WATCHED_IDS, new String[0])) {
+			while (cursor.moveToNext()) {
 				String id = cursor.getString(0);
 				results.add(VideoId.create(id));
 			}

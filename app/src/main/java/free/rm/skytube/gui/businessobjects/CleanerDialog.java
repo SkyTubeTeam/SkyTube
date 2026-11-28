@@ -16,7 +16,6 @@ import free.rm.skytube.app.SkyTubeApp;
 import free.rm.skytube.businessobjects.Logger;
 import free.rm.skytube.businessobjects.db.BookmarksDb;
 import free.rm.skytube.businessobjects.db.DownloadedVideosDb;
-import free.rm.skytube.businessobjects.db.PlaybackStatusDb;
 import free.rm.skytube.databinding.DialogCleanDownloadsBinding;
 import free.rm.skytube.gui.activities.MainActivity;
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
@@ -75,9 +74,8 @@ public class CleanerDialog extends SkyTubeMaterialDialog {
      * @param context The Context for executing database actions and showing Toasts
      */
     private Single<Pair<Integer, Long>> cleanWatchedDownloads(@NonNull Context context) {
-        return Single.fromCallable(() -> DownloadedVideosDb.getVideoDownloadsDb().getDownloadedVideosStatuses())
+        return Single.fromCallable(() -> DownloadedVideosDb.getVideoDownloadsDb().getWatchedDownloadedVideosStatuses())
                 .flattenAsFlowable(statuses -> statuses)
-                .filter(status -> PlaybackStatusDb.getPlaybackStatusDb().getVideoWatchedStatus(status.getVideoId().getId()).isFullyWatched())
                 .flatMapSingle(status -> {
                     // We need to save the file sizes...
                     long size = status.getLocalSize();
@@ -96,9 +94,8 @@ public class CleanerDialog extends SkyTubeMaterialDialog {
      * @param context The Context for showing Toasts
      */
     private Single<Pair<Integer, Long>> cleanWatchedBookmarks(@NonNull Context context) {
-        return Single.fromCallable(() -> BookmarksDb.getBookmarksDb().getAllBookmarkedVideoIds())
+        return Single.fromCallable(() -> BookmarksDb.getBookmarksDb().getWatchedBookmarkedVideoIds())
                 .flattenAsFlowable(ids -> ids)
-                .filter(videoId -> PlaybackStatusDb.getPlaybackStatusDb().getVideoWatchedStatus(videoId.getId()).isFullyWatched()) // Filter only watched videos
                 .flatMapSingle(videoId -> BookmarksDb.getBookmarksDb().unbookmarkAsync(videoId))
                 .reduce(0, (counter, dbResult) -> counter + 1)
                 .map(counter -> Pair.create(counter, 0L))

@@ -58,4 +58,16 @@ public class DownloadedVideosDbTest {
         assertTrue(query.sql.contains("LOWER(d.title) LIKE ? ESCAPE '\\'"));
         assertArrayEquals(new String[]{"300", "%foo%"}, query.args);
     }
+
+    @Test
+    void selectsWatchedDownloadsViaSqlJoin() {
+        String sql = DownloadedVideosTable.QUERY_WATCHED_STATUSES;
+
+        assertTrue(sql.contains("JOIN " + PlaybackStatusTable.TABLE_NAME));
+        assertTrue(sql.contains("d." + DownloadedVideosTable.COL_YOUTUBE_VIDEO_ID
+                + " = p." + PlaybackStatusTable.COL_YOUTUBE_VIDEO_ID));
+        assertTrue(sql.contains("p." + PlaybackStatusTable.COL_YOUTUBE_VIDEO_WATCHED + " = 1"));
+        assertTrue(sql.contains("d." + DownloadedVideosTable.COL_FILE_URI));
+        assertTrue(sql.contains("d." + DownloadedVideosTable.COL_AUDIO_FILE_URI));
+    }
 }

@@ -67,6 +67,16 @@ public class BookmarksDbTest {
         assertArrayEquals(new String[]{"15", "60", "%foo%", "20"}, query.args);
     }
 
+    @Test
+    void selectsWatchedBookmarksViaSqlJoin() {
+        String sql = BookmarksTable.QUERY_WATCHED_IDS;
+
+        assertTrue(sql.contains("JOIN " + PlaybackStatusTable.TABLE_NAME));
+        assertTrue(sql.contains("b." + BookmarksTable.COL_YOUTUBE_VIDEO_ID
+                + " = p." + PlaybackStatusTable.COL_YOUTUBE_VIDEO_ID));
+        assertTrue(sql.contains("p." + PlaybackStatusTable.COL_YOUTUBE_VIDEO_WATCHED + " = 1"));
+    }
+
     private static CapturedQuery capture(SQLiteDatabase db) {
         ArgumentCaptor<String> sql = ArgumentCaptor.forClass(String.class);
         //noinspection unchecked
