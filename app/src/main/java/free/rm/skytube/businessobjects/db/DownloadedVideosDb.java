@@ -219,26 +219,23 @@ public class DownloadedVideosDb extends CardEventEmitterDatabase implements Orde
     }
 
     /**
-     * Get the list Statuses of Videos that have been downloaded.
+     * Get the statuses of downloaded videos which have been fully watched. The playback status is
+     * joined in SQL, so only the videos that need cleaning are loaded.
      *
      * @return List of Status
      */
-    public List<Status> getDownloadedVideosStatuses() {
+    public List<Status> getWatchedDownloadedVideosStatuses() {
         SkyTubeApp.nonUiThread();
 
-        try (Cursor cursor = getReadableDatabase().query(
-                DownloadedVideosTable.TABLE_NAME,
-                new String[]{DownloadedVideosTable.COL_YOUTUBE_VIDEO_ID, DownloadedVideosTable.COL_FILE_URI, DownloadedVideosTable.COL_AUDIO_FILE_URI},
-                null,
-                null, null, null, null)) {
+        try (Cursor cursor = getReadableDatabase().rawQuery(DownloadedVideosTable.QUERY_WATCHED_STATUSES, new String[0])) {
             List<Status> statuses = new ArrayList<>();
+            final int idIdx = cursor.getColumnIndexOrThrow(DownloadedVideosTable.COL_YOUTUBE_VIDEO_ID);
+            final int fileUriIdx = cursor.getColumnIndexOrThrow(DownloadedVideosTable.COL_FILE_URI);
+            final int audioUriIdx = cursor.getColumnIndexOrThrow(DownloadedVideosTable.COL_AUDIO_FILE_URI);
 
             while (cursor.moveToNext()) {
-                String id = cursor.getString(cursor.getColumnIndex(DownloadedVideosTable.COL_YOUTUBE_VIDEO_ID));
-                statuses.add(new Status(VideoId.create(id),
-                        getUri(cursor, cursor.getColumnIndex(DownloadedVideosTable.COL_FILE_URI)),
-                        getUri(cursor, cursor.getColumnIndex(DownloadedVideosTable.COL_AUDIO_FILE_URI)),
-                        false));
+                statuses.add(new Status(VideoId.create(cursor.getString(idIdx)),
+                        getUri(cursor, fileUriIdx), getUri(cursor, audioUriIdx), false));
             }
             return statuses;
         }
@@ -254,8 +251,9 @@ public class DownloadedVideosDb extends CardEventEmitterDatabase implements Orde
 
             SBVideoInfo result = null;
             if (cursor.moveToNext()) {
+                var idx = cursor.getColumnIndexOrThrow(DownloadedVideosTable.COL_SB);
                 do {
-                    final byte[] sbBlob = cursor.getBlob(cursor.getColumnIndex(DownloadedVideosTable.COL_SB));
+                    final byte[] sbBlob = cursor.getBlob(idx);
                     if (sbBlob == null) {
                         return null;
                     }
@@ -319,8 +317,7 @@ public class DownloadedVideosDb extends CardEventEmitterDatabase implements Orde
      *
      * @return
      */
-    public @NonNull
-    Single<Status> removeDownload(Context ctx, VideoId videoId) {
+    public @NonNull Single<Status> removeDownload(Context ctx, VideoId videoId) {
         return Single.fromCallable(() -> {
                     SkyTubeApp.nonUiThread();
                     Status status = getVideoFileStatus(videoId);
@@ -394,7 +391,7 @@ public class DownloadedVideosDb extends CardEventEmitterDatabase implements Orde
 
                         boolean isDownloaded = false;
                         if (cursor.moveToNext()) {
-                            String uri = cursor.getString(cursor.getColumnIndex(DownloadedVideosTable.COL_FILE_URI));
+                            String uri = cursor.getString(cursor.getColumnIndexOrThrow(DownloadedVideosTable.COL_FILE_URI));
                             isDownloaded = uri != null;
                         }
                         return isDownloaded;
@@ -559,8 +556,8 @@ public class DownloadedVideosDb extends CardEventEmitterDatabase implements Orde
 
                 if (cursor.moveToNext()) {
                     do {
-                        String videoId = cursor.getString(cursor.getColumnIndex(DownloadedVideosTable.COL_YOUTUBE_VIDEO_ID));
-                        Uri uri = Uri.parse(cursor.getString(cursor.getColumnIndex(DownloadedVideosTable.COL_FILE_URI)));
+                        String videoId = cursor.getString(cursor.getColumnIndexOrThrow(DownloadedVideosTable.COL_YOUTUBE_VIDEO_ID));
+                        Uri uri = Uri.parse(cursor.getString(cursor.getColumnIndexOrThrow(DownloadedVideosTable.COL_FILE_URI)));
                         File file = new File(uri.getPath());
                         if (!file.exists()) {
                             getVideoDownloadsDb().remove(videoId);

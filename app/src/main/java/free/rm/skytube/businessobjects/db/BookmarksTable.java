@@ -37,7 +37,10 @@ public class BookmarksTable {
 
 	static final String COUNT_ALL_BOOKMARKS = String.format("SELECT COUNT(*) FROM %s", BookmarksTable.TABLE_NAME);
 	static final String MAXIMUM_ORDER_QUERY = String.format("SELECT MAX(%s) FROM %s", COL_ORDER, TABLE_NAME);
-	static final String QUERY_ALL_IDS = String.format("SELECT %1$s FROM %2$s", COL_YOUTUBE_VIDEO_ID, TABLE_NAME);
+	static final String QUERY_WATCHED_IDS = String.format(
+			"SELECT b.%1$s FROM %2$s b JOIN %3$s p ON b.%1$s = p.%4$s WHERE p.%5$s = 1",
+			COL_YOUTUBE_VIDEO_ID, TABLE_NAME, PlaybackStatusTable.TABLE_NAME,
+			PlaybackStatusTable.COL_YOUTUBE_VIDEO_ID, PlaybackStatusTable.COL_YOUTUBE_VIDEO_WATCHED);
 	static final String IS_BOOKMARKED_QUERY = String.format("SELECT 1 FROM %s WHERE %s =?", TABLE_NAME, COL_YOUTUBE_VIDEO_ID);
 
 

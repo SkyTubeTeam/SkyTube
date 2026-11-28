@@ -20,6 +20,11 @@ public class DownloadedVideosTable {
 
 	static final String MAXIMUM_ORDER_QUERY = String.format("SELECT MAX(%s) FROM %s", COL_ORDER, TABLE_NAME);
 	static final String COUNT_ALL = String.format("SELECT COUNT(*) FROM %s", TABLE_NAME);
+	static final String QUERY_WATCHED_STATUSES = String.format(
+			"SELECT d.%1$s,d.%2$s,d.%3$s FROM %4$s d JOIN %5$s p ON d.%1$s = p.%6$s WHERE p.%7$s = 1",
+			COL_YOUTUBE_VIDEO_ID, COL_FILE_URI, COL_AUDIO_FILE_URI, TABLE_NAME,
+			PlaybackStatusTable.TABLE_NAME, PlaybackStatusTable.COL_YOUTUBE_VIDEO_ID,
+			PlaybackStatusTable.COL_YOUTUBE_VIDEO_WATCHED);
 
 	private static final String ADD_COLUMN = "ALTER TABLE " + TABLE_NAME + " ADD COLUMN ";
 
