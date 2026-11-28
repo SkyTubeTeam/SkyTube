@@ -39,6 +39,7 @@ import free.rm.skytube.gui.fragments.VideosGridFragment;
 public abstract class BaseVideosGridFragment extends TabFragment implements SwipeRefreshLayout.OnRefreshListener {
 	protected VideoGridAdapter videoGridAdapter;
 	private int updateCount = 0;
+	private boolean pendingFilterRefresh = false;
 
 	public BaseVideosGridFragment() {
 	}
@@ -58,15 +59,43 @@ public abstract class BaseVideosGridFragment extends TabFragment implements Swip
             this.videoGridAdapter = new VideoGridAdapter();
         }
         videoGridAdapter.setContext(context);
-        if (isFragmentSelected()) {
+        if (pendingFilterRefresh) {
+            consumePendingFilterRefresh();
+        } else if (isFragmentSelected()) {
             videoGridAdapter.initializeList();
         }
     }
 
 	@Override
 	public void onRefresh() {
-		videoGridAdapter.refresh(true);
+		refreshVideos();
 		updateCount = PlaybackStatusDb.getPlaybackStatusDb().getUpdateCounter();
+	}
+
+	/**
+	 * Reload the videos from the beginning, e.g. after the feed filters have changed.
+	 */
+	public void refreshVideos() {
+		if (videoGridAdapter != null) {
+			videoGridAdapter.refresh(true);
+		}
+	}
+
+	/**
+	 * Reload the videos from the beginning, replacing any request which is still in flight.
+	 * If the fragment's view is not created yet, remember the refresh and run it as soon as the
+	 * adapter is available, so a filter change is never lost.
+	 */
+	public void refreshVideosWithFilters() {
+		pendingFilterRefresh = true;
+		consumePendingFilterRefresh();
+	}
+
+	private void consumePendingFilterRefresh() {
+		if (pendingFilterRefresh && videoGridAdapter != null) {
+			pendingFilterRefresh = false;
+			videoGridAdapter.refreshWithFilters();
+		}
 	}
 
 	/**
@@ -101,7 +130,9 @@ public abstract class BaseVideosGridFragment extends TabFragment implements Swip
 	@Override
 	public void onFragmentSelected() {
 		super.onFragmentSelected();
-		if (videoGridAdapter != null) {
+		if (pendingFilterRefresh) {
+			consumePendingFilterRefresh();
+		} else if (videoGridAdapter != null) {
 			videoGridAdapter.initializeList();
 		}
 	}

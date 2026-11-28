@@ -10,6 +10,7 @@ import androidx.annotation.Nullable;
 
 import free.rm.skytube.R;
 import free.rm.skytube.app.SkyTubeApp;
+import free.rm.skytube.businessobjects.FeedFilter;
 import free.rm.skytube.businessobjects.VideoCategory;
 import free.rm.skytube.businessobjects.YouTube.POJOs.CardData;
 import free.rm.skytube.businessobjects.YouTube.newpipe.ContentId;
@@ -25,6 +26,7 @@ import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
  */
 public class DownloadedVideosFragment extends OrderableVideosGridFragment implements CardListener {
     private FragmentDownloadsBinding binding;
+    private boolean hasItemsInDb;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -34,9 +36,12 @@ public class DownloadedVideosFragment extends OrderableVideosGridFragment implem
 
     private void initDownloads(final Context context, final OrderableVideoGridAdapter videoGridAdapterParam, final FragmentDownloadsBinding bindingParam) {
         this.binding = bindingParam;
+        videoGridAdapterParam.setVideoGridUpdated((hasItems, videosFilteredOut) ->
+                setupUiAccordingToVideos(hasItems, videosFilteredOut));
         initOrderableVideos(context, videoGridAdapterParam, bindingParam.videosGridview);
+        setupFilterEmptyViewButtons(binding.filterEmptyView);
         DownloadedVideosDb.getVideoDownloadsDb().registerListener(this);
-        setListVisible(false);
+        setupUiAccordingToVideos(false, false);
 
         populateList();
     }
@@ -72,37 +77,37 @@ public class DownloadedVideosFragment extends OrderableVideosGridFragment implem
     @Override
     public void onCardAdded(final CardData card) {
         videoGridAdapter.onCardAdded(card);
-        setListVisible(true);
+        hasItemsInDb = true;
+        setupUiAccordingToVideos(true, false);
     }
 
     @Override
     public void onCardDeleted(final ContentId card) {
         videoGridAdapter.onCardDeleted(card);
-        if (videoGridAdapter.getItemCount() == 0) {
-            setListVisible(false);
-        }
+        populateList();
     }
 
     private void populateList() {
         DownloadedVideosDb.getVideoDownloadsDb().getTotalCount()
                 .observeOn(AndroidSchedulers.mainThread())
-                .doOnSuccess(numberOfBookmarks -> {
-                    if (numberOfBookmarks > 0 && gridviewBinding.swipeRefreshLayout != null) {
-                        setListVisible(true);
-                        // swipeRefreshLayout.setRefreshing(true);
-                    }
+                .doOnSuccess(numberOfVideos -> {
+                    hasItemsInDb = numberOfVideos > 0;
+                    final boolean hasItems = videoGridAdapter != null && videoGridAdapter.getItemCount() > 0;
+                    final boolean videosFilteredOut = hasItemsInDb && !hasItems
+                            && FeedFilter.getInstance().isActive();
+                    setupUiAccordingToVideos(hasItems, videosFilteredOut);
                 }).subscribe();
     }
 
-
-    private void setListVisible(boolean visible) {
-        if (visible) {
-            gridviewBinding.swipeRefreshLayout.setVisibility(View.VISIBLE);
-            binding.noDownloadedVideosText.setVisibility(View.GONE);
-        } else {
-            gridviewBinding.swipeRefreshLayout.setVisibility(View.GONE);
-            binding.noDownloadedVideosText.setVisibility(View.VISIBLE);
+    /**
+     * Show either the video grid, the normal empty message, or the filtered-out panel.
+     */
+    private void setupUiAccordingToVideos(boolean hasItems, boolean videosFilteredOut) {
+        if (binding == null || gridviewBinding == null) {
+            return;
         }
+        setupFilterEmptyUi(binding.filterEmptyView, gridviewBinding.swipeRefreshLayout,
+                binding.noDownloadedVideosText, hasItems, videosFilteredOut && hasItemsInDb);
     }
 
 }

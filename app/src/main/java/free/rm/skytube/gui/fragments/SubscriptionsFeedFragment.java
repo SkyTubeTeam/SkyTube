@@ -28,7 +28,6 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import free.rm.skytube.R;
 import free.rm.skytube.app.EventBus;
@@ -36,10 +35,13 @@ import free.rm.skytube.app.FeedUpdateTask;
 import free.rm.skytube.app.Settings;
 import free.rm.skytube.app.SkyTubeApp;
 import free.rm.skytube.businessobjects.FeedUpdaterService;
+import free.rm.skytube.businessobjects.Logger;
 import free.rm.skytube.businessobjects.VideoCategory;
 import free.rm.skytube.businessobjects.YouTube.Tasks.GetSubscriptionVideosTaskListener;
+import free.rm.skytube.businessobjects.db.SubscriptionsDb;
 import free.rm.skytube.databinding.FragmentSubsFeedBinding;
 import free.rm.skytube.gui.businessobjects.SubscriptionsBackupsManager;
+import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.disposables.CompositeDisposable;
 
 /**
@@ -60,6 +62,10 @@ public class SubscriptionsFeedFragment extends VideosGridFragment implements Get
     };
 
     private FragmentSubsFeedBinding binding;
+
+    private boolean hasChannels = false;
+    private boolean lastHasItems = false;
+    private boolean lastVideosFilteredOut = false;
 
     private final CompositeDisposable compositeDisposable = new CompositeDisposable();
 
@@ -84,7 +90,9 @@ public class SubscriptionsFeedFragment extends VideosGridFragment implements Get
         binding.importSubscriptionsButton.setOnClickListener(v -> subscriptionsBackupsManager
                 .displayImportSubscriptionsFromYouTubeDialog());
         binding.importBackupButton.setOnClickListener(v -> subscriptionsBackupsManager.displayFilePicker());
-        videoGridAdapter.setVideoGridUpdated(this::setupUiAccordingToNumOfSubbedChannels);
+        setupFilterEmptyViewButtons(binding.filterEmptyView);
+        videoGridAdapter.setVideoGridUpdated((hasItems, videosFilteredOut) ->
+                setupUiAccordingToNumOfSubbedChannels(hasItems, videosFilteredOut));
         // get the previously published videos currently cached in the database
         videoGridAdapter.setVideoCategory(VideoCategory.SUBSCRIPTIONS_FEED_VIDEOS);
     }
@@ -94,6 +102,14 @@ public class SubscriptionsFeedFragment extends VideosGridFragment implements Get
         requireActivity().registerReceiver(feedUpdaterReceiver, new IntentFilter(FeedUpdaterService.NEW_SUBSCRIPTION_VIDEOS_FOUND));
 
         super.onResume();
+
+        // A network refresh is optional, but the empty-state UI still needs to know whether the
+        // user has any subscriptions.  Read that from the local DB on every resume.
+        compositeDisposable.clear();
+        compositeDisposable.add(SubscriptionsDb.getSubscriptionsDb().getSubscribedChannelIdsAsync()
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(channelIds -> onChannelsFound(!channelIds.isEmpty()),
+                        error -> Logger.e(this, error, "Unable to check subscribed channels")));
 
         // setup the UI and refresh the feed (if applicable)
         Settings settings = SkyTubeApp.getSettings();
@@ -143,7 +159,10 @@ public class SubscriptionsFeedFragment extends VideosGridFragment implements Get
 
     @Override
     public void onChannelsFound(boolean hasChannels) {
-        setupUiAccordingToNumOfSubbedChannels(hasChannels);
+        this.hasChannels = hasChannels;
+        // This callback can arrive after the video grid has already reported that the filters
+        // removed every video.  Re-apply that state instead of replacing the filter panel.
+        setupUiAccordingToNumOfSubbedChannels(lastHasItems, lastVideosFilteredOut);
     }
 
     @Override
@@ -188,21 +207,19 @@ public class SubscriptionsFeedFragment extends VideosGridFragment implements Get
     }
 
     /**
-     * Set up the UI depending to the total number of channel the user is subscribed to.
+     * Set up the UI according to the videos which are available in the feed.
      *
-     * @param hasChannels   If the user has already subscribed to at least one channel.
+     * @param hasItems          If there is at least one video to display.
+     * @param videosFilteredOut If the active feed filters removed every video from the feed.
      */
-    private void setupUiAccordingToNumOfSubbedChannels(boolean hasChannels) {
-        final SwipeRefreshLayout swipeRefreshLayout = gridviewBinding.swipeRefreshLayout;
-        if (hasChannels) {
-            if (swipeRefreshLayout.getVisibility() != View.VISIBLE) {
-                swipeRefreshLayout.setVisibility(View.VISIBLE);
-                binding.noSubscriptionsText.setVisibility(View.GONE);
-            }
-        } else {
-            swipeRefreshLayout.setVisibility(View.GONE);
-            binding.noSubscriptionsText.setVisibility(View.VISIBLE);
+    private void setupUiAccordingToNumOfSubbedChannels(boolean hasItems, boolean videosFilteredOut) {
+        lastHasItems = hasItems;
+        lastVideosFilteredOut = videosFilteredOut;
+        if (gridviewBinding == null || binding == null) {
+            return;
         }
+        setupFilterEmptyUi(binding.filterEmptyView, gridviewBinding.swipeRefreshLayout,
+                binding.noSubscriptionsText, hasItems, videosFilteredOut && hasChannels);
     }
 
     public void refreshFeedFromCache() {

@@ -31,6 +31,7 @@ import com.bumptech.glide.Glide;
 
 import free.rm.skytube.R;
 import free.rm.skytube.businessobjects.VideoCategory;
+import free.rm.skytube.databinding.FilterEmptyViewBinding;
 import free.rm.skytube.databinding.VideosGridviewBinding;
 import free.rm.skytube.gui.businessobjects.MainActivityListener;
 import free.rm.skytube.gui.businessobjects.adapters.VideoGridAdapter;
@@ -82,6 +83,49 @@ public abstract class VideosGridFragment extends BaseVideosGridFragment {
 
     void scrollToTop() {
         gridviewBinding.gridView.smoothScrollToPosition(0);
+    }
+
+    boolean isFeedFilteringEnabled() {
+        return getVideoCategory().isFeedFilteringEnabled();
+    }
+
+    /**
+     * Wire the buttons of the shared filtered-out panel.
+     */
+    protected void setupFilterEmptyViewButtons(FilterEmptyViewBinding filterEmptyBinding) {
+        filterEmptyBinding.resetFiltersButton.setOnClickListener(v -> {
+            if (getParentFragment() instanceof MainFragment) {
+                ((MainFragment) getParentFragment()).resetFeedFilters();
+            }
+        });
+        filterEmptyBinding.showFiltersButton.setOnClickListener(v -> {
+            if (getParentFragment() instanceof MainFragment) {
+                ((MainFragment) getParentFragment()).showFilterDrawer();
+            }
+        });
+    }
+
+    /**
+     * Show either the video grid, the tab's normal empty message, or the shared filtered-out panel.
+     */
+    protected void setupFilterEmptyUi(FilterEmptyViewBinding filterEmptyBinding, View gridView,
+                                      View emptyView, boolean hasItems, boolean videosFilteredOut) {
+        if (filterEmptyBinding == null || gridView == null || emptyView == null) {
+            return;
+        }
+        if (videosFilteredOut) {
+            gridView.setVisibility(View.GONE);
+            emptyView.setVisibility(View.GONE);
+            filterEmptyBinding.getRoot().setVisibility(View.VISIBLE);
+        } else if (hasItems) {
+            gridView.setVisibility(View.VISIBLE);
+            emptyView.setVisibility(View.GONE);
+            filterEmptyBinding.getRoot().setVisibility(View.GONE);
+        } else {
+            gridView.setVisibility(View.GONE);
+            emptyView.setVisibility(View.VISIBLE);
+            filterEmptyBinding.getRoot().setVisibility(View.GONE);
+        }
     }
 
     /**
