@@ -16,4 +16,10 @@
 		android:text="@string/no_downloaded_videos_text"
 		style="@style/NoItemFoundMsgTextView"/>
 
+	<include
+		android:id="@+id/filterEmptyView"
+		layout="@layout/filter_empty_view"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent" />
+
 </FrameLayout>

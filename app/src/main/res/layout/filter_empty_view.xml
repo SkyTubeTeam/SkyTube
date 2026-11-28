@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:id="@+id/noFilteredVideosText"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:orientation="vertical"
+	android:visibility="gone"
+	android:background="@color/grid_view_background">
+
+	<TextView
+		android:text="@string/filter_no_matches"
+		style="@style/NoItemFoundMsgTextView"/>
+
+	<LinearLayout
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_gravity="center_horizontal"
+		android:layout_marginTop="20dp"
+		android:orientation="horizontal">
+
+		<Button
+			android:id="@+id/resetFiltersButton"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="@string/filter_reset_filters" />
+
+		<Button
+			android:id="@+id/showFiltersButton"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginStart="8dp"
+			android:text="@string/filter_show_filters" />
+
+	</LinearLayout>
+
+</LinearLayout>
