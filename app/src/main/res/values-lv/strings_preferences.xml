@@ -36,8 +36,6 @@
     <string name="pref_title_screen_orientation">Ekrāna orientācija</string>
     <string name="pref_summary_switch_volume_and_brightness">Novieto skaļuma regulatoru labajā pusē un spilgtumu pa kreisi.</string>
     <string name="pref_title_switch_volume_and_brightness">Pārslēgt skaļuma un spilgtuma žestus</string>
-    <string name="pref_title_youtube_api_key">YouTube API atslēga</string>
-    <string name="pref_summary_use_newpipe_backend">Izmantojiet NewPipe API, lai piekļūtu pakalpojumam YouTube…</string>
     <string name="restart">Restartēt</string>
     <string name="pref_category_downloads">Lejupielādes</string>
     <string name="pref_title_open_issue">Uzdot problēmu</string>
@@ -52,11 +50,6 @@
     <string name="pref_summary_screen_orientation">Video atskaņotāja orientācija: %s</string>
     <string name="pref_title_disable_screen_gestures">Nav video žestu</string>
     <string name="pref_video_continuous_repeat_toggle">Nepārtraukta atkārtošanās</string>
-    <string name="pref_summary_youtube_api_key">Ievadiet personīgo YouTube API atslēgu, ko izmantot tā vietā.</string>
-    <string name="pref_youtube_api_key_error">Nevarēja apstiprināt ievadīto API atslēgu.</string>
-    <string name="pref_youtube_api_key_custom">Restartējiet lietotni, lai izmantotu jauno YouTube API atslēgu.</string>
-    <string name="pref_youtube_api_key_default">Restartējiet lietotni, lai tā vietā izmantotu noklusējuma YouTube API atslēgu.</string>
-    <string name="pref_title_use_newpipe_backend">NewPipe back-end</string>
     <string name="pref_title_subscriptions_alphabetical_order">Kārtot kanālus alfabēta secībā</string>
     <string name="pref_title_use_dislike_api">Atgriezt nepatīk skaitītāju</string>
     <string name="pref_summary_use_dislike_api">Atgriezt nepatīk skaitītāju, izmantojot vietni returnyoutubedislike.com</string>
@@ -127,8 +120,6 @@
     <string name="block">Bloķēt</string>
     <string name="please_wait">Lūdzu uzgaidiet…</string>
     <string name="pref_languages_filter_category">Valodu un reģionu filtri</string>
-    <string name="pref_title_preferred_regions">Vēlamais reģions</string>
-    <string name="pref_summary_preferred_regions">Atlasiet reģionu, no kura iegūt \"Piedāvāto\" videoklipu: %s</string>
     <string name="pref_title_preferred_languages">Vēlamā(-s) valoda(-as)</string>
     <string name="pref_title_low_views_filter">Skatijumi</string>
     <string name="pref_summary_low_views_filter">Filtrējiet videoklipus ar zemu skatījumu skaitu: %s</string>

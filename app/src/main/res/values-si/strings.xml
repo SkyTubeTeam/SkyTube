@@ -5,7 +5,6 @@
     <string name="views">%,d නැරඹීම්</string>
     <string name="error">දෝෂයකි</string>
     <string name="search_videos">වීඩියෝ සෙවීම</string>
-    <string name="featured">විශේෂාංගගත</string>
     <string name="most_popular">වඩාත්ම ජනප්‍රිය</string>
     <string name="search_channel">නාලිකාව සොයන්න</string>
     <string name="yes">ඔව්</string>
@@ -13,7 +12,6 @@
     <string name="close">වසන්න</string>
     <string name="could_not_get_playlists">තෝරාගත් සංගීත කොටස් ලැයිස්තු %s ලබා ගැනීමට නොහැකි විය.</string>
     <string name="could_not_get_channel">නාලිකාවේ තොරතුරු බාගැනීමට නොහැකි විය.</string>
-    <string name="launch_offical_player_error">නිල YouTube යෙදුම දියත් කිරීමට නොහැකි විය. එය ස්ථාපනය කර ඇති බවට සහතික වන්න.</string>
     <string name="loading">පූරණය වෙමින්…</string>
     <string name="recaptcha_challenge_requested">YouTube ඔබ රොබෝවකු යැයි සිතයි, එබැවින් ඔබ පළමුව පරිගණක සහ මිනිසුන් වෙන්කර හඳුනාගත හැකි පරීක්ෂණය විසඳිය යුතුය.</string>
     <string name="could_not_get_videos">වීඩියෝ %s ලබා ගත නොහැක.</string>

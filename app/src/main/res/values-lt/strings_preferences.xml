@@ -50,7 +50,6 @@
     <string name="no_preferred_lang_selected">Nepasirinkta jokia pageidaujama kalba.</string>
     <string name="pref_summary_preferred_languages">Pasirinkite pageidaujamas kalbas.</string>
     <string name="pref_title_preferred_languages">Pageidaujama (-os) kalba (-os)</string>
-    <string name="pref_title_preferred_regions">Pageidaujamas regionas</string>
     <string name="channel_unwhitelist_failure">Nepavyko pašalinti nurodyto kanalo (-ų) iš leidžiamų sąrašo…</string>
     <string name="channel_whitelist_updated">Atnaujinkite vaizdo įrašus, kad būtų naudojamas naujas leidžiamų kanalų sąrašas.</string>
     <string name="channel_unwhitelist_success">Atnaujinkite vaizdo įrašus, kad būtų naudojamas naujas leidžiamų kanalų sąrašas.</string>
@@ -90,13 +89,6 @@
     <string name="pref_summary_subscriptions_alphabetical_order">Prenumeruojami kanalai abėcėlės tvarka.</string>
     <string name="pref_title_subscriptions_alphabetical_order">Rūšiuoti kanalus pagal abėcėlę</string>
     <string name="restart">Paleisti iš naujo</string>
-    <string name="pref_summary_use_newpipe_backend">Naudokite „YouTube“ API, kad pasiektumėte „YouTube“…</string>
-    <string name="pref_title_use_newpipe_backend">NewPipe prieigą</string>
-    <string name="pref_youtube_api_key_default">Iš naujo paleiskite programėlę, kad būtų naudojamas numatytasis YouTube API raktas.</string>
-    <string name="pref_youtube_api_key_custom">Paleiskite programėlę iš naujo, kad galėtumėte naudoti naują YouTube API raktą.</string>
-    <string name="pref_youtube_api_key_error">Nepavyko patvirtinti įvesto API rakto.</string>
-    <string name="pref_summary_youtube_api_key">Įveskite asmeninį YouTube API raktą, kurį norite naudoti.</string>
-    <string name="pref_title_youtube_api_key">YouTube API raktas</string>
     <string name="pref_summary_switch_volume_and_brightness">Įjungsite garsumo valdiklį dešinėje, o ryškumo - kairėje.</string>
     <string name="pref_title_switch_volume_and_brightness">Įjungti garsumo ir ryškumo gestus</string>
     <string name="pref_summary_enable_immersive_mode">Paslėpsite naršymo juostą ir būsenos juostą atkūrimo metu.</string>
@@ -112,7 +104,6 @@
     <string name="databases_import_fail">Nepavyko importuoti duomenų bazių.</string>
     <string name="pref_privacy_category">Privatumas</string>
     <string name="pref_other_filters_category">Kiti filtrai</string>
-    <string name="pref_summary_preferred_regions">Pasirinkite, iš kurio regiono norite gauti „Rekomenduojamus“ vaizdo įrašus: %s</string>
     <string name="pref_languages_filter_category">Kalbų ir regionų filtrai</string>
     <string name="pref_channels_filter_category">Kanalų filtrai</string>
     <string name="pref_video_blocker_category">Vaizdo įrašų blokatorius</string>

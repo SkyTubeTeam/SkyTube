@@ -12,7 +12,6 @@
     <string name="pref_import_export_category">Import och export</string>
     <string name="databases_import_select_backup">Välj den säkerhetskopia som ska importeras</string>
     <string name="pref_summary_lang_detection_video_filtering">Identifiera videornas språk och blockera videor på andra språk än de valda. Funktionen kräver en kraftfull enhet.</string>
-    <string name="pref_youtube_api_key_default">Starta om appen för att återgå till YouTubes standard-API-nyckel.</string>
     <string name="pref_summary_preferred_languages">Välj vilka språk som ska tillåtas.</string>
     <string name="pref_summary_dislikes_filter">Filtrera bort videor med en hög andel ogilla-markeringar: %s</string>
     <string name="pref_summary_screen_orientation">Videospelarens orientering: %s</string>
@@ -31,9 +30,7 @@
     <string name="pref_title_download_to_separate_directories">Ladda ned videor till separata mappar</string>
     <string name="pref_title_disable_screen_gestures">Inaktivera skärmgester</string>
     <string name="databases_import_fail">Det gick inte att importera dina databaser.</string>
-    <string name="pref_youtube_api_key_error">Det gick inte att validera den angivna API-nyckeln.</string>
     <string name="pref_summary_channel_whitelist">Kanaler som alltid tillåts.</string>
-    <string name="pref_title_preferred_regions">Föredragen region</string>
     <string name="pref_summary_channel_blacklist">Kanaler som alltid blockeras.</string>
     <string name="preferences">Inställningar</string>
     <string name="pref_channels_filter_category">Kanalfilter</string>
@@ -43,7 +40,6 @@
     <string name="channel_unwhitelist_success">Kanalen har tagits bort från tillåtelselistan. Uppdatera videolistan för att tillämpa ändringen.</string>
     <string name="pref_summary_choose_player">Videospelare som ska användas: %s</string>
     <string name="pref_title_import_subs">Importera prenumerationer från YouTube</string>
-    <string name="pref_title_youtube_api_key">API-nyckel för YouTube</string>
     <string name="pref_summary_license">GNU General Public License, version 3</string>
     <string name="databases_import_success">Databaserna har importerats. Starta om appen för att tillämpa ändringarna.</string>
     <string name="pref_title_version">Version</string>
@@ -65,9 +61,7 @@
     <string name="pref_privacy_category">Integritet</string>
     <string name="restart">Starta om</string>
     <string name="pref_title_updates">Uppdateringar</string>
-    <string name="pref_summary_preferred_regions">Välj en region för videor på fliken Utvalt: %s</string>
     <string name="pref_summary_updates">Sök efter nya versioner.</string>
-    <string name="pref_summary_youtube_api_key">Ange en egen nyckel för YouTube Data API. Lämna fältet tomt för att använda standardnyckeln.</string>
     <string name="pref_summary_enable_video_blocker">Aktivera videoblockeraren.</string>
     <string name="pref_title_subscriptions_alphabetical_order">Sortera kanaler alfabetiskt</string>
     <string name="pref_title_channel_filter_method">Metod för kanalfiltrering</string>
@@ -100,7 +94,6 @@
     <string name="pref_title_credits">Medverkande</string>
     <string name="pref_title_clear_playback_status">Rensa uppspelningsstatus</string>
     <string name="pref_summary_low_views_filter">Filtrera bort videor med få visningar: %s</string>
-    <string name="pref_youtube_api_key_custom">Nyckeln är giltig. Starta om appen för att använda den nya API-nyckeln för YouTube.</string>
     <string name="pref_popup_title_video_download_folder">Välj mapp</string>
     <string name="pref_title_hide_tabs">Dölj flikar</string>
     <string name="pref_title_autocast">AutoCast</string>
@@ -109,8 +102,6 @@
     <string name="key_preferences">Inställningar</string>
     <string name="pref_summary_video_download_folder">Videor laddas ned till den här mappen: %s</string>
     <string name="pref_title_video_download_folder">Mapp för nedladdade videor</string>
-    <string name="pref_summary_use_newpipe_backend">Använd NewPipe som bakände för åtkomst till YouTube.</string>
-    <string name="pref_title_use_newpipe_backend">Använd NewPipe som bakände</string>
     <string name="pref_summary_switch_volume_and_brightness">Placera volymkontrollen till höger och ljusstyrkekontrollen till vänster.</string>
     <string name="pref_title_switch_volume_and_brightness">Byt plats på volym- och ljusstyrkekontrollerna</string>
     <string name="pref_summary_enable_immersive_mode">Dölj navigerings- och statusfälten under uppspelning.</string>

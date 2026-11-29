@@ -5,9 +5,7 @@
     <string name="error">Hata</string>
     <string name="ok">Tamam</string>
     <string name="search_videos">Video Ara</string>
-    <string name="launch_offical_player_error">Resmi YouTube oynatıcısı başlatılamadı. Kurulu olduğundan emin olun.</string>
     <string name="LIVE">Canlı</string>
-    <string name="featured">Öne Çıkanlar</string>
     <string name="most_popular">En Popülerler</string>
     <string name="video">Video</string>
     <string name="videos">Videolar</string>

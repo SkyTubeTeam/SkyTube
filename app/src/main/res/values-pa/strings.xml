@@ -9,9 +9,7 @@
     <string name="close">ਬੰਦ ਕਰੋ</string>
     <string name="ok">ਠੀਕ ਹੈ</string>
     <string name="search_videos">ਵੀਡੀਓ ਖੋਜੋ</string>
-    <string name="launch_offical_player_error">ਅਧਿਕਾਰਤ YouTube ਪਲੇਅਰ ਨੂੰ ਲਾਂਚ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ। ਇਹ ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਇਹ ਸਥਾਪਿਤ ਹੈ।</string>
     <string name="LIVE">ਲਾਈਵ</string>
-    <string name="featured">ਫੀਚਰਡ</string>
     <string name="most_popular">ਸਭ ਤੋਂ ਮਸ਼ਹੂਰ</string>
     <string name="trending_in">ਪ੍ਰਚਲਿਤ (%s)</string>
     <string name="video">ਵੀਡੀਓ</string>

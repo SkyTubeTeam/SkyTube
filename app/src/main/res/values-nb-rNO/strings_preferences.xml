@@ -2,8 +2,6 @@
 <resources>
     <string name="preferences">Innstillinger</string>
     <string name="pref_languages_filter_category">Språk og regionfilter</string>
-    <string name="pref_title_preferred_regions">Foretrukket region</string>
-    <string name="pref_summary_preferred_regions">Velg en foretrukket region. Dette brukes til å filtrere ut videoer i \"Framhevet\"-kategorien:  %s</string>
     <string name="pref_title_preferred_languages">Foretrukket/de språk</string>
     <string name="pref_summary_preferred_languages">Velg ditt foretrukne språk.</string>
     <string name="pref_video_player_category">Videoavspiller</string>
@@ -52,11 +50,6 @@
         <item>Portrett</item>
         <item>Enhetssensor</item>
     </string-array>
-    <string name="pref_title_youtube_api_key">API-nøkkel for YouTube</string>
-    <string name="pref_summary_youtube_api_key">Skriv inn din egen YouTube-API-nøkkel å bruke istedenfor.</string>
-    <string name="pref_youtube_api_key_error">Kunne ikke bekrefte API-nøkkelen du skrev inn.</string>
-    <string name="pref_youtube_api_key_custom">Start programmet på ny for å bruke den nye YouTube-API-nøkkelen.</string>
-    <string name="pref_youtube_api_key_default">Start programmet på ny for å bruke den forvalgte YouTube-API-nøkkelen istedenfor.</string>
     <string name="restart">Start på nytt</string>
     <string name="pref_title_feed_notification">Automatisk kilde-merknad</string>
     <string name="pref_summary_feed_notification">Hvor ofte det skal sjekkes for nye videoer fra abonnerte kanaler: %s</string>
@@ -126,11 +119,9 @@
     <string name="pref_summary_enable_immersive_mode">Skjul navigering- og statusfelt under avspilling.</string>
     <string name="pref_title_enable_immersive_mode">Oppslukende modus</string>
     <string name="pref_title_switch_volume_and_brightness">Bytt lydstyrke- og lysstyrke-kontroll</string>
-    <string name="pref_summary_use_newpipe_backend">Bruk NewPipe-API-et til anvendelse av YouTube…</string>
     <string name="pref_summary_video_download_folder">Videoer lastes ned til denne mappen: %s</string>
     <string name="pref_title_video_download_folder">Videonedlastingsmappe</string>
     <string name="pref_popup_title_video_download_folder">Velg mappe</string>
-    <string name="pref_title_use_newpipe_backend">NewPipe-bakende</string>
     <string name="pref_video_continuous_repeat_toggle">Vedvarende gjentagelse</string>
     <string name="pref_hide_tabs_restart">Start programmet på ny for å bruke disse fanene.</string>
     <string name="pref_summary_hide_tabs">Velg faner å ikke vise. Programomstart kreves.</string>

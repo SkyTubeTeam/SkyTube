@@ -7,9 +7,7 @@
     <string name="error">Σφάλμα</string>
     <string name="ok">Εντάξει</string>
     <string name="search_videos">Αναζήτηση βίντεο</string>
-    <string name="launch_offical_player_error">Αποτυχία εκκίνησης του επίσημου προγράμματος αναπαραγωγής YouTube. Βεβαιωθείτε οτι είναι εγκατεστημένο.</string>
     <string name="LIVE">Ζωντανή μετάδοση</string>
-    <string name="featured">Προτεινόμενα</string>
     <string name="most_popular">Πιο δημοφιλή</string>
     <string name="trending_in">Τάσεις (%s)</string>
     <string name="video">Βίντεο</string>

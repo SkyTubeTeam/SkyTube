@@ -11,9 +11,7 @@
     <string name="videos">Відео</string>
     <string name="video">Відео</string>
     <string name="most_popular">Популярне у світі</string>
-    <string name="featured">Популярне</string>
     <string name="LIVE">Наживо</string>
-    <string name="launch_offical_player_error">Не вдалося запустити офіційний програвач YouTube. Переконайтеся, що його встановлено.</string>
     <string name="search_videos">Пошук відео</string>
     <string name="ok">Добре</string>
     <string name="error">Помилка</string>

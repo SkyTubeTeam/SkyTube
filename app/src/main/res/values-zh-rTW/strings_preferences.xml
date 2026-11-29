@@ -2,8 +2,6 @@
 <resources>
     <string name="preferences">偏好設定</string>
     <string name="pref_languages_filter_category">語言和區域過濾</string>
-    <string name="pref_title_preferred_regions">偏好的區域</string>
-    <string name="pref_summary_preferred_regions">選擇用於取得「特選」影片的區域：%s</string>
     <string name="pref_title_preferred_languages">偏好的語言</string>
     <string name="pref_video_player_category">影片播放器</string>
     <string name="pref_title_choose_player">影片播放器</string>
@@ -50,11 +48,6 @@
     <string name="pref_summary_feed_notification">從已訂閱的頻道檢查新影片的頻度：%s</string>
     <string name="pref_title_screen_orientation">螢幕方向</string>
     <string name="pref_summary_screen_orientation">影片播放器的方向：%s</string>
-    <string name="pref_title_youtube_api_key">YouTube API 金鑰</string>
-    <string name="pref_summary_youtube_api_key">輸入用來替代的個人 YouTube API 金鑰。</string>
-    <string name="pref_youtube_api_key_error">無法驗證您輸入的 API 金鑰。</string>
-    <string name="pref_youtube_api_key_custom">重新啟動 app 即可使用新的 YouTube API 金鑰。</string>
-    <string name="pref_youtube_api_key_default">重新啟動 app 即可換回預設的 YouTube API 金鑰。</string>
     <string name="pref_title_disable_search_history">停用搜尋歷史記錄</string>
     <string name="pref_summary_disable_search_history">清除並關閉搜尋歷史記錄。</string>
     <string name="pref_disable_search_history_deleted">已刪除搜尋歷史記錄。</string>
@@ -116,8 +109,6 @@
     <string name="pref_summary_video_download_folder">影片下載到：%s</string>
     <string name="pref_title_video_download_folder">影片下載資料夾</string>
     <string name="pref_popup_title_video_download_folder">選擇資料夾</string>
-    <string name="pref_summary_use_newpipe_backend">使用 NewPipe API 存取 YouTube……</string>
-    <string name="pref_title_use_newpipe_backend">NewPipe 後端</string>
     <string name="pref_summary_switch_volume_and_brightness">將音量控制放在右側，將亮度放在左側。</string>
     <string name="pref_title_switch_volume_and_brightness">對調音量與亮度手勢</string>
     <string name="pref_title_enable_immersive_mode">沉浸模式</string>

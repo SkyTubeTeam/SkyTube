@@ -12,9 +12,7 @@
     <string name="video">Video</string>
     <string name="trending_in">Thịnh hành (%s)</string>
     <string name="most_popular">Phổ biến nhất</string>
-    <string name="featured">Nổi bật</string>
     <string name="LIVE">Trực tiếp</string>
-    <string name="launch_offical_player_error">Không thể mở trình phát YouTube chính thức. Hãy chắc chắn là nó được cài đặt</string>
     <string name="search_videos">Tìm kiếm video</string>
     <string name="ok">OK</string>
     <string name="error">Lỗi</string>

@@ -2,8 +2,6 @@
 <resources>
     <string name="preferences">الخيارات</string>
     <string name="pref_languages_filter_category">مرشحات اللغة والمنطقة</string>
-    <string name="pref_title_preferred_regions">المنطقة المفضلة</string>
-    <string name="pref_summary_preferred_regions">حدد المنطقة التي تريد الحصول على فيديو \"مميز\" منها: %s</string>
     <string name="pref_title_preferred_languages">اللغة المفضلة(s)</string>
     <string name="pref_summary_preferred_languages">حدد اللغات المفضلة لديك.</string>
     <string name="pref_video_player_category">مشغل الفيديو</string>
@@ -52,11 +50,6 @@
         <item>بورتريه</item>
         <item>جهاز استشعار</item>
     </string-array>
-    <string name="pref_title_youtube_api_key">YouTube API مفتاح</string>
-    <string name="pref_summary_youtube_api_key">أدخل مفتاح YouTube API الشخصي لاستخدامه بدلاً من ذلك.</string>
-    <string name="pref_youtube_api_key_error">تعذر التحقق من صحة مفتاح API الذي أدخلته.</string>
-    <string name="pref_youtube_api_key_custom">أعد تشغيل التطبيق لاستخدام مفتاح YouTube API الجديد.</string>
-    <string name="pref_youtube_api_key_default">أعد تشغيل التطبيق لاستخدام مفتاح YouTube API الافتراضي بدلاً من ذلك.</string>
     <string name="restart">إعادة تشغيل</string>
     <string name="pref_title_feed_notification">تنبيهات الإشتراكات التلقائية</string>
     <string name="pref_summary_feed_notification">كم مرة تبحث عن مقاطع فيديو جديدة من القنوات المشتركة: %s</string>
@@ -138,7 +131,6 @@
     <string name="pref_summary_open_issue">اقترح فكرة أو أبلغ عن خطأ.</string>
     <string name="system_default_country">النظام</string>
     <string name="pref_video_continuous_repeat_toggle">التكرار المستمر</string>
-    <string name="pref_summary_use_newpipe_backend">استخدم NewPipe API للوصول إلى YouTube …</string>
     <string name="pref_title_use_dislike_api">رجوع الى عداد عدم الاعجاب</string>
     <string name="pref_summary_use_dislike_api">رجوع الى عداد عدم الاعجاب باستخدام returnyoutubedislike.com</string>
     <string name="pref_popup_title_video_download_folder">اختر المجلد</string>
@@ -159,7 +151,6 @@
     <string name="pref_summary_switch_volume_and_brightness">يضع التحكم في مستوى الصوت على اليمين والسطوع على اليسار.</string>
     <string name="pref_chromecast_category">الكروم كاست</string>
     <string name="pref_summary_video_download_folder">تم تنزيل مقاطع الفيديو إلى %s</string>
-    <string name="pref_title_use_newpipe_backend">النهاية-الخلفية NewPipe</string>
     <string name="pref_title_switch_volume_and_brightness">تبديل الصوت وإيماءة السطوع</string>
     <string name="pref_summary_enable_immersive_mode">إخفاء شريط التنقل وشريط الحالة أثناء التشغيل.</string>
     <string name="pref_summary_hide_tabs">اختر علامات التبويب لعدم إظهارها. مطلوب إعادة التشغيل.</string>

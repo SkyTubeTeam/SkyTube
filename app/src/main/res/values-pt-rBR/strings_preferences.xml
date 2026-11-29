@@ -53,7 +53,6 @@
     <string name="pref_category_downloads">Downloads</string>
     <string name="pref_summary_enable_immersive_mode">Ocultar barra de navegação e a barra de status durante a reprodução do conteúdo.</string>
     <string name="pref_title_switch_volume_and_brightness">Gesto de ajuste de Volume / Brilho</string>
-    <string name="pref_title_youtube_api_key">Chave de API do YouTube</string>
     <string name="pref_category_download_resolutions">Resolução de vídeos para Downloads</string>
     <string name="restart">Reiniciar</string>
     <string name="pref_title_backup_dbs">Backup de Bancos de Dados</string>
@@ -114,8 +113,6 @@
     <string name="channel_unwhitelist_success">Canais removido da lista de canais de permitidos. Atualize os vídeos para usar a nova lista de canais permitidos.</string>
     <string name="channel_unwhitelist_failure">Falha ao remover o(s) canal(is) fornecido(s) da lista de canais permitidos</string>
     <string name="pref_languages_filter_category">Filtros de Idioma e Região</string>
-    <string name="pref_title_preferred_regions">Região preferida</string>
-    <string name="pref_summary_preferred_regions">Selecione qual região obter o vídeo em \"Destaque\": %s</string>
     <string name="pref_summary_preferred_languages">Selecione seus idiomas preferidos.</string>
     <string name="no_preferred_lang_selected">Nenhum idioma preferencial selecionado.</string>
     <string name="pref_summary_lang_detection_video_filtering">Use muitos recursos para detectar o idioma do vídeo e bloquear idiomas não preferenciais.</string>
@@ -127,7 +124,6 @@
     <string name="pref_summary_backup_dbs">Faz backup(cópia de segurança) dos favoritos e das inscrições.</string>
     <string name="databases_import_nothing_selected">Nada foi selecionado…</string>
     <string name="databases_import_fail">Não foi possível importar seus dados.</string>
-    <string name="pref_youtube_api_key_default">Reinicie o aplicativo para o usar API padrão do YouTube.</string>
     <string name="pref_title_channel_filter_method">Método de filtro de canais</string>
     <string name="databases_import_success">Reinicie o aplicativo para usar os novos favoritos e inscrições.</string>
     <string name="pref_title_import_subs">Importar Inscrições do YouTube</string>
@@ -165,11 +161,6 @@
     <string name="pref_summary_hide_tabs">Escolher abas para não mostrar. Exige reiniciar.</string>
     <string name="pref_summary_feed_notification">Com que frequência procurar novos vídeos de canais inscritos: %s</string>
     <string name="pref_summary_switch_volume_and_brightness">Coloca o controle de volume à direita e o brilho à esquerda.</string>
-    <string name="pref_summary_youtube_api_key">Insira uma chave pessoal da API do YouTube para usar.</string>
-    <string name="pref_youtube_api_key_error">Não foi possível validar a chave de API inserida.</string>
-    <string name="pref_youtube_api_key_custom">Reinicie o aplicativo para usar a nova chave de API do YouTube.</string>
-    <string name="pref_summary_use_newpipe_backend">Usar API do NewPipe para o acesso do YouTube…</string>
-    <string name="pref_title_use_newpipe_backend">Back-end do NewPipe</string>
     <string name="pref_title_app_language">Idioma do aplicativo</string>
     <string name="pref_summary_app_language">Idioma usado para todos os textos no aplicativo</string>
     <string name="pref_summary_export_subs_opml">Exportar suas assinaturas para OPML.</string>

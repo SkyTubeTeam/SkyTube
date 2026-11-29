@@ -6,7 +6,6 @@
     <string name="error">Feil</string>
     <string name="could_not_get_sponsorblock">Kunne ikke hente SponsorBlock-info: %s.</string>
     <string name="ok">OK</string>
-    <string name="launch_offical_player_error">Kunne ikke starte officiel YouTube-afspiller. Sørg for at den er installeret.</string>
     <string name="search_videos">Søg i videoer</string>
     <string name="could_not_get_videos">Kunne ikke hente %s videoer.</string>
     <string name="LIVE">Direkte</string>
@@ -29,6 +28,5 @@
     <string name="yes">Ja</string>
     <string name="no">Nei</string>
     <string name="search_channel">Søg i kanal</string>
-    <string name="featured">Fremhævet</string>
     <string name="cleaner_confirm">Tøm</string>
 </resources>

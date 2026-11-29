@@ -34,7 +34,6 @@
     <string name="databases_import_success">Κάντε επανεκκίνηση της εφαρμογής για να χρησιμοποιηθούν οι νέοι σελιδοδείκτες και συνδρομές σας.</string>
     <string name="databases_import_warning_message">Αντικαταστήστε τους σελιδοδείκτες και τις εγγραφές σας με τα δεδομένα από το επιλεγμένο αρχείο αντιγράφου ασφαλείας;</string>
     <string name="pref_summary_feed_notification">Πόσο συχνά να γίνετε αναζήτηση για νέα βίντεο από εγγεγραμμένα κανάλια: %s</string>
-    <string name="pref_youtube_api_key_default">Επανεκκινήστε την εφαρμογή για να χρησιμοποιήσετε το προεπιλεγμένο κλειδί YouTube API.</string>
     <string name="databases_backing_up">Δημιουργία αντιγράφων ασφαλείας…</string>
     <string name="databases_backup_fail">Δεν ήταν δυνατή η δημιουργία αντιγράφων ασφαλείας των βάσεων δεδομένων σας.</string>
     <string name="databases_import_select_backup">Επιλέξτε το αρχείο αντιγράφου ασφαλείας για εισαγωγή</string>
@@ -71,11 +70,6 @@
     <string name="pref_video_continuous_repeat_toggle">Συνεχής επανάληψη</string>
     <string name="pref_title_switch_volume_and_brightness">Εναλλαγή Χειρονομίας Έντασης Ήχου και Φωτεινότητας</string>
     <string name="pref_summary_switch_volume_and_brightness">Τοποθετεί το χειριστήριο έντασης στα δεξιά και τη φωτεινότητα στα αριστερά.</string>
-    <string name="pref_title_youtube_api_key">Κλειδί API YouTube</string>
-    <string name="pref_summary_youtube_api_key">Εισαγάγετε ένα προσωπικό κλειδί YouTube API για χρήση έναντι αυτού.</string>
-    <string name="pref_youtube_api_key_error">Δεν ήταν δυνατή η επικύρωση του κλειδιού API που εισαγάτε.</string>
-    <string name="pref_youtube_api_key_custom">Επανεκκινήστε την εφαρμογή για να χρησιμοποιήσετε το νέο κλειδί YouTube API.</string>
-    <string name="pref_summary_use_newpipe_backend">Χρήση του NewPipe API για την πρόσβαση στο YouTube…</string>
     <string name="restart">Επανεκκίνηση</string>
     <string name="pref_title_subscriptions_alphabetical_order">Ταξινόμηση Καναλιών Αλφαβητικά</string>
     <string name="pref_summary_subscriptions_alphabetical_order">Παράθεση καναλιών που έχετε εγγραφεί αλφαβητικά.</string>
@@ -97,7 +91,6 @@
     <string name="pref_title_preferred_languages">Προτεινόμενες Γλώσσες</string>
     <string name="please_wait">Παρακαλώ περιμένετε…</string>
     <string name="channel_already_whitelisted">Το κανάλι έχει ήδη προσθεθεί στην λίστα επιτρεπόμενων καναλιών.</string>
-    <string name="pref_title_preferred_regions">Προτεινόμενη Περιοχή</string>
     <string name="no_preferred_lang_selected">Δεν έχει επιλεχθεί προτεινόμενη γλώσσα.</string>
     <string name="pref_title_low_views_filter">Παρακολουθήσεις</string>
     <string name="pref_title_dislikes_filter">Σχόλια «Δεν μου αρέσει»</string>
@@ -155,7 +148,6 @@
     <string name="channel_blacklist_updated">Ανανέωσε τα βίντεο για να εφαρμοστεί η νέα λίστα απορριπτόμενων καναλιών.</string>
     <string name="channel_blacklist_update_failure">Απέτυχε η αφαίρεση των συγκεκριμένων κανλιών από την λίστα απόρριψης…</string>
     <string name="channel_blacklist_empty">Η λίστα απόρριψης είναι άδεια.</string>
-    <string name="pref_summary_preferred_regions">Επέλεξε από ποια περιοχή να ληφθούν τα προτεινόμενα βίντεο: %s</string>
     <string name="pref_title_lang_detection_video_filtering">Φιλτράρισμα βίντεο ανά γλώσσα</string>
     <string name="pref_summary_lang_detection_video_filtering">Χρησιμοποίησε πολλούς πόρους για να ανιχνευτεί η γλώσσα του βίντεο και να μπλοκαριστούν οι μη προτεινόμενες γλώσσες.</string>
     <string name="pref_disable_playback_status_deleted">Η κατάσταση αναπαραγωγής διαγράφτηκε.</string>

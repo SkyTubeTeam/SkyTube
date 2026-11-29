@@ -7,8 +7,6 @@
     <string name="error">Eroare</string>
     <string name="ok">OK</string>
     <string name="search_videos">Căutare videoclipuri</string>
-    <string name="launch_offical_player_error">Nu s-a putut lansa playerul oficial YouTube. Asigurați-vă că este instalat.</string>
-    <string name="featured">Recomandate</string>
     <string name="most_popular">Cele mai populare</string>
     <string name="trending_in">Tendințe (%s)</string>
     <string name="video">Video</string>

@@ -5,9 +5,7 @@
     <string name="error">خطأ</string>
     <string name="ok">موافق</string>
     <string name="search_videos">البحث عن مقاطع الفيديو</string>
-    <string name="launch_offical_player_error">تعذر تشغيل مشغل YouTube الرسمي. تأكد من تثبيته.</string>
     <string name="LIVE">مباشر</string>
-    <string name="featured">متميز</string>
     <string name="most_popular">الأكثر شهرة</string>
     <string name="video">فيديو</string>
     <string name="videos">أشرطة فيديو</string>

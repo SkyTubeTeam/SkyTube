@@ -2,8 +2,6 @@
 <resources>
     <string name="preferences">Einstellungen</string>
     <string name="pref_languages_filter_category">Sprach- &amp; Regionfilter</string>
-    <string name="pref_title_preferred_regions">Bevorzugte Region</string>
-    <string name="pref_summary_preferred_regions">Region auswählen, woher die \"Empfohlen\" Videos kommen: %s</string>
     <string name="pref_title_preferred_languages">Bevorzugte Sprache(n)</string>
     <string name="pref_summary_preferred_languages">Wählen Sie Ihre bevorzugten Sprachen.</string>
     <string name="pref_video_player_category">Videoplayer</string>
@@ -52,11 +50,6 @@
         <item>Hochformat</item>
         <item>Gerätesensor</item>
     </string-array>
-    <string name="pref_title_youtube_api_key">YouTube-API-Schlüssel</string>
-    <string name="pref_summary_youtube_api_key">Geben Sie einen eigenen API-Schlüssel ein, welcher anstatt verwendet werden soll.</string>
-    <string name="pref_youtube_api_key_error">Konnte den eingegebenen API Key nicht validieren.</string>
-    <string name="pref_youtube_api_key_custom">Starten Sie die App neu, um den neuen YouTube API-Schlüssel zu verwenden.</string>
-    <string name="pref_youtube_api_key_default">App neu starten, um den Standard YouTube API-Schlüssel zu benutzen.</string>
     <string name="restart">Neu starten</string>
     <string name="pref_title_feed_notification">Automatische Feedbenachrichtigung</string>
     <string name="pref_summary_feed_notification">Wie oft nach neuen Videos in abonnierten Kanälen gesucht werden soll: %s</string>
@@ -122,8 +115,6 @@
     <string name="pref_summary_video_download_folder">Videos werden heruntergeladen nach %s</string>
     <string name="pref_title_video_download_folder">Video-Herunterladen-Ordner</string>
     <string name="pref_popup_title_video_download_folder">Wählen Sie einen Ordner</string>
-    <string name="pref_summary_use_newpipe_backend">NewPipe-API verwenden, um auf YouTube zuzugreifen…</string>
-    <string name="pref_title_use_newpipe_backend">NewPipe-Backend</string>
     <string name="pref_summary_switch_volume_and_brightness">Stellt den Lautstärkeregler auf der rechten Seite und die Helligkeit auf der linken Seite.</string>
     <string name="pref_title_switch_volume_and_brightness">Geste zum Umschalten von Lautstärke und Helligkeit</string>
     <string name="pref_summary_enable_immersive_mode">Navigationsleiste und Statusleiste während der Wiedergabe ausblenden.</string>

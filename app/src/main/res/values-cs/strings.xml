@@ -19,7 +19,6 @@
     <string name="could_not_get_sponsorblock">Nepodařilo se získat informace ze služby SponsorBlock: %s.</string>
     <string name="ok">OK</string>
     <string name="search_videos">Hledat videa</string>
-    <string name="launch_offical_player_error">Nepodařilo se spustit oficiální přehrávač YouTube. Ujistěte se, že je nainstalován.</string>
     <string name="LIVE">Živě</string>
     <string name="most_popular">Nejpopulárnější</string>
     <string name="trending_in">Trendy (%s)</string>
@@ -29,7 +28,6 @@
     <string name="recaptcha_challenge_requested">YouTube si myslí, že jsi bot. Takže napřed musíš vyřešit reCAPTCHA.</string>
     <string name="close">Zavřít</string>
     <string name="loading">Načítám…</string>
-    <string name="featured">Doporučená</string>
     <string name="video_comments_are_disabled">Komentáře videí vypnuté</string>
     <string name="incorrect_pin">Nesprávny PIN</string>
 </resources>

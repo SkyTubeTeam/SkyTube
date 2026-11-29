@@ -13,9 +13,7 @@
     <string name="video">Vaizdo įrašas</string>
     <string name="trending_in">Tendencijos (%s)</string>
     <string name="most_popular">Populiariausi</string>
-    <string name="featured">Siūloma</string>
     <string name="LIVE">Tiesiogiai</string>
-    <string name="launch_offical_player_error">Nepavyko paleisti oficialaus „YouTube“ grotuvo. Įsitikinkite, kad jis įdiegtas.</string>
     <string name="search_videos">Ieškoti vaizdo įrašų</string>
     <string name="ok">Gerai</string>
     <string name="error">Klaida</string>

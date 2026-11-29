@@ -29,12 +29,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.FileProvider;
 
-import com.google.api.services.youtube.model.Thumbnail;
-import com.google.api.services.youtube.model.Video;
-import com.google.api.services.youtube.model.VideoSnippet;
-import com.google.api.services.youtube.model.VideoStatistics;
-
-import org.ocpsoft.prettytime.PrettyTime;
 import org.schabi.newpipe.extractor.stream.AudioStream;
 import org.schabi.newpipe.extractor.stream.StreamInfo;
 import org.schabi.newpipe.extractor.stream.VideoStream;
@@ -124,53 +118,6 @@ public class YouTubeVideo extends CardData implements Serializable {
 
 
 	private Integer categoryId;
-
-	/**
-	 * Constructor.
-	 */
-	public YouTubeVideo(Video video) throws IllegalArgumentException {
-		this.id = video.getId();
-
-		VideoSnippet snippet = video.getSnippet();
-		if (snippet == null) {
-			throw new IllegalArgumentException("Missing snippet in "+video);
-		}
-		this.title = snippet.getTitle();
-
-		this.channel = new YouTubeChannel(snippet.getChannelId(), snippet.getChannelTitle());
-		setPublishTimestamp(snippet.getPublishedAt().getValue());
-		setPublishTimestampExact(true);
-
-		if (snippet.getThumbnails() != null) {
-			Thumbnail thumbnail = snippet.getThumbnails().getHigh();
-			if (thumbnail != null) {
-				this.thumbnailUrl = thumbnail.getUrl();
-			}
-
-			thumbnail = snippet.getThumbnails().getMaxres();
-			if (thumbnail != null) {
-				this.thumbnailMaxResUrl = thumbnail.getUrl();
-			}
-		}
-
-		this.language = snippet.getDefaultAudioLanguage() != null ? snippet.getDefaultAudioLanguage()
-				: (snippet.getDefaultLanguage());
-
-		this.description = snippet.getDescription();
-
-		if (video.getContentDetails() != null) {
-			setDuration(video.getContentDetails().getDuration());
-			setIsLiveStream();
-			setDurationInSeconds(video.getContentDetails().getDuration());
-		}
-
-		VideoStatistics statistics = video.getStatistics();
-		if (statistics != null) {
-			setLikeDislikeCount(statistics.getLikeCount() != null ? statistics.getLikeCount().longValue() : null, statistics.getDislikeCount() != null ? statistics.getDislikeCount().longValue() : null);
-
-			setViewCount(statistics.getViewCount().longValue());
-		}
-	}
 
 	public void setCategoryId(Integer categoryId) {
 		this.categoryId = categoryId;
@@ -268,24 +215,6 @@ public class YouTubeVideo extends CardData implements Serializable {
 		return value;
 	}
 
-	/**
-	 * Using {@link #duration} it detects if the video/stream is live or not.
-	 * <p>
-	 * <p>If it is live, then it will change {@link #duration} to "LIVE" and modify {@link #publishDate}
-	 * to current time (which will appear as "moments ago" when using {@link PrettyTime}).</p>
-	 */
-	private void setIsLiveStream() {
-		// is live stream?
-		if (duration.equals("0:00")) {
-			isLiveStream = true;
-			duration = getStr(R.string.LIVE);
-			// set publishDate to current (as there is a bug in YouTube API in which live videos's date is incorrect)
-			setPublishTimestamp(Instant.now().toEpochMilli());
-		} else {
-			isLiveStream = false;
-		}
-	}
-
 	public YouTubeChannel getChannel() {
 		return channel;
 	}
@@ -376,15 +305,6 @@ public class YouTubeVideo extends CardData implements Serializable {
 
 	public int getDurationInSeconds() {
 		return durationInSeconds;
-	}
-
-	/**
-	 * Sets the {@link #duration} by converts ISO 8601 duration to human readable string.
-	 *
-	 * @param duration ISO 8601 duration.
-	 */
-	private void setDuration(String duration) {
-		this.duration = VideoDuration.toHumanReadableString(duration);
 	}
 
 	public String getViewsCount() {

@@ -18,8 +18,6 @@
     <string name="could_not_get_sponsorblock">SponsorBlocki teabe laadimine ei õnnestunud: %s.</string>
     <string name="views">%,d vaatamist</string>
     <string name="error">Viga</string>
-    <string name="launch_offical_player_error">Ametliku YouTube\'i meediamängija käivitamine ei õnnestunud. Palun kontrolli, et ta on paigaldatud.</string>
-    <string name="featured">Esiletõstetud</string>
     <string name="LIVE">Otseeeter</string>
     <string name="most_popular">Populaarseimad</string>
     <string name="trending_in">Populaarsust koguvad videod (%s)</string>

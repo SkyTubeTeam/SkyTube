@@ -56,7 +56,6 @@ import free.rm.skytube.gui.businessobjects.fragments.FragmentEx;
 
 public class MainFragment extends FragmentEx {
 	// Constants for saving the state of this Fragment's child Fragments
-	public static final String FEATURED_VIDEOS_FRAGMENT = "MainFragment.featuredVideosFragment";
 	public static final String MOST_POPULAR_VIDEOS_FRAGMENT = "MainFragment.mostPopularVideosFragment";
 	public static final String SUBSCRIPTIONS_FEED_FRAGMENT = "MainFragment.subscriptionsFeedFragment";
 	public static final String BOOKMARKS_FRAGMENT = "MainFragment.bookmarksFragment";
@@ -439,12 +438,9 @@ public class MainFragment extends FragmentEx {
 		}
 
 		private VideosGridFragment create(String key) {
-			// add fragments to list:  do NOT forget to ***UPDATE*** @string/tab_list and @string/tab_list_values
+			// add fragments to list:  do NOT forget to ***UPDATE*** @array/tab_list_values
 			if (MOST_POPULAR_VIDEOS_FRAGMENT.equals(key)) {
 				return new MostPopularVideosFragment();
-			}
-			if (FEATURED_VIDEOS_FRAGMENT.equals(key)) {
-				return new FeaturedVideosFragment();
 			}
 			if (SUBSCRIPTIONS_FEED_FRAGMENT.equals(key)) {
 				return new SubscriptionsFeedFragment();

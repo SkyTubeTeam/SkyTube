@@ -8,7 +8,6 @@
     <string-array name="pref_video_players">
         <item>Alapértelmezett Lejátszó</item>
         <item>Régi Lejátszó (nem javasolt)</item>
-        <item>Hivatalos YouTube Lejátszó</item>
     </string-array>
     <string name="pref_import_export_category">Importálás/Exportálás</string>
     <string name="pref_title_backup_dbs">Adatbázisok biztonsági mentése</string>
@@ -63,8 +62,6 @@
     <string name="add">Hozzáadás</string>
     <string name="block">Blokkolás</string>
     <string name="pref_languages_filter_category">Nyelv és régió szűrők</string>
-    <string name="pref_title_preferred_regions">Előnyben részesített régiók</string>
-    <string name="pref_summary_preferred_regions">Válassza ki, hogy melyik régióból szeretné lekérni a \"Kiemelt\" videót: %s</string>
     <string name="pref_title_preferred_languages">Előnyben részesített nyelv(ek)</string>
     <string name="pref_summary_preferred_languages">Válassza ki az Ön által előnyben részesített nyelveket.</string>
     <string name="pref_summary_video_download_folder">A videók a(z) %s mappába lesznek letöltve</string>
@@ -73,13 +70,6 @@
     <string name="pref_summary_download_to_separate_directories">A videókat csatornanév szerinti mappákba menti.</string>
     <string name="pref_title_download_to_separate_directories">Letöltés csatorna-mappákba</string>
     <string name="pref_category_downloads">Letöltések</string>
-    <string name="pref_summary_use_newpipe_backend">A NewPipe API használata a YouTube eléréséhez…</string>
-    <string name="pref_title_use_newpipe_backend">NewPipe héttérszolgáltatás</string>
-    <string name="pref_youtube_api_key_default">Indítsa újra az alkalmazást az alapértelmezett YouTube API kulcs használatához.</string>
-    <string name="pref_youtube_api_key_custom">Indítsa újra az alkalmazást az új YouTube API kulcs használatához.</string>
-    <string name="pref_youtube_api_key_error">Nem sikerült érvényesíteni a megadott API kulcsot.</string>
-    <string name="pref_summary_youtube_api_key">Írja be a saját YouTube API kulcsát a használt helyett.</string>
-    <string name="pref_title_youtube_api_key">YouTube API kulcs</string>
     <string name="pref_summary_switch_volume_and_brightness">A hangerőszabályzást a jobb oldalra, a fényerőé pedig a bal oldalra helyezi.</string>
     <string name="pref_title_switch_volume_and_brightness">A hangerő és a fényerő szabályozó gesztus felcserélése</string>
     <string name="pref_summary_enable_immersive_mode">A navigációs sáv és az állapotsor elrejtése lejátszás esetén.</string>

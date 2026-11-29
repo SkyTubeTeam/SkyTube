@@ -2,8 +2,6 @@
 <resources>
     <string name="preferences">Preferências</string>
     <string name="pref_languages_filter_category">Filtros de idiomas e regiões</string>
-    <string name="pref_title_preferred_regions">Região preferida</string>
-    <string name="pref_summary_preferred_regions">Selecione a região a utilizar no separador \"Destaques\": %s</string>
     <string name="pref_title_preferred_languages">Idiomas preferidos</string>
     <string name="pref_summary_preferred_languages">Selecione os seu idiomas preferidos.</string>
     <string name="pref_video_player_category">Reprodutor de vídeos</string>
@@ -52,11 +50,6 @@
         <item>Vertical</item>
         <item>Sensor do dispositivo</item>
     </string-array>
-    <string name="pref_title_youtube_api_key">Chave API do YouTube</string>
-    <string name="pref_summary_youtube_api_key">Introduza a sua chave API do YouTube para a utilizar.</string>
-    <string name="pref_youtube_api_key_error">Não foi possível validar a chave API indicada.</string>
-    <string name="pref_youtube_api_key_custom">Reinicie a aplicação para utilizar a sua chave API.</string>
-    <string name="pref_youtube_api_key_default">Reinicie a aplicação para utilizar a chave API padrão.</string>
     <string name="restart">Reiniciar</string>
     <string name="pref_title_feed_notification">Notificações do feed</string>
     <string name="pref_summary_feed_notification">Frequência da pesquisa de novos vídeos dos canais subscritos: %s</string>
@@ -122,8 +115,6 @@
     <string name="pref_summary_video_download_folder">Os vídeos serão guardados em: %s</string>
     <string name="pref_title_video_download_folder">Pasta para a descarga de vídeos</string>
     <string name="pref_popup_title_video_download_folder">Escolher pasta</string>
-    <string name="pref_summary_use_newpipe_backend">Utilizar a API NewPipe para aceder ao YouTube…</string>
-    <string name="pref_title_use_newpipe_backend">Estrutura Newpipe</string>
     <string name="pref_summary_switch_volume_and_brightness">Colocar controlo de volume à direita e controlo de brilho à esquerda.</string>
     <string name="pref_title_switch_volume_and_brightness">Alterar gestos para controlo de volume e de brilho</string>
     <string name="pref_summary_enable_immersive_mode">Ocultar barra de navegação e barra de estado durante a reprodução.</string>

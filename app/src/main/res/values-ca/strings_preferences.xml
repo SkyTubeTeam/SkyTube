@@ -54,8 +54,6 @@
     <string name="no_preferred_lang_selected">No s\'ha seleccionat cap idioma preferit. S\'ha ignorat la configuració.</string>
     <string name="pref_summary_preferred_languages">Seleccioneu els vostres idiomes preferits.</string>
     <string name="pref_title_preferred_languages">Idiomes preferits</string>
-    <string name="pref_summary_preferred_regions">Seleccioneu una regió preferida. S\'utilitza per filtrar els vídeos de la categoria de \"Destacats\": %s</string>
-    <string name="pref_title_preferred_regions">Regió preferida</string>
     <string name="pref_languages_filter_category">Idiomes i filtre de regions</string>
     <string name="channel_unwhitelist_failure">No s\'han pogut treure els canals de la llista blanca…</string>
     <string name="channel_unwhitelist_success">Llista blanca de canals actualitzada. Si us plau, refresqueu els vídeos.</string>
@@ -101,13 +99,6 @@
     <string name="pref_summary_subscriptions_alphabetical_order">Si està marcat, els canals subscrits s’ordenaran alfabèticament.</string>
     <string name="pref_title_subscriptions_alphabetical_order">Ordena els Canals Alfabèticament</string>
     <string name="restart">Reiniciar</string>
-    <string name="pref_summary_use_newpipe_backend">Utilitzeu l\'API NewPipe per accedir a YouTube…</string>
-    <string name="pref_title_use_newpipe_backend">Utilitzeu el backend NewPipe del client de YouTube</string>
-    <string name="pref_youtube_api_key_default">Reinicieu l\'aplicació per tornar a la Clau d\'API de YouTube predeterminada.</string>
-    <string name="pref_youtube_api_key_custom">La Clau és vàlida. Reinicieu l\'aplicació per utilitzar la nova Clau de l\'API de YouTube.</string>
-    <string name="pref_youtube_api_key_error">S\'ha produït un error en intentar validar la Clau API que heu introduït.</string>
-    <string name="pref_summary_youtube_api_key">Introduïu la vostra Clau de l\'API de Dades de YouTube. Deixeu-ho en blanc per utilitzar el predeterminat.</string>
-    <string name="pref_title_youtube_api_key">Clau de l\'API de YouTube</string>
     <string name="pref_summary_switch_volume_and_brightness">Col·loca el control de volum a la dreta i el de brillantor a l\'esquerra.</string>
     <string name="pref_title_switch_volume_and_brightness">Canvia el Gest de Volum i Brillantor</string>
     <string name="pref_summary_enable_immersive_mode">Amaga les barres de navegació i d\'estat durant la reproducció.</string>

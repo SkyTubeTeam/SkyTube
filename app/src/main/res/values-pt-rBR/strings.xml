@@ -6,9 +6,7 @@
     <string name="error">Erro</string>
     <string name="ok">OK</string>
     <string name="search_videos">Procurar Vídeos</string>
-    <string name="launch_offical_player_error">Não foi possível iniciar o player oficial do YouTube. Verifique se ele está instalado.</string>
     <string name="LIVE">Ao Vivo</string>
-    <string name="featured">Destaque</string>
     <string name="most_popular">Mais Populares</string>
     <string name="video">Vídeo</string>
     <string name="videos">Vídeos</string>

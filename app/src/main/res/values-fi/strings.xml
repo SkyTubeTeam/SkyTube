@@ -13,9 +13,7 @@
     <string name="video">Video</string>
     <string name="trending_in">Nousussa (%s)</string>
     <string name="most_popular">Suosituimmat</string>
-    <string name="featured">Näytteillä</string>
     <string name="LIVE">Suora</string>
-    <string name="launch_offical_player_error">Virhe avattaessa virallista Googlen YouTube-sovellusta. Varmista, että se on asennettuna laitteellasi.</string>
     <string name="search_videos">Etsi videoita</string>
     <string name="ok">OK</string>
     <string name="error">Virhe</string>

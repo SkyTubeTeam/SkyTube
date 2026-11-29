@@ -29,9 +29,6 @@
     <string name="pref_title_default_tab">기본 탭</string>
     <string name="pref_title_hide_tabs">탭 숨기기</string>
     <string name="pref_summary_hide_tabs">보지 않을 탭을 선택하세요. 재시작이 필요합니다.</string>
-    <string name="pref_title_youtube_api_key">YouTube API 키</string>
-    <string name="pref_title_use_newpipe_backend">NewPipe 백엔드</string>
-    <string name="pref_summary_use_newpipe_backend">NewPipe API를 사용해 YouTube에 접근합니다…</string>
     <string name="restart">재시작</string>
     <string name="pref_summary_subscriptions_alphabetical_order">구독한 채널을 알파벳 순으로 정렬합니다.</string>
     <string name="pref_title_subscriptions_alphabetical_order">알파벳 순으로 채널 정렬</string>
@@ -100,7 +97,6 @@
     <string name="no_preferred_lang_selected">선호하지 않는 언어 선택됨.</string>
     <string name="pref_summary_preferred_languages">선호하는 언어를 선택하십시오.</string>
     <string name="pref_title_preferred_languages">선호하는 언어</string>
-    <string name="pref_title_preferred_regions">선호 지역</string>
     <string name="channel_unwhitelist_failure">허용된 채널 목록에서 선택된 채널을 제거하는 데 실패하였습니다</string>
     <string name="channel_unwhitelist_success">새롭게 지정된 허용된 채널 목록을 사용하기 위해 동영상을 새로고침 하십시오.</string>
     <string name="channel_whitelist_update_failure">허용된 채널 목록에 지정된 채널을 추가할 수 없습니다.</string>
@@ -116,10 +112,6 @@
     <string name="pref_summary_download_to_separate_directories">채널 이름으로 된 폴더에 동영상을 저장합니다.</string>
     <string name="pref_summary_use_dislike_api">returnyoutubedislike.com을 이용해 싫어요 수를 복원합니다</string>
     <string name="pref_title_use_dislike_api">싫어요 수 되돌리기</string>
-    <string name="pref_youtube_api_key_default">기본 YouTube API 키를 사용하려면 앱을 재시작합니다.</string>
-    <string name="pref_youtube_api_key_custom">새 YouTube API 키를 사용하려면 앱을 재시작합니다.</string>
-    <string name="pref_youtube_api_key_error">입력하신 API 키를 유효화 할 수 없습니다.</string>
-    <string name="pref_summary_youtube_api_key">대신 사용할 개인 YouTube API 키를 입력하십시오.</string>
     <string name="pref_summary_switch_volume_and_brightness">밝기 조절을 왼쪽에, 볼륨 조절을 오른쪽에 배치합니다.</string>
     <string name="pref_title_switch_volume_and_brightness">볼륨 및 밝기를 제스처로 조절</string>
     <string name="pref_title_enable_immersive_mode">몰입 모드</string>

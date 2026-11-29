@@ -17,10 +17,6 @@
 
 package free.rm.skytube.businessobjects.YouTube.POJOs;
 
-import com.google.api.client.util.DateTime;
-import com.google.api.services.youtube.model.Playlist;
-import com.google.api.services.youtube.model.Thumbnail;
-
 import java.io.Serializable;
 
 /**
@@ -41,28 +37,6 @@ public class YouTubePlaylist extends CardData implements Serializable {
 		this.videoCount = videoCount;
 		this.thumbnailUrl = thumbnailUrl;
 		this.channel = channel;
-	}
-
-	public YouTubePlaylist(Playlist playlist, YouTubeChannel channel) {
-		id = playlist.getId();
-		this.channel = channel;
-
-		if(playlist.getSnippet() != null) {
-			title = playlist.getSnippet().getTitle();
-			description = playlist.getSnippet().getDescription();
-			DateTime dt = playlist.getSnippet().getPublishedAt();
-            publishTimestamp = dt != null ? dt.getValue() : null;
-
-			if(playlist.getSnippet().getThumbnails() != null) {
-				Thumbnail thumbnail = playlist.getSnippet().getThumbnails().getHigh();
-				if(thumbnail != null)
-					thumbnailUrl = thumbnail.getUrl();
-			}
-		}
-
-		if(playlist.getContentDetails() != null) {
-			videoCount = playlist.getContentDetails().getItemCount();
-		}
 	}
 
 	public long getVideoCount() {

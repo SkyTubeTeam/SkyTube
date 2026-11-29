@@ -2,8 +2,6 @@
 <resources>
     <string name="preferences">Preferencias</string>
     <string name="pref_languages_filter_category">Filtros de Idioma y Region</string>
-    <string name="pref_title_preferred_regions">Región preferida</string>
-    <string name="pref_summary_preferred_regions">Selecciona una región para ver vídeo de \"Destacados\": %s</string>
     <string name="pref_title_preferred_languages">Idiomas preferidos</string>
     <string name="pref_summary_preferred_languages">Selecciona tu idioma preferido.</string>
     <string name="pref_video_player_category">Reproductor de vídeo</string>
@@ -52,11 +50,6 @@
         <item>Vertical</item>
         <item>Sensor del dispositivo</item>
     </string-array>
-    <string name="pref_title_youtube_api_key">API Key de YouTube</string>
-    <string name="pref_summary_youtube_api_key">Introduce una API Key personal de YouTube para usar en su lugar.</string>
-    <string name="pref_youtube_api_key_error">No se pudo validar la API Key que has introducido.</string>
-    <string name="pref_youtube_api_key_custom">Reinicie la app para usar la nueva API Key de YouTube .</string>
-    <string name="pref_youtube_api_key_default">Reinicie la aplicación para usar la YouTube API Key por defecto en su lugar.</string>
     <string name="restart">Reiniciar</string>
     <string name="pref_title_feed_notification">Notificación automática de feed</string>
     <string name="pref_summary_feed_notification">Cada cuanto buscar nuevos vídeos de los canales suscritos:: %s</string>
@@ -123,8 +116,6 @@
     <string name="pref_summary_video_download_folder">Vídeos descargados a: %s</string>
     <string name="pref_title_video_download_folder">Carpeta descargas de vídeos</string>
     <string name="pref_popup_title_video_download_folder">Selecciona carpeta</string>
-    <string name="pref_summary_use_newpipe_backend">Usar la nueva API para acceder a YouTube…</string>
-    <string name="pref_title_use_newpipe_backend">Nueva infraestructura del cliente de YouTube</string>
     <string name="pref_summary_switch_volume_and_brightness">Pone el control de volumen en la derecha y el brillo en la izquierda.</string>
     <string name="pref_title_switch_volume_and_brightness">Gestos para cambio de volumen y brillo</string>
     <string name="pref_summary_enable_immersive_mode">Ocultar barras de estado y navegación al reproducir.</string>

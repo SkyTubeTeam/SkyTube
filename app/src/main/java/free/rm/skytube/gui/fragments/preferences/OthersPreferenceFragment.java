@@ -18,11 +18,7 @@
 package free.rm.skytube.gui.fragments.preferences;
 
 import android.content.SharedPreferences;
-import android.widget.Toast;
 
-import androidx.appcompat.app.AlertDialog;
-import androidx.preference.CheckBoxPreference;
-import androidx.preference.EditTextPreference;
 import androidx.preference.ListPreference;
 import androidx.preference.MultiSelectListPreference;
 
@@ -34,9 +30,6 @@ import java.util.Set;
 import free.rm.skytube.R;
 import free.rm.skytube.app.EventBus;
 import free.rm.skytube.app.SkyTubeApp;
-import free.rm.skytube.businessobjects.AsyncTaskParallel;
-import free.rm.skytube.businessobjects.YouTube.POJOs.YouTubeAPIKey;
-import free.rm.skytube.businessobjects.YouTube.ValidateYouTubeAPIKey;
 
 /**
  * Preference fragment for other settings.
@@ -76,8 +69,6 @@ public class OthersPreferenceFragment extends BasePreferenceFragment {
 
 		MultiSelectListPreference hiddenTabsPref = findPreference(getString(R.string.pref_key_hide_tabs));
 		hiddenTabsPref.setEntries(tabListLabels);
-
-		setNewPipeBackendFlags(YouTubeAPIKey.get().isUserApiKeySet(), SkyTubeApp.getSettings().isUseNewPipe());
 	}
 
 	@Override
@@ -92,103 +83,10 @@ public class OthersPreferenceFragment extends BasePreferenceFragment {
 				EventBus.getInstance().notifyMainTabChanged(EventBus.SettingChange.HIDE_TABS);
 
 				// displayRestartDialog(R.string.pref_hide_tabs_restart, true);
-			} else if (key.equals(getString(R.string.pref_youtube_api_key))) {
-				// Validate the entered API Key when saved (and not empty), with a simple call to get the most popular video
-				EditTextPreference    youtubeAPIKeyPref = findPreference(getString(R.string.pref_youtube_api_key));
-				String                youtubeAPIKey     = youtubeAPIKeyPref.getText();
-
-
-				if (youtubeAPIKey != null) {
-					youtubeAPIKey = youtubeAPIKey.trim();
-
-					if (!youtubeAPIKey.isEmpty()) {
-						// validate the user's API key
-						new ValidateYouTubeAPIKeyTask(youtubeAPIKey).executeInParallel();
-					}
-					else {
-						setNewPipeBackendFlags(false, true);
-					}
-				}
 			} else if (key.equals(getString(R.string.pref_key_subscriptions_alphabetical_order))) {
 				EventBus.getInstance().notifyMainTabChanged(EventBus.SettingChange.SUBSCRIPTION_LIST_CHANGED);
 			}
 		}
-	}
-
-	private void setNewPipeBackendFlags(boolean enabled, boolean checked) {
-		CheckBoxPreference newPipeBackend = findPreference(getString(R.string.pref_use_default_newpipe_backend));
-		newPipeBackend.setEnabled(enabled);
-		newPipeBackend.setChecked(checked);
-	}
-	/**
-	 * Display a dialog with message <code>messageID</code> and force the user to restart the app by
-	 * tapping on the restart button.
-	 *
-	 * @param messageID Message resource ID.
-	 */
-	private void displayRestartDialog(int messageID, boolean restart) {
-		final AlertDialog.Builder b = new AlertDialog.Builder(getActivity())
-				.setMessage(messageID)
-				.setCancelable(false);
-		if (restart) {
-			b.setPositiveButton(R.string.restart, (dialog, which) -> SkyTubeApp.restartApp());
-		} else {
-			b.setPositiveButton(R.string.ok, null);
-		}
-		b.show();
-	}
-
-
-	////////////////////////////////////////////////////////////////////////////////////////////////
-
-
-	/**
-	 * A task that validates the given YouTube API key.
-	 */
-	private class ValidateYouTubeAPIKeyTask extends AsyncTaskParallel<Void, Void, Boolean> {
-
-		private String youtubeAPIKey;
-
-
-		public ValidateYouTubeAPIKeyTask(String youtubeAPIKey) {
-			this.youtubeAPIKey = youtubeAPIKey;
-		}
-
-
-		@Override
-		protected Boolean doInBackground(Void... voids) {
-			ValidateYouTubeAPIKey validateKey = new ValidateYouTubeAPIKey(youtubeAPIKey);
-			return validateKey.isKeyValid();
-		}
-
-
-		@Override
-		protected void onPostExecute(Boolean isKeyValid) {
-			if (!isKeyValid) {
-				// if the validation failed, reset the preference to null
-				((EditTextPreference) findPreference(getString(R.string.pref_youtube_api_key))).setText(null);
-				setNewPipeBackendFlags(false, true);
-
-			} else {
-				YouTubeAPIKey key = YouTubeAPIKey.reset();
-				if (key.isUserApiKeySet()) {
-					// if the key is valid, then inform the user that the custom API key is valid and
-					// that he needs to restart the app in order to use it
-					setNewPipeBackendFlags(true, false);
-
-					displayRestartDialog(R.string.pref_youtube_api_key_custom, false);
-				} else {
-					setNewPipeBackendFlags(true, true);
-//					displayRestartDialog(R.string.pref_youtube_api_key_default, false);
-				}
-			}
-
-			// display a toast to show that the key is not valid
-			if (!isKeyValid) {
-				Toast.makeText(getActivity(), getString(R.string.pref_youtube_api_key_error), Toast.LENGTH_LONG).show();
-			}
-		}
-
 	}
 
 }

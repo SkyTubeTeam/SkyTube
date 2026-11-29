@@ -6,9 +6,7 @@
     <string name="error">Galat</string>
     <string name="ok">OKE</string>
     <string name="search_videos">Cari Video</string>
-    <string name="launch_offical_player_error">Tidak bisa membuka pemutar YouTube resmi. Pastikan sudah terpasang.</string>
     <string name="LIVE">Langsung</string>
-    <string name="featured">Unggulan</string>
     <string name="most_popular">Terpopuler</string>
     <string name="video">Video</string>
     <string name="videos">Video</string>

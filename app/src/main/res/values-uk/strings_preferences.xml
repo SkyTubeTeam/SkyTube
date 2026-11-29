@@ -10,9 +10,6 @@
     <string name="pref_category_download_resolutions">Роздільність відео для завантаження</string>
     <string name="pref_category_video_resolutions">Розширення відео</string>
     <string name="pref_category_downloads">Завантаження</string>
-    <string name="pref_summary_use_newpipe_backend">Використовувати NewPipe API для доступу до YouTube…</string>
-    <string name="pref_title_use_newpipe_backend">Бекенд NewPipe</string>
-    <string name="pref_title_youtube_api_key">Ключ YouTube API</string>
     <string name="pref_title_switch_volume_and_brightness">Змінити жести гучності і яскравості</string>
     <string name="pref_summary_enable_immersive_mode">Сховати панелі навігації і стану під час перегляду.</string>
     <string name="pref_title_enable_immersive_mode">Режим занурення</string>
@@ -107,8 +104,6 @@
     <string name="no_preferred_lang_selected">Мову не вибрано.</string>
     <string name="pref_summary_preferred_languages">Оберіть мови, яким надати перевагу.</string>
     <string name="pref_title_preferred_languages">Мови, яким надано перевагу</string>
-    <string name="pref_summary_preferred_regions">Виберіть регіон, з якого потрібно отримати «Рекомендовані» відео: %s</string>
-    <string name="pref_title_preferred_regions">Регіони, яким надана перевага</string>
     <string name="pref_languages_filter_category">Фільтри мов та регіонів</string>
     <string name="channel_unwhitelist_failure">Не вдалося прибрати вказані канали зі списку дозволених каналів</string>
     <string name="channel_unwhitelist_success">Оновіть відео, щоб використовувати новий список дозволених каналів.</string>
@@ -145,10 +140,6 @@
     <string name="pref_video_download_maximum_resolution_title">Найвища роздільність відео для завантаження</string>
     <string name="pref_summary_video_download_folder">Відео завантажено у «%s»</string>
     <string name="pref_summary_subscriptions_alphabetical_order">Показ каналів, на які ви підписані, за абеткою.</string>
-    <string name="pref_youtube_api_key_default">Перезапустіть застосунок, щоб використовувати типовий ключ API YouTube.</string>
-    <string name="pref_youtube_api_key_custom">Перезапустіть застосунок, щоб користуватися новим YouTube API ключем.</string>
-    <string name="pref_youtube_api_key_error">Не вдалося перевірити введений ключ API.</string>
-    <string name="pref_summary_youtube_api_key">Замість цього ввести особистий ключ API YouTube.</string>
     <string name="pref_summary_switch_volume_and_brightness">Розміщує регулятор звуку вправо, а регулятор яскравості вліво.</string>
     <string name="pref_summary_default_content_country">Показати вміст, призначений для цієї країни: %s</string>
     <string name="pref_title_default_content_country">Типова країна вмісту</string>

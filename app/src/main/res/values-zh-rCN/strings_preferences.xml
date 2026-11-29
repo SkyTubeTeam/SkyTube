@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pref_summary_preferred_regions">选择从哪个区域获取 Youtube “精选” 视频：%s</string>
     <string name="pref_summary_license">GPLv3+</string>
     <string name="app_license">Copyright © 2015-2018 Ramon Mifsud
 \n
@@ -33,7 +32,6 @@
     <string name="no_preferred_lang_selected">未选择首选语言。</string>
     <string name="pref_summary_preferred_languages">选择您的首选语言。</string>
     <string name="pref_title_preferred_languages">首选语言</string>
-    <string name="pref_title_preferred_regions">首先区域</string>
     <string name="pref_languages_filter_category">语言和区域过滤器</string>
     <string name="channel_unwhitelist_failure">未能从频道白名单列表中移除给定的一个或多个频道</string>
     <string name="channel_whitelist_updated">刷新视频以使用新的频道白名单。</string>
@@ -79,13 +77,6 @@
     <string name="pref_summary_subscriptions_alphabetical_order">按照字母顺序排列已订阅频道。</string>
     <string name="pref_title_subscriptions_alphabetical_order">按 A - Z 进行频道排序</string>
     <string name="restart">重启</string>
-    <string name="pref_summary_use_newpipe_backend">正在使用NewPipe API访问Youtube……</string>
-    <string name="pref_title_use_newpipe_backend">NewPipe 后端</string>
-    <string name="pref_youtube_api_key_default">重启应用换回默认的 YouTube API 密钥。</string>
-    <string name="pref_youtube_api_key_custom">请重启应用使用新的YouTube API 密钥。</string>
-    <string name="pref_youtube_api_key_error">无法验证您输入的 API 密钥。</string>
-    <string name="pref_summary_youtube_api_key">输入要使用的个人 YouTube API 密钥。</string>
-    <string name="pref_title_youtube_api_key">YouTube API 密钥</string>
     <string name="pref_summary_switch_volume_and_brightness">将音量控制放在右侧，亮度控制放在左侧。</string>
     <string name="pref_title_switch_volume_and_brightness">对调音量和亮度手势</string>
     <string name="pref_summary_enable_immersive_mode">播放时隐藏导航和状态栏。</string>

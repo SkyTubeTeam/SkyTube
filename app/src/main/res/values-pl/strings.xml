@@ -5,9 +5,7 @@
     <string name="error">Błąd</string>
     <string name="ok">OK</string>
     <string name="search_videos">Szukaj filmów</string>
-    <string name="launch_offical_player_error">Nie można uruchomić oficjalnego odtwarzacza YouTube. Upewnij się, że jest on zainstalowany.</string>
     <string name="LIVE">Na żywo</string>
-    <string name="featured">Polecane</string>
     <string name="most_popular">Popularne</string>
     <string name="video">Film</string>
     <string name="videos">Filmy</string>

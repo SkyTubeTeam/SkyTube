@@ -90,9 +90,6 @@ public class VideoBlockerPreferenceFragment extends BasePreferenceFragment {
 			return true;
 		};
 
-		// preferred region
-		findPreference(getString(R.string.pref_key_preferred_region)).setOnPreferenceChangeListener(settingUpdatesPreferenceChange);
-
 		// preferred language(s)
 		findPreference(getString(R.string.pref_key_preferred_languages)).setOnPreferenceClickListener(preference -> {
 			new PreferredLanguageDialog(getActivity()).show();

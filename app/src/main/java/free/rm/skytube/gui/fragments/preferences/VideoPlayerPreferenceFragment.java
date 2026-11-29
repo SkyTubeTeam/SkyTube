@@ -31,13 +31,11 @@ import org.xmlpull.v1.XmlPullParserException;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
 
-import free.rm.skytube.BuildConfig;
 import free.rm.skytube.R;
 import free.rm.skytube.app.EventBus;
 import free.rm.skytube.app.SkyTubeApp;
@@ -51,16 +49,6 @@ public class VideoPlayerPreferenceFragment extends BasePreferenceFragment {
 	@Override
 	protected void showPreferencesInternal(String rootKey) {
 		addPreferencesFromResource(R.xml.preference_video_player);
-
-		// if we are running an OSS version, then remove the last option (i.e. the "official" player
-		// option)
-		if (BuildConfig.FLAVOR.equals("oss")) {
-			final ListPreference    videoPlayersListPref = getPreferenceManager().findPreference(getString(R.string.pref_key_choose_player));
-			final CharSequence[]    videoPlayersList = videoPlayersListPref.getEntries();
-			CharSequence[]          modifiedVideoPlayersList = Arrays.copyOf(videoPlayersList, videoPlayersList.length - 1);
-
-			videoPlayersListPref.setEntries(modifiedVideoPlayersList);
-		}
 
 		Preference creditsPref = findPreference(getString(R.string.pref_key_switch_volume_and_brightness));
 		creditsPref.setOnPreferenceClickListener(preference -> {

@@ -51,9 +51,6 @@ import androidx.core.net.ConnectivityManagerCompat;
 import androidx.multidex.MultiDexApplication;
 import androidx.preference.PreferenceManager;
 
-import com.google.api.client.googleapis.json.GoogleJsonError;
-import com.google.api.client.googleapis.json.GoogleJsonResponseException;
-
 import org.ocpsoft.prettytime.PrettyTime;
 import org.schabi.newpipe.extractor.exceptions.ReCaptchaException;
 
@@ -388,7 +385,7 @@ public class SkyTubeApp extends MultiDexApplication {
             handleRecaptchaException(ctx, (ReCaptchaException) throwable);
             return;
         }
-        final String message = getMessage(throwable);
+        final String message = throwable.getMessage();
         if (message != null) {
             Log.e(TAG, "Error: " + message);
 
@@ -401,21 +398,6 @@ public class SkyTubeApp extends MultiDexApplication {
             }
 
             Toast.makeText(ctx, toastText, Toast.LENGTH_LONG).show();
-        }
-    }
-
-    @Nullable
-    private static String getMessage(@NonNull Throwable throwable) {
-        if (throwable instanceof GoogleJsonResponseException) {
-            GoogleJsonResponseException exception = (GoogleJsonResponseException) throwable;
-            List<GoogleJsonError.ErrorInfo> errors = exception.getDetails().getErrors();
-            if (errors != null && !errors.isEmpty()) {
-                return  "Server error:" + errors.get(0).getMessage()+ ", reason: "+ errors.get(0).getReason();
-            } else {
-                return exception.getDetails().getMessage();
-            }
-        } else {
-            return throwable.getMessage();
         }
     }
 

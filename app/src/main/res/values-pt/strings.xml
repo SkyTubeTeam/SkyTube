@@ -13,9 +13,7 @@
     <string name="video">Vídeo</string>
     <string name="trending_in">Tendências (%s)</string>
     <string name="most_popular">Mais popular</string>
-    <string name="featured">Destaques</string>
     <string name="LIVE">Em direto</string>
-    <string name="launch_offical_player_error">Não foi possível iniciar a aplicação YouTube. Certifique-se de que está instalada.</string>
     <string name="search_videos">Procurar vídeos</string>
     <string name="ok">OK</string>
     <string name="error">Erro</string>

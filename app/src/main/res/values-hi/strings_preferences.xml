@@ -19,9 +19,6 @@
     <string name="pref_title_disable_screen_gestures">कोई वीडियो इशारे नहीं</string>
     <string name="pref_category_video_resolutions">वीडियो रेजोल्यूशन</string>
     <string name="pref_title_switch_volume_and_brightness">स्विच वॉल्यूम और ब्राइटनेस जेस्चर</string>
-    <string name="pref_summary_youtube_api_key">इसके बजाय उपयोग करने के लिए एक व्यक्तिगत YouTube API कुंजी दर्ज करें।</string>
-    <string name="pref_youtube_api_key_custom">नई YouTube API कुंजी का उपयोग करने के लिए ऐप्लिकेशन को पुनरारंभ करें।</string>
-    <string name="pref_title_use_newpipe_backend">न्यूपाइप बैक-एंड</string>
     <string name="pref_title_use_dislike_api">नापसंद काउंटर लौटाऐं</string>
     <string name="pref_summary_download_to_separate_directories">चैनल के नाम के आधार पर फ़ोल्डर में वीडियो सहेजता है।</string>
     <string name="pref_title_video_download_folder">वीडियो डाउनलोड फ़ोल्डर</string>
@@ -35,7 +32,6 @@
     <string name="channel_blacklist_update_failure">दिए गए चैनल(स) को इनकार सूची से नहीं निकाला जा सका…</string>
     <string name="channel_whitelist_updated">नई चैनल अनुमति सूची का उपयोग करने के लिए वीडियो रीफ्रेश करें।</string>
     <string name="channel_unwhitelist_success">नई चैनल अनुमति सूची का उपयोग करने के लिए वीडियो रीफ्रेश करें।</string>
-    <string name="pref_summary_preferred_regions">चुनें कि किस क्षेत्र से \"चुनिंदा\" वीडियो प्राप्त करना है: %s</string>
     <string name="pref_summary_dislikes_filter">उच्च नापसंद वाले वीडियो फ़िल्टर करें: %s</string>
     <string name="pref_title_enable_sponsorblock">स्पांसर ब्लॉक सक्षम करें</string>
     <string name="pref_summary_enable_sponsorblock">प्रायोजकों, इंटरैक्शन रिमाइंडर और अन्य के लिए समर्पित वीडियो सेगमेंट को ऑटो-स्किप करें</string>
@@ -92,10 +88,6 @@
     <string name="pref_title_enable_immersive_mode">इमर्सिव मोड</string>
     <string name="pref_summary_enable_immersive_mode">प्लेबैक के दौरान नेविगेशन बार और स्टेटस बार छुपाएं।</string>
     <string name="pref_summary_switch_volume_and_brightness">वॉल्यूम नियंत्रण को दाईं ओर और चमक को बाईं ओर रखता है।</string>
-    <string name="pref_title_youtube_api_key">यूट्यूब एपीआई कुंजी</string>
-    <string name="pref_youtube_api_key_error">आपके द्वारा दर्ज की गई एपीआई कुंजी को मान्य नहीं किया जा सका।</string>
-    <string name="pref_youtube_api_key_default">इसके बजाय डिफ़ॉल्ट YouTube API कुंजी का उपयोग करने के लिए ऐप को पुनरारंभ करें।</string>
-    <string name="pref_summary_use_newpipe_backend">YouTube तक पहुँचने के लिए NewPipe API का उपयोग करें…</string>
     <string name="restart">पुनर्प्रारंभ करें</string>
     <string name="pref_summary_subscriptions_alphabetical_order">सब्स्क्राइब्ड चैनलों को वर्णानुक्रम में सूचीबद्ध करता है।</string>
     <string name="pref_summary_use_dislike_api">रिटर्न youtubedislike.com का उपयोग करके नापसंद काउंटर लौटाएं</string>
@@ -131,7 +123,6 @@
     <string name="channel_whitelist_update_failure">दिए गए चैनल की अनुमति सूची में नहीं जोड़ा जा सका।</string>
     <string name="channel_unwhitelist_failure">अनुमति चैनलों की सूची से दिए गए चैनलों को हटाने में विफल रहा</string>
     <string name="pref_languages_filter_category">भाषा और क्षेत्र फ़िल्टर</string>
-    <string name="pref_title_preferred_regions">पसंदीदा क्षेत्र</string>
     <string name="pref_title_preferred_languages">पसंदीदा भाषा(एं)</string>
     <string name="disabled">अक्षम किये</string>
     <string name="pref_summary_preferred_languages">अपनी पसंदीदा भाषाओं का चयन करें।</string>

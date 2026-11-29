@@ -5,9 +5,7 @@
     <string name="error">Fehler</string>
     <string name="ok">OK</string>
     <string name="search_videos">Videos suchen</string>
-    <string name="launch_offical_player_error">Der offizielle YouTube-Player konnte nicht gestartet werden. Stellen Sie sicher, dass er installiert ist.</string>
     <string name="LIVE">Live</string>
-    <string name="featured">Empfohlen</string>
     <string name="most_popular">Beliebt</string>
     <string name="video">Video</string>
     <string name="videos">Videos</string>

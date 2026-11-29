@@ -34,7 +34,6 @@
 \nBu tətbiq faydalı olacağı ümidi ilə yayılır, lakin heç bir ZƏMANƏT OLMADAN; hətta SATIŞA QARŞILIQ və ya XÜSUSİ MƏQSƏD ÜÇÜN UYĞUNLUQ üçün nəzərdə tutulan zəmanət olmadan. Ətraflı məlumat üçün GNU Ümumi İctimai Lisenziyasına baxın.
 \n
 \nSiz bu tətbiqlə yanaşı GNU Ümumi İctimai Lisenziyasının surətini almalıydınız. Yoxdursa, baxın&lt;https://www.gnu.org/licenses/&gt;</string>
-    <string name="pref_youtube_api_key_error">Daxil etdiyiniz API Açarını təsdiqləmək mümkün olmadı.</string>
     <string name="pref_summary_subscriptions_alphabetical_order">Abunə olunmuş Kanalları əlifba sırası ilə sıralayır.</string>
     <string name="pref_category_download_resolutions">Endirmələr üçün video keyfiyyəti</string>
     <string name="pref_video_download_minimum_resolution_title">Ən Aşağı Video Endirmə Keyfiyyəti</string>
@@ -92,12 +91,6 @@
     <string name="pref_summary_enable_immersive_mode">Oynatma zamanı naviqasiya panelini və status panelini gizlədin.</string>
     <string name="pref_title_switch_volume_and_brightness">Səs və Parlaqlıq Jestini Dəyişdirin</string>
     <string name="pref_summary_switch_volume_and_brightness">Səs səviyyəsi nəzarətin sağda, parlaqlığı isə solda yerləşdirir.</string>
-    <string name="pref_title_youtube_api_key">YouTube API açarı</string>
-    <string name="pref_summary_youtube_api_key">Əvəzində istifadə etmək üçün şəxsi YouTube API açarı daxil edin.</string>
-    <string name="pref_youtube_api_key_custom">Yeni YouTube API açarın istifadə etmək üçün tətbiqi yenidən başlat.</string>
-    <string name="pref_youtube_api_key_default">Əvəzində ilkin YouTube API açarın istifadə etmək üçün tətbiqi yenidən başlat.</string>
-    <string name="pref_title_use_newpipe_backend">NewPipe arxa ucu</string>
-    <string name="pref_summary_use_newpipe_backend">YouTube-a daxil olmaq üçün NewPipe API\'sini istifadə edin…</string>
     <string name="restart">Yenidən Başladın</string>
     <string name="pref_title_subscriptions_alphabetical_order">Kanalları Əlifba Sırası İlə Sıralayın</string>
     <string name="pref_category_downloads">Endirmələr</string>
@@ -134,8 +127,6 @@
     <string name="channel_unwhitelist_success">Yeni kanal ağ siyahısını istifadə etmək üçün videoları yeniləyin.</string>
     <string name="channel_unwhitelist_failure">Verilmiş kanal(lar)ı ağ siyahıdan silmək alınmadı</string>
     <string name="pref_languages_filter_category">Dil və Bölgə Filtrləri</string>
-    <string name="pref_title_preferred_regions">Üstünlük Verilən Bölgə</string>
-    <string name="pref_summary_preferred_regions">\"Seçilmiş\" videonu əldə etmək üçün hansı bölgədən istifadə ediləcəyini seçin: %s</string>
     <string name="pref_title_preferred_languages">Üstünlük Verilən Dil(lər)</string>
     <string name="pref_summary_preferred_languages">Üstünlük verdiyiniz dilləri seçin.</string>
     <string name="no_preferred_lang_selected">Üstünlük verilən dil seçilməyib.</string>

@@ -34,9 +34,6 @@ public class FragmentNames {
         if (MOST_POPULAR_VIDEOS_FRAGMENT.equals(key)) {
             return app.getString(R.string.trending_in, app.getAppSettings().getPreferredContentCountry());
         }
-        if (FEATURED_VIDEOS_FRAGMENT.equals(key)) {
-            return app.getString(R.string.featured);
-        }
         if (SUBSCRIPTIONS_FEED_FRAGMENT.equals(key)) {
             return app.getString(R.string.feed);
         }

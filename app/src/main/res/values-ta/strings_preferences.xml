@@ -14,9 +14,6 @@
     <string name="pref_summary_feed_notification">குழுசேர்ந்த சேனல்களிலிருந்து புதிய வீடியோக்களை எவ்வளவு அடிக்கடி தேடுவது: %s</string>
     <string name="pref_title_screen_orientation">திரை நோக்குநிலை</string>
     <string name="pref_title_switch_volume_and_brightness">ஸ்விட்ச் வால்யூம் மற்றும் பிரகாசம் சைகை</string>
-    <string name="pref_youtube_api_key_default">அதற்கு பதிலாக இயல்புநிலை YouTube API விசையைப் பயன்படுத்த பயன்பாட்டை மறுதொடக்கம் செய்யுங்கள்.</string>
-    <string name="pref_title_use_newpipe_backend">NewPipe பின்-இறுதி</string>
-    <string name="pref_summary_use_newpipe_backend">YouTube ஐ அணுக NewPipe API ஐப் பயன்படுத்தவும்…</string>
     <string name="restart">மறுதொடக்கம்</string>
     <string name="pref_summary_use_dislike_api">returnyoutubedislike.com பயன்படுத்தி வெறுப்பு கவுண்டரைத் திரும்பப் பெறவும்</string>
     <string name="pref_title_subscriptions_alphabetical_order">சேனல்களை அகர வரிசைப்படி வரிசைப்படுத்தவும்</string>
@@ -75,9 +72,6 @@
     <string name="pref_summary_disable_screen_gestures">வீடியோக்களில் ஒலியளவு, பிரகாசம் மற்றும் முன்னோக்கி / பின்னோக்கி தேடுவதைக் கட்டுப்படுத்த சைகைகளை அணைக்கவும்.</string>
     <string name="pref_video_continuous_repeat_toggle">தொடர் திரும்பத் திரும்ப</string>
     <string name="pref_summary_switch_volume_and_brightness">தொகுதி கட்டுப்பாட்டை வலதுபுறத்திலும், பிரகாசத்தை இடதுபுறத்திலும் வைக்கிறது.</string>
-    <string name="pref_title_youtube_api_key">YouTube API விசை</string>
-    <string name="pref_summary_youtube_api_key">அதற்கு பதிலாக பயன்படுத்த தனிப்பட்ட YouTube API விசையை உள்ளிடவும்.</string>
-    <string name="pref_youtube_api_key_error">நீங்கள் உள்ளிட்ட API விசையை செல்லுபடியாக்க இயலவில்லை.</string>
     <string name="pref_summary_subscriptions_alphabetical_order">சேனல்களை அகர வரிசைப்படி பட்டியலிடுகிறது.</string>
     <string name="pref_category_downloads">பதிவிறக்கங்கள்</string>
     <string name="pref_category_video_resolutions">வீடியோ தீர்மானம்</string>
@@ -88,14 +82,12 @@
     <string name="add">சேர்</string>
     <string name="block">தடு</string>
     <string name="please_wait">தயவுசெய்து காத்திருங்கள்…</string>
-    <string name="pref_summary_preferred_regions">எந்தப் பகுதியிலிருந்து \"சிறப்பு\" வீடியோவைப் பெறுவது என்பதைத் தேர்ந்தெடுக்கவும்: %s</string>
     <string name="pref_title_preferred_languages">விருப்பமான மொழி(கள்)</string>
     <string name="pref_playback_status_cleared">பிளேபேக் நிலை அழிக்கப்பட்டது.</string>
     <string name="pref_title_default_content_country">இயல்புநிலை உள்ளடக்க நாடு</string>
     <string name="pref_summary_download_to_separate_directories">சேனல் பெயர் அடிப்படையில் கோப்புறைகளில் வீடியோக்களை சேமிக்கிறது.</string>
     <string name="pref_popup_title_video_download_folder">கோப்புறையை தேர்ந்தெடு</string>
     <string name="pref_title_video_download_folder">வீடியோ பதிவிறக்க கோப்புறை</string>
-    <string name="pref_title_preferred_regions">விரும்பும் பகுதி</string>
     <string name="pref_title_channel_whitelist">சேனல் அனுமதி பட்டியல்</string>
     <string name="input_channel_url">அனுமதிக்க வேண்டிய சேனல் URLகள்:</string>
     <string name="channel_already_whitelisted">சேனல் ஏற்கனவே அனுமதிக்கப்பட்ட பட்டியலில் சேர்க்கப்பட்டுள்ளது.</string>
@@ -148,7 +140,6 @@
     <string name="pref_summary_hide_tabs">காண்பிக்க வேண்டாம் தாவல்களைத் தேர்வுசெய்க. மறுதொடக்கம் தேவை.</string>
     <string name="pref_hide_tabs_restart">பயன்பாட்டை மறுதொடக்கம் செய்யுங்கள், இந்த தாவல்களைப் பயன்படுத்தவும்.</string>
     <string name="pref_summary_enable_immersive_mode">பிளேபேக்கின் போது வழிசெலுத்தல் பட்டி மற்றும் நிலைப் பட்டியை மறை.</string>
-    <string name="pref_youtube_api_key_custom">புதிய YouTube API விசையைப் பயன்படுத்த பயன்பாட்டை மறுதொடக்கம் செய்யுங்கள்.</string>
     <string name="pref_video_download_minimum_resolution_title">குறைந்த வீடியோ பதிவிறக்க தீர்மானம்</string>
     <string name="pref_key_video_quality_for_downloads_summary">இவற்றுக்கு உகந்ததாக்கவும்: %s</string>
     <string name="pref_key_video_quality_metered_title">மீட்டரில் வீடியோ தரத் தேர்வு</string>
