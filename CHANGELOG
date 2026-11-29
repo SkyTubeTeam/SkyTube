@@ -1,3 +1,9 @@
+v3.005 - 2026-11-29
+ - Add a filter panel for subscriptions, bookmarks and downloads (title, publish date, duration and watched state)
+ - Consolidate the separate databases into one, automatically migrating existing data and older backups
+ - Optimize the cleaner dialog database usage
+ - Upgrade Gradle and the Android build tooling
+
 v3.004 - 2026-11-25
  - Add audio language, audio quality and subtitle selectors for playback
  - Keep the track selectors in sync with the player controls and hide the language selector when there is only one language

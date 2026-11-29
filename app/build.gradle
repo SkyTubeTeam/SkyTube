@@ -16,8 +16,8 @@ android {
         //noinspection ExpiredTargetSdkVersion
         targetSdk = 28
 
-        versionName = "3.004"
-        versionCode = 64
+        versionName = "3.005"
+        versionCode = 65
 
         // Third party devs:  pls be ethical and change the below keys
         buildConfigField 'String', 'YOUTUBE_API_KEYS_DEBUG', '""'

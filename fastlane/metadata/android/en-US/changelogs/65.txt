@@ -1,0 +1,4 @@
+* Add a filter panel for subscriptions, bookmarks and downloads (title, date, duration and watched state)
+* Consolidate the databases into one, migrating existing data and older backups
+* Optimize database usage in the cleaner dialog
+* Upgrade Gradle and the Android build tooling
