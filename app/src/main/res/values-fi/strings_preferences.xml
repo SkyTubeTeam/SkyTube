@@ -33,8 +33,6 @@
     <string name="no_preferred_lang_selected">Ei ensisijaista kieltä valittuna.</string>
     <string name="pref_summary_preferred_languages">Valitse ensisijaiset kielet.</string>
     <string name="pref_title_preferred_languages">Ensisijaiset kielet</string>
-    <string name="pref_summary_preferred_regions">Valitse alue, josta haluat saada \"Näytteillä\" videon: %s</string>
-    <string name="pref_title_preferred_regions">Ensisijainen alue</string>
     <string name="pref_languages_filter_category">Kieli- ja aluesuodattimet</string>
     <string name="channel_unwhitelist_failure">Annettujen kanavien poistaminen sallittujen kanavien luettelosta epäonnistui</string>
     <string name="channel_unwhitelist_success">Virkistä videot käyttääksesi uutta sallittujen kanavaluetteloa.</string>
@@ -82,13 +80,6 @@
     <string name="pref_summary_subscriptions_alphabetical_order">Luettelee tilatut kanavat aakkosjärjestyksessä.</string>
     <string name="pref_title_subscriptions_alphabetical_order">Lajittele kanavat aakkosjärjestyksessä</string>
     <string name="restart">Käynnistä uudelleen</string>
-    <string name="pref_summary_use_newpipe_backend">Käytä NewPipen API:a päästäksesi YouTubeen…</string>
-    <string name="pref_title_use_newpipe_backend">NewPipe-taustapää</string>
-    <string name="pref_youtube_api_key_default">Käynnistä sovellus uudelleen käyttääksesi sen sijaan YouTube-sovellusliittymän oletusavainta.</string>
-    <string name="pref_youtube_api_key_custom">Käynnistä sovellus uudelleen käyttääksesi uutta YouTube API -avainta.</string>
-    <string name="pref_youtube_api_key_error">Syöttämääsi API-avainta ei voitu vahvistaa.</string>
-    <string name="pref_summary_youtube_api_key">Syötä henkilökohtainen YouTube API -avain käytettäväksi sen sijaan.</string>
-    <string name="pref_title_youtube_api_key">YouTube API -avain</string>
     <string name="pref_summary_switch_volume_and_brightness">Asettaa äänenvoimakkuuden säädön oikealle ja kirkkaudensäädön vasemmalle.</string>
     <string name="pref_summary_enable_immersive_mode">Piilota navigaatiopalkki ja tilapalkki toiston ajaksi.</string>
     <string name="pref_title_enable_immersive_mode">Mukaansatempaava tila</string>

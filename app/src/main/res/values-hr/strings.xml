@@ -6,9 +6,7 @@
     <string name="error">Greška</string>
     <string name="ok">U redu</string>
     <string name="search_videos">Pretraži videa</string>
-    <string name="launch_offical_player_error">Nije bilo moguće pokrenuti službeni YouTube player. Provjeri, je li instaliran.</string>
     <string name="LIVE">Uživo</string>
-    <string name="featured">Istaknuti</string>
     <string name="most_popular">Najpopularniji</string>
     <string name="video">Video</string>
     <string name="videos">Videa</string>

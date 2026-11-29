@@ -6,9 +6,7 @@
     <string name="error">خطا</string>
     <string name="ok">تایید</string>
     <string name="search_videos">جستجوی ویدئوها</string>
-    <string name="launch_offical_player_error">خطایی حین اجرای پخش‌کننده رسمی یوتیوب گوگل رخ داد. اطمینان حاصل کنید که این برنامه روی دستگاه شما نصب باشد.</string>
     <string name="LIVE">زنده</string>
-    <string name="featured">ویدئوی شاخص</string>
     <string name="most_popular">محبوب‌ترین</string>
     <string name="video">ویدئو</string>
     <string name="videos">ویدئوها</string>

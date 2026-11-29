@@ -23,8 +23,6 @@
     <string name="no_preferred_lang_selected">Không có ngôn ngữ ưu tiên nào được chọn.</string>
     <string name="pref_summary_preferred_languages">Chọn các ngôn ngữ được ưu tiên của bạn.</string>
     <string name="pref_title_preferred_languages">Ngôn ngữ được ưu tiên</string>
-    <string name="pref_summary_preferred_regions">Chọn khu vực để lấy video \"Nổi bật\" từ đó: %s</string>
-    <string name="pref_title_preferred_regions">Khu vực được ưu tiên</string>
     <string name="pref_languages_filter_category">Bộ lọc ngôn ngữ và khu vực</string>
     <string name="channel_unwhitelist_failure">Không thể xóa (các) kênh nhất định khỏi danh sách kênh được phép</string>
     <string name="channel_unwhitelist_success">Làm mới video để sử dụng danh sách kênh được phép mới.</string>
@@ -70,13 +68,6 @@
     <string name="pref_summary_subscriptions_alphabetical_order">Liệt kê các kênh đã đăng ký theo thứ tự bảng chữ cái.</string>
     <string name="pref_title_subscriptions_alphabetical_order">Sắp xếp các kênh theo thứ tự bảng chữ cái</string>
     <string name="restart">Khởi động lại</string>
-    <string name="pref_summary_use_newpipe_backend">Sử dụng API NewPipe để truy cập YouTube…</string>
-    <string name="pref_title_use_newpipe_backend">Back-end NewPipe</string>
-    <string name="pref_youtube_api_key_default">Khởi động lại ứng dụng để quay về mã API YouTube mặc định.</string>
-    <string name="pref_youtube_api_key_custom">Hãy khởi động lại ứng dụng để sử dụng mã API YouTube mới.</string>
-    <string name="pref_youtube_api_key_error">Không thể xác minh mã API bạn đã nhập.</string>
-    <string name="pref_summary_youtube_api_key">Nhập mã API YouTube cá nhân để sử dụng thay vào đó.</string>
-    <string name="pref_title_youtube_api_key">Mã API của YouTube</string>
     <string name="pref_summary_switch_volume_and_brightness">Đặt cử chỉ điều khiển âm lượng vào bên phải, và điều khiển độ sáng vào bên trái.</string>
     <string name="pref_title_switch_volume_and_brightness">Hoán đổi cử chỉ âm lượng và độ sáng</string>
     <string name="pref_summary_enable_immersive_mode">Ẩn thanh điều hướng và thanh trạng thái trong khi phát.</string>

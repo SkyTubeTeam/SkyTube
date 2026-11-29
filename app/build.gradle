@@ -19,9 +19,6 @@ android {
         versionName = "3.006"
         versionCode = 66
 
-        // Third party devs:  pls be ethical and change the below keys
-        buildConfigField 'String', 'YOUTUBE_API_KEYS_DEBUG', '""'
-        buildConfigField 'String[]', 'YOUTUBE_API_KEYS', '{}'
         buildConfigField 'String', 'SKYTUBE_WEBSITE', '"https://github.com/SkyTubeTeam/SkyTube"'
         buildConfigField 'String', 'SKYTUBE_WEBSITE_CREDITS', '"https://raw.githubusercontent.com/SkyTubeTeam/SkyTube/master/contributors.txt"'
         buildConfigField 'String', 'SKYTUBE_ISSUES_URL', '"https://github.com/SkyTubeTeam/SkyTube/issues/new/choose"'
@@ -54,9 +51,8 @@ android {
             resValue "string", "app_name", "SkyTube"
             resValue "string", "app_flavor", "OSS"
             dimension = "skytube"
-            buildConfigField 'String[]', 'YOUTUBE_API_KEYS', '{}'
         }
-        // 99% Open-source edition:  uses the YouTube Player Jar [i.e. proprietary module - optional usage]
+        // 99% Open-source edition: uses closed-source Chromecast support
         extra {
             applicationIdSuffix = ".extra"
             resValue "string", "app_name", "SkyTube Extra"
@@ -212,13 +208,6 @@ dependencies {
     implementation "com.github.TeamNewPipe:nanojson:e9d656ddb49a412a5a0a5d5ef20ca7ef09549996"
 
     // YouTube modules
-    implementation 'com.github.SkyTubeTeam.google-http-java-client:google-http-client-android:e726c5718d'
-
-    implementation('com.google.apis:google-api-services-youtube:v3-rev20200423-1.30.9') {
-        exclude group: 'com.google.http-client', module: 'google-http-client'
-        exclude group: 'com.google.http-client', module: 'google-http-client-jackson2'
-    }
-
     // implementation 'com.github.SkyTubeTeam.NewPipeExtractor:NewPipeExtractor:0c8e500efd'
     implementation 'com.github.SkyTubeTeam:NewPipeExtractor:skytube-2026-10-24'
 
@@ -250,8 +239,6 @@ dependencies {
 
 /** Flavor **/
     // Proprietary modules
-    // Official YouTube Android Player API
-    extraImplementation files('libs/YouTubeAndroidPlayerApi.jar')
     extraImplementation 'com.google.android.gms:play-services-cast-framework:20.0.0'
     extraImplementation 'com.sothree.slidinguppanel:library:3.4.0'
     extraImplementation 'com.github.rahatarmanahmed:circularprogressview:2.5.0'

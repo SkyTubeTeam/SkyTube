@@ -2,8 +2,6 @@
 <resources>
     <string name="preferences">設定</string>
     <string name="pref_languages_filter_category">言語と地域フィルター</string>
-    <string name="pref_title_preferred_regions">お好みの地域</string>
-    <string name="pref_summary_preferred_regions">「おすすめ」動画の取得用の地域: %s</string>
     <string name="pref_title_preferred_languages">優先する言語</string>
     <string name="pref_summary_preferred_languages">希望する言語を選択してください。</string>
     <string name="pref_video_player_category">動画プレーヤー</string>
@@ -60,11 +58,6 @@
         <item>縦向き</item>
         <item>デバイスセンサー</item>
     </string-array>
-    <string name="pref_title_youtube_api_key">YouTube API キー</string>
-    <string name="pref_summary_youtube_api_key">代わりに使用する個人用 YouTube API キーを入力します。</string>
-    <string name="pref_youtube_api_key_error">入力された API キーを検証できませんでした。</string>
-    <string name="pref_youtube_api_key_custom">アプリを再起動して、新しい YouTube API キーを使用してください。</string>
-    <string name="pref_youtube_api_key_default">代わりにデフォルトの YouTube API キーを使用するにはアプリを再起動してください。</string>
     <string name="restart">再起動</string>
     <string name="pref_title_disable_search_history">検索履歴なし</string>
     <string name="pref_summary_disable_search_history">検索履歴の消去と無効化。</string>
@@ -150,8 +143,6 @@
     <string name="pref_popup_title_video_download_folder">フォルダーを選択</string>
     <string name="pref_category_download_resolutions">ダウンロードする動画の解像度</string>
     <string name="pref_category_video_resolutions">動画の解像度</string>
-    <string name="pref_summary_use_newpipe_backend">NewPipeAPIを使用してYouTubeにアクセスします…</string>
-    <string name="pref_title_use_newpipe_backend">NewPipeバックエンド</string>
     <string name="pref_summary_switch_volume_and_brightness">音量調整を右に、明るさを左に配置します。</string>
     <string name="pref_title_switch_volume_and_brightness">音量と明るさのジェスチャーを入れ替える</string>
     <string name="pref_summary_enable_immersive_mode">再生中はナビゲーションバーとステータスバーを非表示にします。</string>

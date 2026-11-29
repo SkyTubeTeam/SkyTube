@@ -422,36 +422,31 @@ public class CommentsAdapter extends BaseExpandableListAdapter {
     public static @Nullable BaseExpandableListAdapter createAdapter(Context context, Linker.CurrentActivity currentActivity,
                                                                     String videoId, ExpandableListView expandableListView, View commentsProgressBar, View noVideoCommentsView,
                                                                     View disabledCommentsView) {
-        if (SkyTubeApp.getSettings().isUseNewPipe()) {
-            try {
-                CommentPagerInterface commentPager = NewPipeService.get().getCommentPager(videoId);
-                LayoutInflater layoutInflater = LayoutInflater.from(expandableListView.getContext());
+        try {
+            CommentPagerInterface commentPager = NewPipeService.get().getCommentPager(videoId);
+            LayoutInflater layoutInflater = LayoutInflater.from(expandableListView.getContext());
 
-                // Create icons for production use
-                IconicsDrawable heartedIcon = new IconicsDrawable(context)
-                        .icon(MaterialDesignIconic.Icon.gmi_favorite)
-                        .color(IconicsColor.colorInt(Color.RED))
-                        .size(IconicsSize.TOOLBAR_ICON_SIZE)
-                        .padding(IconicsSize.TOOLBAR_ICON_PADDING);
-                IconicsDrawable pinnedIcon = new IconicsDrawable(context)
-                        .icon(MaterialDesignIconic.Icon.gmi_pin)
-                        .color(IconicsColor.colorInt(Color.RED))
-                        .size(IconicsSize.TOOLBAR_ICON_SIZE)
-                        .padding(IconicsSize.TOOLBAR_ICON_PADDING);
+            // Create icons for production use
+            IconicsDrawable heartedIcon = new IconicsDrawable(context)
+                    .icon(MaterialDesignIconic.Icon.gmi_favorite)
+                    .color(IconicsColor.colorInt(Color.RED))
+                    .size(IconicsSize.TOOLBAR_ICON_SIZE)
+                    .padding(IconicsSize.TOOLBAR_ICON_PADDING);
+            IconicsDrawable pinnedIcon = new IconicsDrawable(context)
+                    .icon(MaterialDesignIconic.Icon.gmi_pin)
+                    .color(IconicsColor.colorInt(Color.RED))
+                    .size(IconicsSize.TOOLBAR_ICON_SIZE)
+                    .padding(IconicsSize.TOOLBAR_ICON_PADDING);
 
-                CommentsAdapter commentsAdapter = new CommentsAdapter(context, currentActivity, commentPager, expandableListView,
-                        commentsProgressBar, noVideoCommentsView, disabledCommentsView, layoutInflater, heartedIcon,
-                        pinnedIcon);
-                commentsAdapter.fetchComments();
-                return commentsAdapter;
-            } catch (Exception e) {
-                Log.e(TAG, "Failed to create CommentsAdapter: " + e.getMessage(), e);
-                SkyTubeApp.notifyUserOnError(context, e);
-                return null;
-            }
-        } else {
-            return new LegacyCommentsAdapter(context, videoId, expandableListView, commentsProgressBar,
-                    noVideoCommentsView);
+            CommentsAdapter commentsAdapter = new CommentsAdapter(context, currentActivity, commentPager, expandableListView,
+                    commentsProgressBar, noVideoCommentsView, disabledCommentsView, layoutInflater, heartedIcon,
+                    pinnedIcon);
+            commentsAdapter.fetchComments();
+            return commentsAdapter;
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to create CommentsAdapter: " + e.getMessage(), e);
+            SkyTubeApp.notifyUserOnError(context, e);
+            return null;
         }
     }
 }

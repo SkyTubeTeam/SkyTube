@@ -2,8 +2,6 @@
 <resources>
     <string name="preferences">Preferenze</string>
     <string name="pref_languages_filter_category">Filtri per lingua e regione</string>
-    <string name="pref_title_preferred_regions">Regione preferita</string>
-    <string name="pref_summary_preferred_regions">Seleziona da quale regione ottenere il video \"In primo piano\": %s</string>
     <string name="pref_title_preferred_languages">Lingua/e preferita/e</string>
     <string name="pref_summary_preferred_languages">Seleziona le tue lingue preferite.</string>
     <string name="pref_video_player_category">Lettore video</string>
@@ -52,11 +50,6 @@
         <item>Portrait</item>
         <item>Device sensor</item>
     </string-array>
-    <string name="pref_title_youtube_api_key">Chiave API di YouTube</string>
-    <string name="pref_summary_youtube_api_key">Inserisci invece una chiave API YouTube personale da usare.</string>
-    <string name="pref_youtube_api_key_error">Impossibile convalidare la chiave API inserita.</string>
-    <string name="pref_youtube_api_key_custom">Riavvia l\'app per usare la nuova chiave API di YouTube.</string>
-    <string name="pref_youtube_api_key_default">Riavvia l\'app per usare invece la chiave API di YouTube predefinita.</string>
     <string name="restart">Riavvia</string>
     <string name="pref_title_feed_notification">Notifica automatica dei feed</string>
     <string name="pref_summary_feed_notification">Quanto spesso cercare nuovi video dai canali a cui sei iscritto: %s</string>
@@ -122,8 +115,6 @@
     <string name="pref_summary_video_download_folder">I video vengono scaricati in: %s</string>
     <string name="pref_title_video_download_folder">Cartella di download dei video</string>
     <string name="pref_popup_title_video_download_folder">Scegli una cartella</string>
-    <string name="pref_summary_use_newpipe_backend">Usa l\'API NewPipe per accedere a YouTube…</string>
-    <string name="pref_title_use_newpipe_backend">Back-end NewPipe</string>
     <string name="pref_summary_switch_volume_and_brightness">Posiziona il controllo del volume a destra e la luminosità a sinistra.</string>
     <string name="pref_title_switch_volume_and_brightness">Gesto di cambiamento volume e luminosità</string>
     <string name="pref_summary_enable_immersive_mode">Nascondi la barra di navigazione e la barra di stato durante la riproduzione.</string>

@@ -50,11 +50,6 @@
     <string name="pref_summary_screen_orientation">جهت پخش‌کننده ویدئو: %s</string>
     <string name="pref_title_disable_screen_gestures">غیرفعال کردن gestureهای ویدئو</string>
     <string name="pref_summary_disable_screen_gestures">خاموش کردن gesture مربوط به تغییر حجم صدا، روشنایی و عقب یا جلو راندن ویدئو.</string>
-    <string name="pref_title_youtube_api_key">کلید API یوتیوب</string>
-    <string name="pref_summary_youtube_api_key">کلید API داده یوتیوب خود را وارد کنید. برای استفاده از API پیش‌فرض، خالی رها کنید.</string>
-    <string name="pref_youtube_api_key_error">خطایی حین اعتبارسنجی کلید API وارد شده شما رخ داد.</string>
-    <string name="pref_youtube_api_key_custom">کلید معتبر است. برای استفاده از کلید API جدید، برنامه را از اول اجرا کنید.</string>
-    <string name="pref_youtube_api_key_default">برای استفاده از کلید API یوتیوب پیش‌فرض، برنامه را از اول راه‌اندازی کنید.</string>
     <string name="restart">راه‌اندازی دوباره</string>
     <string name="pref_title_subscriptions_alphabetical_order">مرتب‌سازی کانال‌ها بر اساس الفبا</string>
     <string name="pref_summary_subscriptions_alphabetical_order">اگر انتخاب شده باشد، کانال‌های مشترک شده به صورت الفبایی مرتب می‌شوند.</string>
@@ -85,8 +80,6 @@
     <string name="channel_unwhitelist_success">فهرست سفید کانال، به‌روز شد. ویدئوها را تازه‌سازی کنید.</string>
     <string name="channel_unwhitelist_failure">ناتوانی در حذف کانال(های) مورد نظر از فهرست سفید…</string>
     <string name="pref_languages_filter_category">فیلتر منطقه‌ای و زبانی</string>
-    <string name="pref_title_preferred_regions">منطقه مورد نظر</string>
-    <string name="pref_summary_preferred_regions">منطقه مورد نظر را انتخاب کنید. این منطقه برای گزینش «ویدئوهای شاخص» استفاده می‌شود: %s</string>
     <string name="pref_title_preferred_languages">زبان(های) مورد نظر</string>
     <string name="pref_summary_preferred_languages">زبان‌های مورد نظرتان را انتخاب کنید.</string>
     <string name="no_preferred_lang_selected">گزینه‌ای به عنوان زبان مورد نظر انتخاب نشده است. تنظیمات نادیده گرفته خواهند شد.</string>

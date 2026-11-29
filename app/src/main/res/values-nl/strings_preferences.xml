@@ -2,8 +2,6 @@
 <resources>
     <string name="preferences">Instellingen</string>
     <string name="pref_languages_filter_category">Taal- en Regiofilters</string>
-    <string name="pref_title_preferred_regions">Voorkeursregio</string>
-    <string name="pref_summary_preferred_regions">Kies van welke regio je \"Uitgelichte\" video\'s krijgt: %s</string>
     <string name="pref_title_preferred_languages">Voorkeurstaal/-talen</string>
     <string name="pref_summary_preferred_languages">Kies één of meer voorkeurstalen.</string>
     <string name="pref_video_player_category">Videospeler</string>
@@ -52,11 +50,6 @@
         <item>Portret</item>
         <item>Apparaatsensor</item>
     </string-array>
-    <string name="pref_title_youtube_api_key">YouTube API-sleutel</string>
-    <string name="pref_summary_youtube_api_key">Voer een persoonlijke YouTube API-sleutel in om die te gebruiken.</string>
-    <string name="pref_youtube_api_key_error">Kan de ingevoerde API-sleutel niet valideren.</string>
-    <string name="pref_youtube_api_key_custom">Herstart de app om de nieuwe YouTube API-sleutel te gebruiken.</string>
-    <string name="pref_youtube_api_key_default">Herstart de app om de standaard YouTube API-sleutel te gebruiken.</string>
     <string name="restart">Herstarten</string>
     <string name="pref_title_feed_notification">Automatische feed-melding</string>
     <string name="pref_summary_feed_notification">Hoe vaak er gecontroleerd moet worden op nieuwe video\'s van geabonneerde kanalen: %s</string>
@@ -122,8 +115,6 @@
     <string name="pref_summary_video_download_folder">Video\'s worden opgeslagen in %s</string>
     <string name="pref_title_video_download_folder">Videodownloadmap</string>
     <string name="pref_popup_title_video_download_folder">Map kiezen</string>
-    <string name="pref_summary_use_newpipe_backend">NewPipe-API gebruiken voor YouTube-toegang…</string>
-    <string name="pref_title_use_newpipe_backend">NewPipe-backend</string>
     <string name="pref_summary_switch_volume_and_brightness">Plaatst de volumeregeling rechts en de helderheidsregeling links.</string>
     <string name="pref_summary_enable_immersive_mode">Verberg de navigatie- en statusbalk tijdens het afspelen.</string>
     <string name="pref_title_switch_volume_and_brightness">Volume- en helderheidsgebaar omwisselen</string>

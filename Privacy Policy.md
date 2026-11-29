@@ -8,11 +8,7 @@ If you decide to use this software, it means you have read and accepted all term
 **SkyTube** requires the permission to access your device storage, to save and read, modify your downloads.
 
 # Types of data collected
-* **Personal Data**
-You can decide to provide your **Youtube API Key**. However this isn’t mandatory. Users can leave blank to use the default settings provided by **SKyTube**.
-* **Usage Data**
-The app records the user’s **Youtube API key**, provided by the user. 
-The app also records the following information:
+SkyTube does not require an account. The app records the following information:
 * Bookmarks.
 * Subscriptions.
 * Downloads.
@@ -22,7 +18,7 @@ The app also records the following information:
 **However, video and search history can be disabled from being recorded by the user**.
 
 # Security of data
-There are no security breaches that may occur while utilizing the **SkyTube** software. In any case, with the addition of user’s **Youtube API**, it is necessary for users to read how YouTube secures users data collected while making use of the **SkyTube** software. The developer of **SkyTube** will not be held responsible for any issues arising from using the software.
+There are no security breaches that may occur while utilizing the **SkyTube** software. The developer of **SkyTube** will not be held responsible for any issues arising from using the software.
 
 # Age limit
 **SkyTube** is a general utility application with functionalities that does not constrain its use from being utilized by any age review, asides from generally expressed in an arrangement or law controlling that locale.

@@ -32,7 +32,6 @@ public class VideoCategoryTest {
         assertTrue(VideoCategory.BOOKMARKS_VIDEOS.isFeedFilteringEnabled());
         assertTrue(VideoCategory.DOWNLOADED_VIDEOS.isFeedFilteringEnabled());
 
-        assertFalse(VideoCategory.FEATURED.isFeedFilteringEnabled());
         assertFalse(VideoCategory.MOST_POPULAR.isFeedFilteringEnabled());
         assertFalse(VideoCategory.SEARCH_QUERY.isFeedFilteringEnabled());
         assertFalse(VideoCategory.CHANNEL_VIDEOS.isFeedFilteringEnabled());

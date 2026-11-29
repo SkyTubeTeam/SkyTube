@@ -2,8 +2,6 @@
 <resources>
     <string name="preferences">Tercihler</string>
     <string name="pref_languages_filter_category">Dil ve Bölge Filtreleri</string>
-    <string name="pref_title_preferred_regions">Tercih Edilen Bölge</string>
-    <string name="pref_summary_preferred_regions">\"Öne Çıkanlar\" için hangi bölgeden videoların alınacağını seçin: %s</string>
     <string name="pref_title_preferred_languages">Tercih Edilen Dil(ler)</string>
     <string name="pref_summary_preferred_languages">Tercih ettiğiniz dilleri seçin.</string>
     <string name="pref_video_player_category">Video Oynatıcı</string>
@@ -60,11 +58,6 @@
         <item>Dikey</item>
         <item>Aygıt algılayıcısı</item>
     </string-array>
-    <string name="pref_title_youtube_api_key">YouTube API anahtarı</string>
-    <string name="pref_summary_youtube_api_key">Bunun yerine kullanmak için kişisel bir YouTube API anahtarı girin.</string>
-    <string name="pref_youtube_api_key_error">Girdiğiniz API Anahtarı doğrulanamadı.</string>
-    <string name="pref_youtube_api_key_custom">Yeni YouTube API anahtarını kullanmak için uygulamayı yeniden başlatın.</string>
-    <string name="pref_youtube_api_key_default">Bunun yerine öntanımlı YouTube API anahtarını kullanmak için uygulamayı yeniden başlatın.</string>
     <string name="restart">Yeniden Başlat</string>
     <string name="pref_title_choose_player">Video Oynatıcı</string>
     <string name="pref_summary_choose_player">Kullanılacak video oynatıcı: %s</string>
@@ -122,8 +115,6 @@
     <string name="pref_summary_video_download_folder">Videolar %s konumuna indirilir</string>
     <string name="pref_title_video_download_folder">Video İndirme Klasörü</string>
     <string name="pref_popup_title_video_download_folder">Klasör Seç</string>
-    <string name="pref_summary_use_newpipe_backend">YouTube\'a erişmek için NewPipe API\'sini kullan…</string>
-    <string name="pref_title_use_newpipe_backend">NewPipe arka ucu</string>
     <string name="pref_summary_switch_volume_and_brightness">Ses seviyesi denetimini sağ tarafa, parlaklığı sol tarafa yerleştirir.</string>
     <string name="pref_title_switch_volume_and_brightness">Ses Seviyesi ve Parlaklık Hareketini Değiştir</string>
     <string name="pref_summary_enable_immersive_mode">Oynatma sırasında gezinme ve durum çubuğunu gizle.</string>

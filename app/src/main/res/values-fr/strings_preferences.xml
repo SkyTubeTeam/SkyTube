@@ -7,7 +7,6 @@
     <string-array name="pref_video_players">
         <item>Lecteur par défault</item>
         <item>Ancien lecteur vidéo (Pas supporté)</item>
-        <item>Lecteur vidéo youtube</item>
     </string-array>
     <string name="pref_title_screen_orientation">Orientation de l\'écran</string>
     <string name="pref_summary_screen_orientation">Orientation du lecteur vidéo : %s</string>
@@ -44,8 +43,6 @@
     <string name="channel_unwhitelist_success">Actualisez les vidéos pour utiliser la nouvelle liste des chaînes autorisées.</string>
     <string name="channel_unwhitelist_failure">Échec lors de la suppression de(s) chaîne(s) de la liste des chaînes autorisées</string>
     <string name="pref_languages_filter_category">Filtres de langue et de région</string>
-    <string name="pref_title_preferred_regions">Région préférée</string>
-    <string name="pref_summary_preferred_regions">Sélectionnez la région dont vous souhaitez obtenir la vidéo « En vedette » : %s</string>
     <string name="pref_title_preferred_languages">Langue(s) préférée(s)</string>
     <string name="pref_summary_preferred_languages">Sélectionnez vos langues préférées.</string>
     <string name="no_preferred_lang_selected">Aucune langue préférée n\'a été sélectionnée.</string>
@@ -115,11 +112,6 @@
         <item>12 Heures</item>
         <item>24 Heures</item>
     </string-array>
-    <string name="pref_title_youtube_api_key">Clé API YouTube</string>
-    <string name="pref_summary_youtube_api_key">Saisissez une clé API YouTube personnelle à utiliser à la place.</string>
-    <string name="pref_youtube_api_key_error">Impossible de valider la clé API que vous avez saisie.</string>
-    <string name="pref_youtube_api_key_custom">Redémarrez l\'application pour utiliser la nouvelle clé API YouTube.</string>
-    <string name="pref_youtube_api_key_default">Redémarrez l\'application pour utiliser la clé API YouTube par défaut.</string>
     <string name="restart">Redémarrer</string>
     <string name="pref_title_subscriptions_alphabetical_order">Trier les chaînes par ordre alphabétique</string>
     <string name="pref_summary_subscriptions_alphabetical_order">Liste des chaînes souscrites par ordre alphabétique.</string>
@@ -149,8 +141,6 @@
     <string name="pref_summary_video_download_folder">Les vidéos sont téléchargées dans %s</string>
     <string name="pref_title_video_download_folder">Dossier de téléchargement vidéo</string>
     <string name="pref_popup_title_video_download_folder">Choisissez un dossier</string>
-    <string name="pref_summary_use_newpipe_backend">Utilisez l\'API NewPipe pour accéder à YouTube…</string>
-    <string name="pref_title_use_newpipe_backend">Back-end de NewPipe</string>
     <string name="pref_summary_switch_volume_and_brightness">Place le contrôle du volume sur la droite et la luminosité sur la gauche.</string>
     <string name="pref_title_switch_volume_and_brightness">Geste de changement de volume et de luminosité</string>
     <string name="pref_summary_enable_immersive_mode">Masquer la barre de navigation et la barre d\'état pendant la lecture.</string>

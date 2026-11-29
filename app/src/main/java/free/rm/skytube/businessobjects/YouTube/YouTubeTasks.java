@@ -3,7 +3,6 @@ package free.rm.skytube.businessobjects.YouTube;
 import android.content.Context;
 import android.content.Intent;
 import android.util.Log;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -16,7 +15,6 @@ import org.schabi.newpipe.extractor.exceptions.ExtractionException;
 import org.schabi.newpipe.extractor.exceptions.ReCaptchaException;
 
 import java.io.IOException;
-import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
@@ -36,7 +34,6 @@ import free.rm.skytube.businessobjects.FeedFilter;
 import free.rm.skytube.businessobjects.VideoCategory;
 import free.rm.skytube.businessobjects.YouTube.POJOs.CardData;
 import free.rm.skytube.businessobjects.YouTube.POJOs.PersistentChannel;
-import free.rm.skytube.businessobjects.YouTube.POJOs.YouTubeAPIKey;
 import free.rm.skytube.businessobjects.YouTube.POJOs.YouTubeChannel;
 import free.rm.skytube.businessobjects.YouTube.POJOs.YouTubePlaylist;
 import free.rm.skytube.businessobjects.YouTube.POJOs.YouTubeVideo;
@@ -58,8 +55,6 @@ import io.reactivex.rxjava3.core.Scheduler;
 import io.reactivex.rxjava3.core.Single;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 import io.reactivex.rxjava3.subjects.CompletableSubject;
-
-import static free.rm.skytube.app.SkyTubeApp.getContext;
 
 /**
  * Contains YouTube-related tasks to be carried out asynchronously.
@@ -84,7 +79,7 @@ public class YouTubeTasks {
                     .observeOn(Schedulers.io());
         }
         return subscriptionList
-                .flatMap(channelIds -> refreshSubscriptions(channelIds, newVideosFound))
+                .flatMap(channelIds -> YouTubeTasks.getBulkSubscriptionVideos(channelIds, newVideosFound))
                 .doOnError(error -> {
                     SkyTubeApp.notifyUserOnError(context, error);
                 })
@@ -92,14 +87,6 @@ public class YouTubeTasks {
                     Log.i("YouTubeTasks", "refreshAllSubscriptions: " + changed);
                     SkyTubeApp.getSettings().updateFeedsLastUpdateTime();
                 });
-    }
-
-    private static Single<Integer> refreshSubscriptions(@NonNull List<ChannelId> channelIds, @Nullable Consumer<Integer> newVideosFound) {
-        if (SkyTubeApp.getSettings().isUseNewPipe() || !YouTubeAPIKey.get().isUserApiKeySet()) {
-            return YouTubeTasks.getBulkSubscriptionVideos(channelIds, newVideosFound);
-        } else {
-            return YouTubeTasks.getSubscriptionVideos(channelIds, newVideosFound);
-        }
     }
 
     /**
@@ -225,56 +212,6 @@ public class YouTubeTasks {
     }
 
     /**
-     * Task to asynchronously get videos for a specific channel.
-     */
-    private static Single<List<YouTubeVideo>> getChannelVideos(@NonNull ChannelId channelId,
-                                                            @Nullable Long publishedAfter,
-                                                            boolean filterSubscribedVideos,
-                                                            @Nullable Consumer<Integer> newVideosFound) {
-        if (!YouTubeAPIKey.get().isUserApiKeySet()) {
-            throw new IllegalStateException("Only valid if custom YouTube key is set!");
-        }
-        final SubscriptionsDb db = SubscriptionsDb.getSubscriptionsDb();
-        return Single.fromCallable(() -> {
-            final GetChannelVideosFull getChannelVideosInterface = new GetChannelVideosFull();
-            getChannelVideosInterface.init();
-            getChannelVideosInterface.setPublishedAfter(publishedAfter != null
-                    ? publishedAfter : ZonedDateTime.now().minusMonths(1).toInstant().toEpochMilli());
-            getChannelVideosInterface.setChannelQuery(channelId, filterSubscribedVideos);
-            return getChannelVideosInterface.getNextVideos();
-        })
-                .onErrorReturn(err -> {
-                    Log.e(TAG, "Error getting channel informations: " + channelId, err);
-                    return Collections.emptyList();
-                })
-                .map(videos -> {
-                    List<YouTubeVideo> realVideos = new ArrayList<>(videos.size());
-                    for (CardData cd : videos) {
-                        if (cd instanceof YouTubeVideo) {
-                            realVideos.add((YouTubeVideo) cd);
-                        }
-                    }
-                    PersistentChannel channel = db.getCachedChannel(channelId);
-                    db.saveChannelVideos(realVideos, channel, true);
-                    return realVideos;
-                })
-                .subscribeOn(Schedulers.io())
-                .observeOn(AndroidSchedulers.mainThread())
-                .doOnSuccess(newYouTubeVideos -> {
-                    if (newVideosFound != null) {
-                        newVideosFound.accept(newYouTubeVideos.size());
-                    }
-                    EventBus.getInstance().notifyChannelNewVideos(channelId, newYouTubeVideos.size());
-                })
-                .doOnError(throwable ->
-                    Toast.makeText(getContext(),
-                        String.format(getContext().getString(R.string.could_not_get_videos),
-                        db.getCachedChannel(channelId).channel().getTitle()),
-                        Toast.LENGTH_LONG).show()
-                );
-    }
-
-    /**
      * An asynchronous task that will retrieve a YouTube playlist for a specified playlist URL.
      */
     public static Single<YouTubePlaylist> getPlaylist(@NonNull Context context, @NonNull String playlistId) {
@@ -286,37 +223,6 @@ public class YouTubeTasks {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .doOnError(throwable -> SkyTubeApp.notifyUserOnError(context, throwable));
-    }
-
-    /**
-     * A task that returns the videos of channel the user has subscribed too. Used to detect if new
-     * videos have been published since last time the user used the app.
-     */
-    private static Single<Integer> getSubscriptionVideos(@NonNull List<ChannelId> channelIds, @Nullable Consumer<Integer> newVideosFound) {
-        /*
-         * Get the last time all subscriptions were updated, and only fetch videos that were published after this.
-         * Any new channels that have been subscribed to since the last time this refresh was done will have any
-         * videos published after the last published time stored in the database, so we don't need to worry about missing
-         * any.
-         */
-        final Long publishedAfter = SkyTubeApp.getSettings().getFeedsLastUpdateTime();
-        final AtomicBoolean changed = new AtomicBoolean(false);
-
-        return Flowable.fromIterable(channelIds)
-            .flatMapSingle(channelId ->
-                YouTubeTasks.getChannelVideos(channelId, publishedAfter, true, newVideosFound)
-                    .doOnSuccess(videos -> {
-                        if (!videos.isEmpty()) {
-                            changed.compareAndSet(false, true);
-                        }
-                        EventBus.getInstance().notifyChannelNewVideos(channelId, videos.size());
-                    })
-                    .doOnError(throwable ->
-                        Log.e(TAG, "Interrupt in semaphore.acquire:" + throwable.getMessage(), throwable)
-                    )
-                )
-                .collect(Collectors.summingInt(videos -> videos.size()))
-                .subscribeOn(Schedulers.io());
     }
 
     /**
@@ -414,7 +320,6 @@ public class YouTubeTasks {
                                                          @Nullable SwipeRefreshLayout swipeRefreshLayout,
                                                          boolean clearList,
                                                           long requestId) {
-        getYouTubeVideos.resetKey();
         final YouTubeChannel channel = videoGridAdapter.getYouTubeChannel();
         final Context context = videoGridAdapter.getContext();
         if (swipeRefreshLayout != null) {

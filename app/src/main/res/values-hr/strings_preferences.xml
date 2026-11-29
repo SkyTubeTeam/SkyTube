@@ -38,11 +38,6 @@
     <string name="pref_summary_feed_notification">Učestalost traženja novih videa s pretplaćenih kanala: %s</string>
     <string name="pref_title_screen_orientation">Položaj ekrana</string>
     <string name="pref_summary_screen_orientation">Položaj video playera: %s</string>
-    <string name="pref_title_youtube_api_key">YouTube API ključ</string>
-    <string name="pref_summary_youtube_api_key">Unesi osobni YouTube API ključ koji će se umjesto toga koristiti.</string>
-    <string name="pref_youtube_api_key_error">Nije bilo moguće potvrditi tvoj upisani API ključ.</string>
-    <string name="pref_youtube_api_key_custom">Ponovo pokreni program za korištenje novog YouTube API ključa.</string>
-    <string name="pref_youtube_api_key_default">Ponovo pokreni program za korištenje standardnog YouTube API ključa umjesto toga.</string>
     <string name="restart">Pokreni ponovo</string>
     <string name="pref_title_subscriptions_alphabetical_order">Razvrstaj kanale abecednim redom</string>
     <string name="pref_summary_subscriptions_alphabetical_order">Popisuje pretplaćene kanali abecednim redoslijedom.</string>
@@ -69,8 +64,6 @@
     <string name="channel_unwhitelist_success">Aktualiziraj videa za korištenje novog popisa dozvoljenih kanala.</string>
     <string name="channel_unwhitelist_failure">Neuspjelo uklanjanje iz zadanih kanala iz popisa odobrenih kanala</string>
     <string name="pref_languages_filter_category">Filtri za jezike i područje</string>
-    <string name="pref_title_preferred_regions">Preferirano područje</string>
-    <string name="pref_summary_preferred_regions">Odaberi područje za dohvaćanje „Istaknutih” videa iz: %s</string>
     <string name="pref_title_preferred_languages">Preferirani jezici</string>
     <string name="pref_summary_preferred_languages">Odaberi preferirane jezike.</string>
     <string name="no_preferred_lang_selected">Nijedan preferirani jezik nije odabran.</string>
@@ -114,8 +107,6 @@
     <string name="pref_title_video_download_folder">Mapa za preuzimanje videa</string>
     <string name="pref_summary_video_download_folder">Videa se preuzimaju u: %s</string>
     <string name="pref_popup_title_video_download_folder">Odaberi mapu</string>
-    <string name="pref_summary_use_newpipe_backend">Koristi NewPipe sučelje za pristup YouTubeu …</string>
-    <string name="pref_title_use_newpipe_backend">Pozadinski sustav NewPipea</string>
     <string name="pref_title_switch_volume_and_brightness">Zamijeni geste za glasnoću i svjetlinu</string>
     <string name="pref_title_enable_immersive_mode">Modus bez kontrola</string>
     <string name="pref_summary_switch_volume_and_brightness">Postavlja kontrolu za glasnoću desno, a za svjetlinu lijevo.</string>

@@ -43,7 +43,6 @@
     <string name="pref_summary_hide_tabs">Vyberte karty, ktoré sa nemajú zobrazovať. Vyžaduje sa reštart.</string>
     <string name="pref_summary_disable_screen_gestures">Vypne gestá na ovládanie hlasitosti, jasu a hľadania dopredu/dozadu vo videách.</string>
     <string name="pref_summary_screen_orientation">Orientácia video prehrávača: %s</string>
-    <string name="pref_summary_use_newpipe_backend">Použije NewPipe API pre prístup k YouTube…</string>
     <string name="pref_summary_subscriptions_alphabetical_order">Zoznam odoberaných kanálov zoradí abecedne.</string>
     <string name="pref_summary_video_download_folder">Videá sú stiahnuté do %s</string>
     <string name="pref_key_video_quality_metered_summary">Optimalizuje pre: %s</string>
@@ -58,7 +57,6 @@
     <string name="pref_summary_feed_notification">Ako často vyhľadávať nové videá z odoberaných kanálov: %s</string>
     <string name="pref_summary_enable_immersive_mode">Skryje navigačný panel a stavový riadok počas prehrávania.</string>
     <string name="pref_summary_switch_volume_and_brightness">Ovládanie hlasitosti umiestni vpravo a jas vľavo.</string>
-    <string name="pref_summary_youtube_api_key">Vložte vlastný YouTube API kľúč, ktorý chcete použiť.</string>
     <string name="pref_summary_use_dislike_api">Vráti naspäť počet \"nepáči sa\" pomocou returnyoutubedislike.com</string>
     <string name="pref_summary_download_to_separate_directories">Uloží videá do priečinkov podľa názvu kanála.</string>
     <string name="pref_video_download_maximum_resolution_summary">Sťahované videá budú maximálne %s</string>
@@ -78,13 +76,8 @@
     <string name="pref_title_screen_orientation">Orientácia obrazovky</string>
     <string name="pref_title_disable_screen_gestures">Žiadne gestá videí</string>
     <string name="pref_video_continuous_repeat_toggle">Priebežné opakovanie</string>
-    <string name="pref_title_youtube_api_key">Kľúč YouTube API</string>
-    <string name="pref_youtube_api_key_error">Nepodarilo sa overiť zadaný kľúč API.</string>
-    <string name="pref_youtube_api_key_custom">Reštartovať aplikáciu pre použitie nového kľúča YouTube API.</string>
-    <string name="pref_youtube_api_key_default">Reštartovať aplikáciu pre použitie predvoleného kľúča YouTube API.</string>
     <string name="pref_title_enable_immersive_mode">Pohlcujúci režim</string>
     <string name="pref_title_switch_volume_and_brightness">Prehodiť gesto hlasitosti a jasu</string>
-    <string name="pref_title_use_newpipe_backend">Back-end NewPipe</string>
     <string name="restart">Reštartovať</string>
     <string name="pref_title_subscriptions_alphabetical_order">Zoradiť kanály abecedne</string>
     <string name="pref_title_use_dislike_api">Vrátiť počítadlo nepáči sa</string>
@@ -128,8 +121,6 @@
     <string name="channel_unwhitelist_success">Obnoviť videá, aby sa použil nový zoznam povolených kanálov.</string>
     <string name="channel_unwhitelist_failure">Kanál(y) sa nepodarilo odstrániť zo zoznamu povolených kanálov</string>
     <string name="pref_languages_filter_category">Jazyk a miestne nastavenia</string>
-    <string name="pref_title_preferred_regions">Preferovaná oblasť</string>
-    <string name="pref_summary_preferred_regions">Vyberte, z ktorej oblasti chcete načítať \"Doporučené\" videá: %s</string>
     <string name="pref_title_preferred_languages">Jazyk</string>
     <string name="pref_summary_preferred_languages">Vyberte vaše preferované jazyky.</string>
     <string name="no_preferred_lang_selected">Nie je vybraný žiadny preferovaný jazyk.</string>

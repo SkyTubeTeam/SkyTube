@@ -62,15 +62,6 @@
 	    app:title="@string/pref_languages_filter_category"
 		app:iconSpaceReserved="false">
 
-        <ListPreference
-            app:key="@string/pref_key_preferred_region"
-            app:title="@string/pref_title_preferred_regions"
-            app:summary="@string/pref_summary_preferred_regions"
-            app:entries="@array/country_names"
-            app:entryValues="@array/country_codes"
-            app:defaultValue=""
-			app:iconSpaceReserved="false" />
-
         <Preference
             app:key="@string/pref_key_preferred_languages"
             app:title="@string/pref_title_preferred_languages"

@@ -10,7 +10,6 @@
     <string name="ok">சரி</string>
     <string name="search_videos">வீடியோக்களைத் தேடுங்கள்</string>
     <string name="LIVE">நேரலை</string>
-    <string name="featured">கட்டுரைகள்</string>
     <string name="most_popular">மிகவும் பிரபலமான</string>
     <string name="trending_in">பிரபலமாகும் (%s)</string>
     <string name="video">வீடியோ</string>
@@ -30,5 +29,4 @@
     <string name="cleaner_toast_finish">நாங்கள் %1$s வீடியோ(களை) புத்தகக்குறிகளில் இருந்து அகற்றிவிட்டோம், மேலும் பதிவிறக்கிய வீடியோக்களின் %2$s MB ஐ நீக்கிவிட்டோம்</string>
     <string name="cleaner_watched_downloads">பார்த்த பதிவிறக்கங்களை அகற்று</string>
     <string name="video_comments_are_disabled">வீடியோ கமெண்ட்ஸ் ஆஃப்</string>
-    <string name="launch_offical_player_error">அதிகாரப்பூர்வ YouTube பிளேயரைத் தொடங்க முடியவில்லை. அது நிறுவப்பட்டுள்ளதா என்பதை உறுதிப்படுத்தவும்.</string>
 </resources>

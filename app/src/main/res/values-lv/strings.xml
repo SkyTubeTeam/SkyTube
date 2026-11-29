@@ -13,7 +13,6 @@
     <string name="video">Video</string>
     <string name="most_popular">Populārākie</string>
     <string name="LIVE">Tiešraide</string>
-    <string name="launch_offical_player_error">Neizdevās palaist oficiālo YouTube atskaņotāju. Pārliecinieties, ka tas ir uzstādīts.</string>
     <string name="search_videos">Meklēt video</string>
     <string name="ok">Labi</string>
     <string name="error">Kļūda</string>
@@ -28,7 +27,6 @@
     <string name="cleaner_toast_finish">Tīrītājs aizvāca %1$s video no grāmatzīmēm, un izdzēsa %2$s MB lejupielādēto video</string>
     <string name="cleaner_watched_downloads">Tīrīt skatītos lejupielādētos video</string>
     <string name="cleaner_watched_bookmarks">Tīrīt skatītos grāmatzīmēs atzīmētos video</string>
-    <string name="featured">Ieteiktie</string>
     <string name="recaptcha_challenge_requested">YouTube uzskata, ka jūs esat robots, tāpēc jums jāatrisina reCAPTCHA.</string>
     <string name="video_comments_are_disabled">Nav atļauts komentēt video</string>
     <string name="incorrect_pin">Nepareizs PIN kods</string>

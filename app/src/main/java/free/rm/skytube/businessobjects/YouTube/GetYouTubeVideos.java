@@ -68,9 +68,6 @@ public abstract class GetYouTubeVideos {
 	}
 
 
-	public void resetKey() {
-	}
-
 	/**
 	 * Reset the fetching of videos. This will be called when a swipe to refresh is done.
 	 */

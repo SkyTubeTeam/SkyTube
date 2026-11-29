@@ -10,7 +10,6 @@
     <string name="search_videos">वीडियो खोजें</string>
     <string name="search_channel">चैनल खोजें</string>
     <string name="LIVE">लाईव</string>
-    <string name="featured">फीचर्ड</string>
     <string name="most_popular">सबसे लोकप्रिय</string>
     <string name="trending_in">रुझान में (%s)</string>
     <string name="video">वीडियो</string>
@@ -21,7 +20,6 @@
     <string name="loading">लोड हो रहा है…</string>
     <string name="yes">हाँ</string>
     <string name="no">नहीं</string>
-    <string name="launch_offical_player_error">आधिकारिक YouTube प्लेयर लॉन्च नहीं किया जा सका। स्थापित करना सुनिश्चित करें।</string>
     <string name="could_not_get_playlists">%s प्लेलिस्टें प्राप्त नहीं कर सका।</string>
     <string name="recaptcha_challenge_requested">YouTube सोचता है कि आप एक बॉट हैं, इसलिए आपको पहले एक reCAPTCHA को हल करना होगा।</string>
     <string name="cleaner">देखा वीडियो क्लीनर</string>

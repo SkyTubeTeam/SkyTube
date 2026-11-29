@@ -8,9 +8,7 @@
     <string name="error">Error</string>
     <string name="ok">OK</string>
     <string name="search_videos">Search Videos</string>
-    <string name="launch_offical_player_error">Could not launch the official YouTube player. Ensure it is installed.</string>
     <string name="LIVE">Live</string>
-    <string name="featured">Featured</string>
     <string name="most_popular">Most Popular</string>
     <string name="trending_in">Trending (%s)</string>
     <string name="video">Video</string>

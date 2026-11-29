@@ -7,10 +7,8 @@
     <string name="error">Gabim</string>
     <string name="ok">OK</string>
     <string name="search_videos">Kërkoni Për Video</string>
-    <string name="launch_offical_player_error">S’u nis dot lojtësi zyrtar YouTube. Sigurohuni se është i instaluar.</string>
     <string name="search_channel">Kërkoni kanal</string>
     <string name="LIVE">Drejtpërsëdrejti</string>
-    <string name="featured">Të zgjedhura</string>
     <string name="most_popular">Më Populloret</string>
     <string name="trending_in">Në modë (%s)</string>
     <string name="video">Video</string>

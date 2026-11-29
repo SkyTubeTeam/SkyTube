@@ -5,9 +5,7 @@
     <string name="error">エラー</string>
     <string name="ok">OK</string>
     <string name="search_videos">動画を検索</string>
-    <string name="launch_offical_player_error">公式の YouTube プレーヤーを起動できませんでした。インストールされているか確認してください。</string>
     <string name="LIVE">ライブ</string>
-    <string name="featured">おすすめ</string>
     <string name="most_popular">最も人気</string>
     <string name="video">動画</string>
     <string name="videos">動画</string>

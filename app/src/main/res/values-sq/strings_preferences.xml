@@ -20,8 +20,6 @@
     <string name="pref_summary_screen_orientation">Orientim i lojtësit të videove: %s</string>
     <string name="pref_title_disable_screen_gestures">Pa gjeste për videot</string>
     <string name="pref_video_continuous_repeat_toggle">Përsëritje e vazhdueshme</string>
-    <string name="pref_title_youtube_api_key">Kyç API YouTube-i</string>
-    <string name="pref_youtube_api_key_error">Kyçi API që dhatë s’u vlerësua dot.</string>
     <string name="restart">Rinise</string>
     <string name="pref_title_subscriptions_alphabetical_order">Renditi Kanalet Alfabetikisht</string>
     <string name="pref_category_downloads">Shkarkime</string>
@@ -102,7 +100,6 @@
     <string name="channel_already_whitelisted">Kanal tashmë i shtuar te lista e të lejuarve.</string>
     <string name="channel_whitelist_update_failure">S’u shtua dot te lista e të lejuarve kanali i dhënë.</string>
     <string name="pref_languages_filter_category">Filtra Gjuhësh dhe Rajonesh</string>
-    <string name="pref_title_preferred_regions">Rajon i Parapëlqyer</string>
     <string name="pref_title_preferred_languages">Gjuhë e(të) Parapëlqyer(a)</string>
     <string name="pref_summary_preferred_languages">Përzgjidhni gjuhën tuaj të parapëlqyer.</string>
     <string name="no_preferred_lang_selected">S’është përzgjedhur gjuhë e parapëlqyer.</string>
@@ -132,10 +129,6 @@
     <string name="pref_summary_enable_immersive_mode">Gjatë luajtjes, fshihe shtyllën e lëvizjeve dhe shtyllën e gjendjes.</string>
     <string name="pref_title_switch_volume_and_brightness">Këmbe Gjeste Volumi dhe Ndriçimi</string>
     <string name="pref_summary_switch_volume_and_brightness">E vendos kontrollin e volumit djathtas dhe të ndriçimit majtas.</string>
-    <string name="pref_summary_youtube_api_key">Jepni një kyç personal API YouTube-i.</string>
-    <string name="pref_youtube_api_key_custom">Që të përdoret kyçi i ri API YouTube-i, rinisni aplikacionin.</string>
-    <string name="pref_youtube_api_key_default">Që të përdoret kyçi parazgjedhje API YouTube-i, rinisni aplikacionin.</string>
-    <string name="pref_title_use_newpipe_backend">NewPipe si mekanizëm</string>
     <string name="pref_title_download_to_separate_directories">Shkarkime Në Dosje Kanalesh</string>
     <string name="pref_summary_download_to_separate_directories">I ruan videot në dosje bazuar në emrin e kanalit.</string>
     <string name="input_channel_url">URL kanalesh për t’u lejuar:</string>
@@ -147,7 +140,6 @@
     <string name="channel_whitelist_updated">Që të përdoret lista e re e lejimeve të kanaleve, rifreskoni videot.</string>
     <string name="channel_unwhitelist_success">Që të përdoret lista e re e kanaleve të lejuar, rifreskoni videot.</string>
     <string name="channel_unwhitelist_failure">S’u arrit të hiqej nga listë të lejuarish nga kanali(et) i dhënë</string>
-    <string name="pref_summary_preferred_regions">Përzgjidh prej cilit rajon të merret video “E zgjedhur”: %s</string>
     <string name="preferred_lang_updated">Që të përdoret gjuha e re, rifreskoni videot.</string>
     <string name="pref_summary_lang_detection_video_filtering">Përdor plot burime për të pikasur gjuhën e videos dhe blloko gjuhë(t) jo të parapëlqyer.</string>
     <string name="pref_summary_low_views_filter">Lër jashtë video me parje të pakta: %s</string>
@@ -162,7 +154,6 @@
 \nKy program jepet me shpresën se do të jetë i dobishëm, por PA NDONJË GARANCI; madje as edhe garancinë e nënkuptuar të TREGTUESHMËRISË, apo TË TË QENIT I PËRSHTATSHËM PËR NJË QËLLIM TË CAKTUAR. Për më tepër hollësi, shihni GNU General Public License.
 \n
 \nDuhet të keni marrë një kopje të licencës GNU General Public License tok me këtë program. Nëse jo, shihni &lt;https://www.gnu.org/licenses/&gt;</string>
-    <string name="pref_summary_use_newpipe_backend">Për përdorim të YouTube-it përdor API-n NewPipe…</string>
     <string name="pref_key_use_newer_formats_summary">Në versione të vjetër, të pambuluar të Android-it, cilësia e zërit dhe videos mund të ketë probleme.</string>
     <string name="setting_updated">Që të përdoret rregullimi i ri, rifreskoni videot.</string>
     <string name="pref_playback_status_cleared">Gjendja e luajtjes u spastrua.</string>

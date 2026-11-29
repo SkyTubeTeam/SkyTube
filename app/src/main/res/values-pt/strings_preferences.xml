@@ -10,8 +10,6 @@
     <string name="pref_title_preferred_languages">Idiomas preferidos</string>
     <string name="pref_summary_preferred_languages">Selecione os seu idiomas preferidos.</string>
     <string name="no_preferred_lang_selected">Não selecionou quaisquer idiomas.</string>
-    <string name="pref_title_use_newpipe_backend">Estrutura Newpipe</string>
-    <string name="pref_summary_use_newpipe_backend">Utilizar a API NewPipe para aceder ao YouTube…</string>
     <string name="pref_summary_download_to_separate_directories">Guardar vídeos em pastas de acordo com o nome dos canais.</string>
     <string name="pref_summary_enable_video_blocker">Bloqueio de vídeos.</string>
     <string name="pref_title_channel_filter_method">Método de filtragem</string>
@@ -90,11 +88,6 @@
     <string name="pref_video_continuous_repeat_toggle">Repetição contínua</string>
     <string name="pref_summary_enable_immersive_mode">Ocultar barra de navegação e barra de estado durante a reprodução.</string>
     <string name="pref_title_switch_volume_and_brightness">Alterar gestos para controlo de volume e de brilho</string>
-    <string name="pref_title_youtube_api_key">Chave API do YouTube</string>
-    <string name="pref_summary_youtube_api_key">Introduza a sua chave API do YouTube para a utilizar.</string>
-    <string name="pref_youtube_api_key_error">Não foi possível validar a chave API indicada.</string>
-    <string name="pref_youtube_api_key_custom">Reinicie a aplicação para utilizar a sua chave API.</string>
-    <string name="pref_youtube_api_key_default">Reinicie a aplicação para utilizar a chave API padrão.</string>
     <string name="restart">Reiniciar</string>
     <string name="pref_title_subscriptions_alphabetical_order">Ordenar canais pelo nome</string>
     <string name="pref_summary_subscriptions_alphabetical_order">Ordenar canais por ordem alfabética.</string>
@@ -138,8 +131,6 @@
     <string name="channel_already_whitelisted">O canal já existe na lista de permissões.</string>
     <string name="channel_whitelist_update_failure">Não foi possível adicionar o canal à lista de permissões.</string>
     <string name="channel_unwhitelist_success">Recarregue os vídeos para aplicar a nova lista de canais permitidos.</string>
-    <string name="pref_title_preferred_regions">Região preferida</string>
-    <string name="pref_summary_preferred_regions">Selecione a região a utilizar no separador \"Destaques\": %s</string>
     <string name="preferred_lang_updated">Recarregue os vídeos para utilizar o novo idioma.</string>
     <string name="pref_title_lang_detection_video_filtering">Filtro de vídeo por idioma</string>
     <string name="pref_summary_lang_detection_video_filtering">Detectar idioma dos vídeos e bloquear os idiomas não escolhidos.</string>

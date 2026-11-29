@@ -74,11 +74,6 @@
     <string name="pref_title_screen_orientation">ਸਕ੍ਰੀਨ ਓਰੀਐਂਟੇਸ਼ਨ</string>
     <string name="pref_summary_disable_screen_gestures">ਅਵਾਜ਼, ਚਮਕ ਅਤੇ ਵੀਡੀਓਜ਼ ਵਿੱਚ ਅੱਗੇ/ਪਿੱਛੇ ਦੀ ਭਾਲ ਕਰਨ ਲਈ ਸੰਕੇਤਾਂ ਨੂੰ ਬੰਦ ਕਰੋ।</string>
     <string name="pref_title_enable_immersive_mode">ਇਮਰਸਿਵ ਮੋਡ</string>
-    <string name="pref_title_youtube_api_key">YouTube API ਕੁੰਜੀ</string>
-    <string name="pref_summary_youtube_api_key">ਇਸਦੀ ਬਜਾਏ ਵਰਤਣ ਲਈ ਇੱਕ ਨਿੱਜੀ YouTube API ਕੁੰਜੀ ਦਰਜ ਕਰੋ।</string>
-    <string name="pref_youtube_api_key_custom">ਨਵੀਂ YouTube API ਕੁੰਜੀ ਦੀ ਵਰਤੋਂ ਕਰਨ ਲਈ ਐਪ ਨੂੰ ਰੀਸਟਾਰਟ ਕਰੋ।</string>
-    <string name="pref_summary_use_newpipe_backend">YouTube ਤੱਕ ਪਹੁੰਚ ਕਰਨ ਲਈ NewPipe API ਦੀ ਵਰਤੋਂ ਕਰੋ…</string>
-    <string name="pref_title_use_newpipe_backend">ਨਿਊਪਾਈਪ ਬੈਕ-ਇੰਡ</string>
     <string name="pref_title_subscriptions_alphabetical_order">ਚੈਨਲਾਂ ਨੂੰ ਵਰਣਮਾਲਾ ਅਨੁਸਾਰ ਕ੍ਰਮਬੱਧ ਕਰੋ</string>
     <string name="pref_title_use_dislike_api">ਨਾਪਸੰਦ ਕਾਊਂਟਰ ਵਾਪਸ ਲਿਆਓ</string>
     <string name="pref_summary_use_dislike_api">returnyoutubedislike.com ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਨਾਪਸੰਦ ਕਾਊਂਟਰ ਵਾਪਸ ਕਰੋ</string>
@@ -114,8 +109,6 @@
     <string name="channel_unwhitelist_success">ਨਵੇਂ ਸਵੀਕ੍ਰਿਤ ਕੀਤੇ ਚੈਨਲ ਦੀ ਵਰਤੋਂ ਕਰਨ ਲਈ ਵੀਡੀਓਜ਼ ਨੂੰ ਤਾਜ਼ਾ ਕਰੋ।</string>
     <string name="channel_unwhitelist_failure">ਦਿੱਤੇ ਗਏ ਚੈਨਲ(ਲਾਂ) ਨੂੰ ਸਵੀਕ੍ਰਿਤ ਚੈਨਲ ਲਿਸਟ ਵਿੱਚੋਂ ਬਾਹਰ ਕੱਢਣ ਵਿੱਚ ਅਸਫਲ</string>
     <string name="pref_languages_filter_category">ਭਾਸ਼ਾ ਅਤੇ ਖੇਤਰ ਫਿਲਟਰ</string>
-    <string name="pref_title_preferred_regions">ਤਰਜੀਹੀ ਖੇਤਰ</string>
-    <string name="pref_summary_preferred_regions">ਚੁਣੋ ਕਿ ਕਿਸ ਖੇਤਰ ਤੋਂ \"ਫੀਚਰਡ\" ਵੀਡੀਓ ਪ੍ਰਾਪਤ ਕਰਨਾ ਹੈ: %s</string>
     <string name="pref_title_preferred_languages">ਤਰਜੀਹੀ ਭਾਸ਼ਾ(ਵਾਂ)</string>
     <string name="pref_summary_preferred_languages">ਆਪਣੀ ਪਸੰਦ ਦੀਆਂ ਭਾਸ਼ਾਵਾਂ ਦੀ ਚੋਣ ਕਰੋ।</string>
     <string name="preferred_lang_updated">ਨਵੀਂ ਭਾਸ਼ਾ ਦੀ ਵਰਤੋਂ ਕਰਨ ਲਈ ਵੀਡੀਓਜ਼ ਨੂੰ ਤਾਜ਼ਾ ਕਰੋ।</string>
@@ -144,9 +137,7 @@
     <string name="pref_summary_enable_immersive_mode">ਪਲੇਬੈਕ ਦੌਰਾਨ ਨੈਵੀਗੇਸ਼ਨ ਬਾਰ ਅਤੇ ਸਥਿਤੀ ਬਾਰ ਨੂੰ ਲੁਕਾਓ।</string>
     <string name="pref_title_switch_volume_and_brightness">ਅਵਾਜ ਅਤੇ ਚਮਕ ਸੰਕੇਤ ਆਪਸ \'ਚ ਬਦਲੋ</string>
     <string name="pref_summary_switch_volume_and_brightness">ਅਵਾਜ ਕੰਟਰੋਲ ਨੂੰ ਸੱਜੇ ਪਾਸੇ ਅਤੇ ਚਮਕ ਨੂੰ ਖੱਬੇ ਪਾਸੇ ਰੱਖਦਾ ਹੈ।</string>
-    <string name="pref_youtube_api_key_error">ਤੁਹਾਡੇ ਵੱਲੋਂ ਦਾਖਲ ਕੀਤੀ API ਕੁੰਜੀ ਨੂੰ ਪ੍ਰਮਾਣਿਤ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।</string>
     <string name="restart">ਰੀਸਟਾਰਟ ਕਰੋ</string>
-    <string name="pref_youtube_api_key_default">ਇਸਦੀ ਬਜਾਏ ਡਿਫ਼ਾਲਟ YouTube API ਕੁੰਜੀ ਦੀ ਵਰਤੋਂ ਕਰਨ ਲਈ ਐਪ ਨੂੰ ਰੀਸਟਾਰਟ ਕਰੋ।</string>
     <string name="pref_summary_subscriptions_alphabetical_order">ਸਬਸਕ੍ਰਾਈਬ ਕੀਤੇ ਚੈਨਲਾਂ ਨੂੰ ਵਰਣਮਾਲਾ ਅਨੁਸਾਰ ਸੂਚੀਬੱਧ ਕਰਦਾ ਹੈ।</string>
     <string name="pref_category_video_resolutions">ਵੀਡੀਓ ਰੈਜ਼ੋਲਿਊਸ਼ਨ</string>
     <string name="pref_category_download_resolutions">ਡਾਊਨਲੋਡ ਕਰਨ ਲਈ ਵੀਡੀਓ ਰੈਜ਼ੋਲਿਊਸ਼ਨ</string>

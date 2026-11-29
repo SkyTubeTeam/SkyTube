@@ -18,9 +18,6 @@
     <string name="system_default_country">Oblast</string>
     <string name="pref_summary_screen_orientation">Otočení videopřehrávače: %s</string>
     <string name="pref_video_continuous_repeat_toggle">Nekonečné opakování</string>
-    <string name="pref_title_youtube_api_key">Klíč YouTube API</string>
-    <string name="pref_youtube_api_key_error">Nepodařilo se ověřit vložený API klíč.</string>
-    <string name="pref_summary_youtube_api_key">Vložte YouTube API klíč, účtu, který chcete použít.</string>
     <string name="pref_title_subscriptions_alphabetical_order">Třídit kanály abecedně</string>
     <string name="pref_summary_subscriptions_alphabetical_order">Seznam odebraných kanálů seřazený abecedně.</string>
     <string name="pref_summary_playback_speed">Výchozí rychlost přehrávání: %s</string>
@@ -86,8 +83,6 @@
     <string name="channel_whitelist_updated">Obnovte videa pro použití nového seznamu povolených kanálů.</string>
     <string name="channel_whitelist_update_failure">Nepodařilo se přidat kanál do seznamu povolených kanálů.</string>
     <string name="channel_unwhitelist_failure">Nepodařilo se odstranit kanál(y) že seznamu povolených kanálů</string>
-    <string name="pref_summary_preferred_regions">Zvolte oblast ze které budou načítána \"Doporučená\" videa: %s</string>
-    <string name="pref_title_preferred_regions">Preferovaná oblast</string>
     <string name="pref_summary_preferred_languages">Zvolte vámi preferované jazyky.</string>
     <string name="pref_title_lang_detection_video_filtering">Filtrování videí podle jazyku</string>
     <string name="pref_title_enable_sponsorblock">Zapnout SponsorBlock</string>
@@ -96,10 +91,7 @@
     <string name="pref_title_backup_dbs">Záloha databázi</string>
     <string name="pref_summary_backup_dbs">Zálohuje vaše záložky a odběry.</string>
     <string name="pref_summary_feed_notification">Jak často hledat nová videa z odebíraných kanálů: %s</string>
-    <string name="pref_youtube_api_key_custom">Restartujte aplikaci pro použití nového YouTube API klíče.</string>
-    <string name="pref_summary_use_newpipe_backend">Použije NewPipe API pro přístup k YouTube…</string>
     <string name="restart">Restart</string>
-    <string name="pref_youtube_api_key_default">Restartujte aplikaci pro použití výchozího YouTube API klíče.</string>
     <string name="pref_title_use_dislike_api">Vrátit počty hodnocení \"nelíbí\"</string>
     <string name="pref_summary_use_dislike_api">Navrátí počty hodnocení \"nelíbí\" pomocí webu returnyoutubedislike.com</string>
     <string name="pref_category_video_resolutions">Rozlišení videa</string>
@@ -165,7 +157,6 @@
     <string name="pref_title_license">Copylefted Libre Licence</string>
     <string name="pref_title_feed_notification">Automatická upozornění doporučení</string>
     <string name="pref_title_enable_immersive_mode">imerzivní režim</string>
-    <string name="pref_title_use_newpipe_backend">Back-end NewPipe</string>
     <string name="pref_title_credit_sponsorblock">Závěrečné titulky</string>
     <string name="pref_summary_metered_network_usage">Co dělat pokud je při sledování/stahování videí používáno placené připojení: %s</string>
     <string name="pref_title_autocast">AutoCast</string>

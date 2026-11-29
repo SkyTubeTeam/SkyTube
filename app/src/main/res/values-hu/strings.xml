@@ -7,9 +7,7 @@
     <string name="error">Hiba</string>
     <string name="ok">Rendben</string>
     <string name="search_videos">Videók keresése</string>
-    <string name="launch_offical_player_error">Hiba történt a hivatalos YouTube lejátszó betöltésekor. Ellenőrizze, hogy telepítve van-e.</string>
     <string name="LIVE">Élő</string>
-    <string name="featured">Kiemelt</string>
     <string name="most_popular">Legnépszerűbb</string>
     <string name="video">Videó</string>
     <string name="videos">Videók</string>

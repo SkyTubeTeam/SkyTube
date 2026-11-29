@@ -132,17 +132,10 @@
     <string name="pref_summary_enable_immersive_mode">הסתרת סרגל הניווט וסרגל המצב במהלך הנגינה.</string>
     <string name="pref_title_switch_volume_and_brightness">מחווה לשינוי עוצמת השמע והבהירות</string>
     <string name="pref_summary_switch_volume_and_brightness">הצבת בקרת עוצמת השמע מימין והבהירות משמאל.</string>
-    <string name="pref_title_youtube_api_key">מפתח API של YouTube</string>
-    <string name="pref_summary_youtube_api_key">נא למלא את מפתח ה־API הפרטי שלך ב־YouTube לשימוש במקום.</string>
-    <string name="pref_youtube_api_key_error">לא ניתן לאמת את מפתח ה־API שמילאת.</string>
     <string name="pref_summary_metered_network_usage">מה לעשות במקרה של שימוש ברשת מדודה להורדה/צפייה בסרטונים: %s</string>
     <string name="pref_summary_autocast">התקן Chromecast/כרומקאסט לנגינה בעת שימוש ביישומוני וידאו אחרים ב־SkyTube.</string>
     <string name="pref_title_feed_notification">התראות ערוץ אוטומטיות</string>
     <string name="pref_summary_feed_notification">באיזו תדירות לחפש סרטונים חדשים בערוצים שנרשמת אליהם: %s</string>
-    <string name="pref_youtube_api_key_custom">יש להפעיל את היישומון מחדש כדי להשתמש במפתח ה־API החדש של YouTube.</string>
-    <string name="pref_youtube_api_key_default">יש להפעיל את היישומון מחדש כדי להשתמש במפתח ה־API כברירת מחדל של YouTube במקום.</string>
-    <string name="pref_title_use_newpipe_backend">מנגנון NewPipe</string>
-    <string name="pref_summary_use_newpipe_backend">להשתמש ב־API של NewPipe כדי לגשת ל־YouTube…</string>
     <string name="restart">הפעלה מחדש</string>
     <string name="pref_title_subscriptions_alphabetical_order">מיון ערוצים לפי האלפבית</string>
     <string name="pref_summary_subscriptions_alphabetical_order">הצגת הערוצים שנרשמת אליהם לפי האלפבית.</string>
@@ -167,8 +160,6 @@
     <string name="no_preferred_lang_selected">לא נבחרה שפה מועדפת.</string>
     <string name="pref_summary_preferred_languages">נא לבחור את השפות המועדפות עליך.</string>
     <string name="pref_title_preferred_languages">שפות מועדפות</string>
-    <string name="pref_summary_preferred_regions">נא לבחור מאיזה אזור לקבל סרטונים „מומלצים”: %s</string>
-    <string name="pref_title_preferred_regions">אזור מועדף</string>
     <string name="pref_languages_filter_category">מסנני שפה ואזור</string>
     <string name="pref_title_channel_blacklist">רשימת ערוצים חסומים</string>
     <string name="channel_unwhitelist_success">יש לרענן את הסרטונים כדי להשתמש ברשימת הערוצים המורשים החדשה.</string>

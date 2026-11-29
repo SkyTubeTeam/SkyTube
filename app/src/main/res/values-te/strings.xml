@@ -8,9 +8,7 @@
     <string name="error">పొరపాటు</string>
     <string name="ok">అలాగే</string>
     <string name="search_videos">వీడియోలను వెతకండి,ఇక్కడ వీడియోలను శోధించండి</string>
-    <string name="launch_offical_player_error">అధికారిక YouTube ప్లేయర్‌ని ప్రారంభించడం సాధ్యపడలేదు. ఇది ఇన్‌స్టాల్ చేయబడిందని నిర్ధారించుకోండి.</string>
     <string name="LIVE">ప్రత్యక్షం</string>
-    <string name="featured">ఫీచార్</string>
     <string name="most_popular">అత్యంత ప్రజాదరణ</string>
     <string name="trending_in">ట్రెండింగ్‌(%s)</string>
     <string name="video">వీడియో</string>

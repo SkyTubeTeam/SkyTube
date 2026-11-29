@@ -10,7 +10,6 @@
     <string name="pref_import_export_category">Внасяне/Изнасяне</string>
     <string name="pref_network_downloads_category">Мрежа и сваляния</string>
     <string name="databases_import_select_backup">Изберете файл с резервно копие, който да бъде внесен</string>
-    <string name="pref_youtube_api_key_default">Рестартирайте приложението, за да използвате стандартния ключ за ППИ на YouTube.</string>
     <string name="pref_summary_maximum_res">Изберете най-високата резолюция: %s</string>
     <string name="pref_title_minimum_res">Най-ниска резолюция</string>
     <string name="pref_title_screen_orientation">Ориентация на екрана</string>
@@ -24,11 +23,9 @@
     <string name="pref_chromecast_category">Chromecast</string>
     <string name="pref_title_disable_screen_gestures">Без жестове за управление на видеата</string>
     <string name="databases_import_fail">Базите данни не могат да бъдат внесени.</string>
-    <string name="pref_youtube_api_key_error">Въведеният ключ за ППИ не може да бъде потвърден.</string>
     <string name="preferences">Настройки</string>
     <string name="pref_other_category">Други</string>
     <string name="pref_title_import_subs">Внасяне на абонаменти от YouTube</string>
-    <string name="pref_title_youtube_api_key">Ключ за ППИ на YouTube</string>
     <string name="pref_summary_license">GPLv3+</string>
     <string name="databases_import_success">Рестартирайте приложението, за да можете да ползвате новите отметки и абонаменти.</string>
     <string name="pref_title_version">Версия</string>
@@ -41,7 +38,6 @@
     <string name="pref_title_updates">Обновления</string>
     <string name="pref_summary_minimum_res">Изберете най-ниската резолюция: %s</string>
     <string name="pref_summary_updates">Проверка за нови версии.</string>
-    <string name="pref_summary_youtube_api_key">Въведете собствен ключ за ППИ на YouTube, който да се ползва вместо стандартния.</string>
     <string name="no_resolution_specified">Няма</string>
     <string name="pref_summary_feed_notification">Колко често да се проверява за нови видеа в каналите, за които сте се абонирали: %s</string>
     <string name="pref_title_default_tab">Раздел по подразбиране</string>
@@ -63,7 +59,6 @@
     <string name="pref_video_continuous_repeat_toggle">Непрекъснато повторение</string>
     <string name="pref_title_credits">Екип</string>
     <string name="pref_title_open_issue">Докладване на проблем</string>
-    <string name="pref_youtube_api_key_custom">Рестартирайте приложението, за да влезе в сила ползването на новия ключ за ППИ.</string>
     <string name="pref_summary_default_content_country">Да се показва съдържание предназначено за тази страна: %s</string>
     <string name="pref_category_video_resolutions">Резолюция на видеата</string>
     <string name="channel_blacklist_updated">Опреснете каналите, за да се приложи новият списък с блокирани канали.</string>
@@ -85,7 +80,6 @@
     <string name="pref_title_low_views_filter">Гледания</string>
     <string name="pref_title_playback_speed">Скорост на възпроизвеждане по подразбиране</string>
     <string name="pref_summary_channel_whitelist">Списък с разрешени канали.</string>
-    <string name="pref_title_preferred_regions">Предпочитан регион</string>
     <string name="pref_summary_channel_blacklist">Списък с блокирани канали.</string>
     <string name="pref_channels_filter_category">Филтриране на каналите</string>
     <string name="pref_summary_credit_sponsorblock">Използва данни за блокиране на спонсорите от https://sponsor.ajay.app</string>
@@ -106,7 +100,6 @@
     <string name="pref_title_disable_search_history">Няма история на търсенията</string>
     <string name="pref_privacy_category">Поверителност</string>
     <string name="restart">Рестартиране</string>
-    <string name="pref_summary_preferred_regions">Изберете от кой регион искате да виждате препоръчани видеа: %s</string>
     <string name="pref_title_subscriptions_alphabetical_order">Подреждане на каналите в азбучен ред</string>
     <string name="pref_key_video_quality_for_downloads_summary">Оптимизиране за: %s</string>
     <string name="pref_title_channel_filter_method">Метод за филтриране на каналите</string>
@@ -144,9 +137,7 @@
     <string name="pref_title_channel_blacklist">Списък с блокирани канали</string>
     <string name="pref_playback_status_cleared">Състоянието на възпроизвеждане е изчистено.</string>
     <string name="pref_video_download_maximum_resolution_summary">Свалените видеа ще бъдат не по-големи от %s</string>
-    <string name="pref_summary_use_newpipe_backend">Използване на приложно-програмния интерфейс NewPipe за достъп до YouTube…</string>
     <string name="pref_title_download_to_separate_directories">Сваляне на каналите в отделни папки</string>
-    <string name="pref_title_use_newpipe_backend">Достъп чрез NewPipe</string>
     <string name="pref_summary_enable_immersive_mode">Скриване на навигационната лента и лентата на състоянието по време на възпроизвеждане.</string>
     <string name="pref_video_download_maximum_resolution_title">Най-висока резолюция за сваляне на видеа</string>
     <string name="pref_summary_disable_playback_status">Изключване на състоянието на възпроизвеждане.</string>

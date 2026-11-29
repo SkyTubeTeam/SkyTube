@@ -5,9 +5,7 @@
     <string name="error">Erreur</string>
     <string name="ok">OK</string>
     <string name="search_videos">Rechercher des vidéos</string>
-    <string name="launch_offical_player_error">Impossible de lancer le lecteur YouTube officiel. Assurez-vous qu\'il est installé.</string>
     <string name="LIVE">En direct</string>
-    <string name="featured">Tendances</string>
     <string name="most_popular">Populaires</string>
     <string name="video">Vidéo</string>
     <string name="videos">Vidéos</string>

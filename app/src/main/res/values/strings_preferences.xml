@@ -15,17 +15,13 @@
     <string-array name="pref_video_players">
         <item>Default</item>
         <item>Legacy (unsupported)</item>
-        <item>Official</item>
     </string-array>
     <string name="no_resolution_specified">None</string>
     <string name="pref_default_player_value" translatable="false">default</string>
     <string name="pref_legacy_player_value" translatable="false">legacy_v1</string>
-    <string name="pref_official_player_value" translatable="false">official</string>
     <string-array name="pref_video_players_values" translatable="false">
         <item>@string/pref_default_player_value</item>
         <item>@string/pref_legacy_player_value</item>
-        <item>@string/pref_official_player_value</item>
-        <!-- this should remain the last item -->
     </string-array>
     <string name="pref_category_metered_network">Metered Network</string>
     <string name="pref_title_minimum_res_metered">Lowest resolution for metered network</string>
@@ -504,7 +500,6 @@
     <string name="pref_summary_hide_tabs">Choose tabs not to show. Restart required.</string>
     <string name="pref_hide_tabs_restart">Restart the app use these tabs.</string>
     <string-array name="tab_list_values" translatable="false">
-        <item>MainFragment.featuredVideosFragment</item>
         <item>MainFragment.mostPopularVideosFragment</item>
         <item>MainFragment.subscriptionsFeedFragment</item>
         <item>MainFragment.bookmarksFragment</item>
@@ -558,15 +553,6 @@
     <string name="pref_key_switch_volume_and_brightness" translatable="false">pref_key_switch_volume_and_brightness</string>
     <string name="pref_title_switch_volume_and_brightness">Switch Volume and Brightness Gesture</string>
     <string name="pref_summary_switch_volume_and_brightness">Places the volume control on the right, and brightness on the left.</string>
-    <string name="pref_youtube_api_key" translatable="false">pref_youtube_api_key</string>
-    <string name="pref_title_youtube_api_key">YouTube API key</string>
-    <string name="pref_summary_youtube_api_key">Enter a personal YouTube API key to use instead.</string>
-    <string name="pref_youtube_api_key_error">Could not validate the API Key you entered.</string>
-    <string name="pref_youtube_api_key_custom">Restart app to use the new YouTube API key.</string>
-    <string name="pref_youtube_api_key_default">Restart app to use the default YouTube API key instead.</string>
-    <string name="pref_use_default_newpipe_backend" translatable="false">pref_use_default_newpipe_backend</string>
-    <string name="pref_title_use_newpipe_backend">NewPipe back-end</string>
-    <string name="pref_summary_use_newpipe_backend">Use the NewPipe API to access YouTube…</string>
     <string name="restart">Restart</string>
     <string name="pref_key_subscriptions_alphabetical_order" translatable="false">pref_key_subscriptions_alphabetical_order</string>
     <string name="pref_title_subscriptions_alphabetical_order">Sort Channels Alphabetically</string>
@@ -685,9 +671,6 @@
     <string name="channel_unwhitelist_success">Refresh videos to use the new allowed channel list.</string>
     <string name="channel_unwhitelist_failure">Failed to remove from the given channel(s) from the allowed channels list</string>
     <string name="pref_languages_filter_category">Language and Region Filters</string>
-    <string name="pref_title_preferred_regions">Preferred Region</string>
-    <string name="pref_key_preferred_region" translatable="false">pref_key_preferred_region</string>
-    <string name="pref_summary_preferred_regions">Select what region to get \"Featured\" video from:  %s</string>
     <string name="pref_title_preferred_languages">Preferred Language(s)</string>
     <string name="pref_key_preferred_languages" translatable="false">pref_key_preferred_languages</string>
     <string name="pref_summary_preferred_languages">Select your preferred languages.</string>

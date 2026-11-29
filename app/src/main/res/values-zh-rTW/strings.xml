@@ -6,9 +6,7 @@
     <string name="error">錯誤</string>
     <string name="ok">確定</string>
     <string name="search_videos">搜尋影片</string>
-    <string name="launch_offical_player_error">無法啟動官方 YouTube 播放程式。請確保其已安裝。</string>
     <string name="LIVE">直播</string>
-    <string name="featured">特選</string>
     <string name="most_popular">最受歡迎的</string>
     <string name="video">影片</string>
     <string name="videos">影片</string>

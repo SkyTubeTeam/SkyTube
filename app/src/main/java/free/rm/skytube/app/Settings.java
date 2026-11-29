@@ -68,9 +68,7 @@ public class Settings {
         setDefault(sharedPreferences, R.string.pref_key_video_quality_on_mobile, VideoQuality.LEAST_BANDWIDTH.name());
         setDefault(sharedPreferences, R.string.pref_key_use_newer_formats, Build.VERSION.SDK_INT > 16);
         setDefault(sharedPreferences, R.string.pref_key_playback_speed, "1.0");
-        Set<String> defaultTabs = new HashSet<>();
-        defaultTabs.add(MainFragment.FEATURED_VIDEOS_FRAGMENT);
-        setDefault(sharedPreferences, R.string.pref_key_hide_tabs, defaultTabs);
+        setDefault(sharedPreferences, R.string.pref_key_hide_tabs, new HashSet<>());
         setDefault(sharedPreferences, R.string.pref_key_default_tab_name, MainFragment.MOST_POPULAR_VIDEOS_FRAGMENT);
     }
 
@@ -431,13 +429,6 @@ public class Settings {
 
     public void setDisplayedReleaseNoteTag(String newValue) {
         setPreference(LATEST_RELEASE_NOTES_DISPLAYED, newValue);
-    }
-
-    /**
-     * @return true, if NewPipe is the preferred backend API
-     */
-    public boolean isUseNewPipe() {
-        return getPreference(R.string.pref_use_default_newpipe_backend, true);
     }
 
     public float getDefaultPlaybackSpeed() {

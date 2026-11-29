@@ -2,8 +2,6 @@
 <resources>
     <string name="preferences">Preferencje</string>
     <string name="pref_languages_filter_category">Filtry języka i regionu</string>
-    <string name="pref_title_preferred_regions">Preferowany region</string>
-    <string name="pref_summary_preferred_regions">Wybierz region, z którego chcesz otrzymywać filmy w kategorii \"Polecane\": %s</string>
     <string name="pref_title_preferred_languages">Preferowane języki</string>
     <string name="pref_summary_preferred_languages">Wybierz preferowane języki.</string>
     <string name="pref_video_player_category">Odtwarzacz wideo</string>
@@ -52,11 +50,6 @@
         <item>Portrait</item>
         <item>Sensor urządzenia</item>
     </string-array>
-    <string name="pref_title_youtube_api_key">Klucz API YouTube</string>
-    <string name="pref_summary_youtube_api_key">Wprowadź własny klucz interfejsu API YouTube, którego chcesz używać.</string>
-    <string name="pref_youtube_api_key_error">Nie można zweryfikować wprowadzonego klucza API.</string>
-    <string name="pref_youtube_api_key_custom">Zrestartuj aplikację, aby użyć nowego klucza API.</string>
-    <string name="pref_youtube_api_key_default">Zrestartuj aplikację, aby użyć domyślnego klucza interfejsu API YouTube zamiast obecnego.</string>
     <string name="restart">Uruchom ponownie</string>
     <string name="pref_title_feed_notification">Automatyczne powiadomienie kanału</string>
     <string name="pref_summary_feed_notification">Jak często szukać nowych filmów z subskrybowanych kanałów: %s</string>
@@ -119,12 +112,10 @@
     <string name="pref_title_disable_screen_gestures">Bez gestów wideo</string>
     <string name="pref_summary_disable_screen_gestures">Wyłącz gesty do kontrolowania głośności, jasności i przewijania filmów do przodu/tyłu.</string>
     <string name="pref_summary_enable_video_blocker">Blokowanie wideo.</string>
-    <string name="pref_title_use_newpipe_backend">NewPipe back-end</string>
     <string name="pref_title_enable_immersive_mode">Tryb immersyjny</string>
     <string name="pref_summary_hide_tabs">Wybierz, które karty mają nie być wyświetlane. Wymagane jest ponowne uruchomienie.</string>
     <string name="pref_summary_autocast">Urządzenie Chromecast do odtwarzania innych aplikacji w SkyTube .</string>
     <string name="pref_title_chromecast_none">Brak</string>
-    <string name="pref_summary_use_newpipe_backend">Używaj interfejsu API NewPipe, aby uzyskać dostęp do YouTube…</string>
     <string name="pref_summary_switch_volume_and_brightness">Umieszcza regulację głośności po prawej, a jasności po lewej stronie.</string>
     <string name="pref_title_switch_volume_and_brightness">Przełącz gesty głośności i jasności</string>
     <string name="pref_summary_enable_immersive_mode">Ukryj paski nawigacji i stanu podczas odtwarzania.</string>
