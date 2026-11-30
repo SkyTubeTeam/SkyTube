@@ -67,6 +67,20 @@ public class SubscriptionsDbMigrationTest {
         assertTrue(rebuild > deleteOrphans, "Cleanup must happen before the table is rebuilt");
     }
 
+    @Test
+    void upgradeTo23AddsPublishTimeDurationIndex() {
+        SubscriptionsDb db = mock(SubscriptionsDb.class, withSettings().defaultAnswer(CALLS_REAL_METHODS));
+        SQLiteDatabase sqlite = mock(SQLiteDatabase.class);
+
+        db.onUpgrade(sqlite, 22, 23);
+
+        ArgumentCaptor<String> sql = ArgumentCaptor.forClass(String.class);
+        verify(sqlite, atLeastOnce()).execSQL(sql.capture());
+        List<String> statements = sql.getAllValues();
+        assertTrue(find(statements, "CREATE INDEX", "subscription_videos(publish_time, duration)") >= 0,
+                "Missing publish time + duration index: " + statements);
+    }
+
     private static int find(List<String> statements, String... parts) {
         for (int i = 0; i < statements.size(); i++) {
             String statement = statements.get(i);

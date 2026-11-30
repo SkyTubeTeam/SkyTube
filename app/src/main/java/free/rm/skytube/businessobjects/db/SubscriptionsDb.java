@@ -88,7 +88,7 @@ public class SubscriptionsDb extends SQLiteOpenHelper {
      */
     private List<File> legacyFilesToDelete = Collections.emptyList();
 
-    private static final int DATABASE_VERSION = 22;
+    private static final int DATABASE_VERSION = 23;
 
     static final String DATABASE_NAME = "subs.db";
 
@@ -132,6 +132,7 @@ public class SubscriptionsDb extends SQLiteOpenHelper {
         db.execSQL(SubscriptionsTable.getCreateStatement());
         SubscriptionsVideosTable.addNewFlatTable(db, false, true);
         SubscriptionsVideosTable.addPublishTimeIndex(db);
+        SubscriptionsVideosTable.addPublishTimeDurationIndex(db);
         db.execSQL(LocalChannelTable.getCreateStatement(true));
         LocalChannelTable.addChannelIdIndex(db);
         db.execSQL(CategoriesTable.getCreateStatement());
@@ -235,6 +236,10 @@ public class SubscriptionsDb extends SQLiteOpenHelper {
             // Version 22 does the same for downloaded videos.
             SQLiteHelper.execSQLUpdates(db, DownloadedVideosTable.getAddFilterColumns());
             DownloadedVideosDb.populateFilterColumns(db);
+        }
+        if (upgrade.executeStep(23)) {
+            // Version 23 indexes the publish time + duration combination used by the feed filters.
+            SubscriptionsVideosTable.addPublishTimeDurationIndex(db);
         }
     }
 

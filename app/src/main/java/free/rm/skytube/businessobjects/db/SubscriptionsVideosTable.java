@@ -65,6 +65,7 @@ public class SubscriptionsVideosTable {
 	private static final String IDX_PUBLISH_TS = "IDX_SubsVideo_Publish";
     private static final String IDX_PUBLISH_TS_V2 = "IDX_subscription_videos_Publish";
     private static final String IDX_PUBLISH_TIMESTAMP = "IDX_subscription_videos_PublishTime";
+    private static final String IDX_PUBLISH_TIMESTAMP_DURATION = "IDX_subscription_videos_PublishTime_Duration";
 
     static final String[] ALL_COLUMNS_FOR_EXTRACT = new String[] {
             COL_CHANNEL_ID_V2.name(),
@@ -194,5 +195,13 @@ public class SubscriptionsVideosTable {
 
     static void addPublishTimeIndex(SQLiteDatabase db) {
         SQLiteHelper.createIndex(db, IDX_PUBLISH_TIMESTAMP, TABLE_NAME_V2, COL_PUBLISH_TIME);
+    }
+
+    /**
+     * Index for the most common feed filter combination: the videos are ordered by publish time,
+     * and the duration filters narrow the result down.
+     */
+    static void addPublishTimeDurationIndex(SQLiteDatabase db) {
+        SQLiteHelper.createIndex(db, IDX_PUBLISH_TIMESTAMP_DURATION, TABLE_NAME_V2, COL_PUBLISH_TIME, COL_DURATION);
     }
 }
