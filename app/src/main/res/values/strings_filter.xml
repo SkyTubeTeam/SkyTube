@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="filter_menu_title">Filter feed</string>
+    <string name="filter_menu_title">Filter</string>
     <string name="filter_drawer_title">Filter videos</string>
     <string name="filter_no_matches">No videos match the current filters. Change or reset the filters in the side panel.</string>
     <string name="filter_published_before">Published before date</string>
