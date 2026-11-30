@@ -411,6 +411,24 @@ public class MainFragment extends FragmentEx {
 			return null;
 		}
 
+		@NonNull
+		@Override
+		public synchronized Object instantiateItem(@NonNull ViewGroup container, int position) {
+			final Object item = super.instantiateItem(container, position);
+			// When the activity is recreated, FragmentPagerAdapter restores the fragments which
+			// already exist instead of calling getItem(), so they would never make it into the
+			// cache.  Register the restored instance as well, otherwise refreshFeedTabs() cannot
+			// find (and therefore cannot refresh) the visible feeds after a configuration change
+			// or process death.
+			if (item instanceof VideosGridFragment) {
+				String key = getTabKey(position);
+				if (key != null) {
+					instantiatedFragments.put(key, (VideosGridFragment) item);
+				}
+			}
+			return item;
+		}
+
 		private VideosGridFragment createOrGetFromCache(String key, boolean create) {
 			VideosGridFragment fragment = instantiatedFragments.get(key);
 			if (fragment == null && create){
