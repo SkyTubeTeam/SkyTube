@@ -1,0 +1,4 @@
+* Fix a player crash caused by delayed gestures after the screen is closed
+* Fix missing feed filtering after a configuration change or process death
+* Speed up the filtered subscriptions feed with a new database index
+* Reposition the filter icon in the main menu
