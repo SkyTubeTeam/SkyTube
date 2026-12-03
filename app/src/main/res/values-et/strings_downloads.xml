@@ -16,4 +16,11 @@
     <string name="video_stream_not_found_with_request_resolution">Ei õnnestunud leida soovitud %1$s-%2$s tüüpi videovoogu</string>
     <string name="starting_audio_download">Laadin alla „%s“ faili heliriba…</string>
     <string name="audio">Heliriba</string>
+    <string name="download_notification_channel_name">Allalaadimised</string>
+    <string name="download_notification_channel_description">Näitab failide allalaadimiste edenemist</string>
+    <string name="download_notification_progress_aggregate">%1$s / %2$s (%3$d%%)</string>
+    <string name="download_notification_downloaded">%1$s on laaditud alla</string>
+    <string name="download_notification_waiting">Ootan alustamist…</string>
+    <string name="download_notification_complete">Allalaadimine on lõppenud</string>
+    <string name="download_notification_failed">Allalaadimine ei õnnestunud</string>
 </resources>
