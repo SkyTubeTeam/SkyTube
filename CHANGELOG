@@ -1,3 +1,9 @@
+v3.006 - 2026-12-03
+ - Fix a player crash when a delayed gesture fires after the screen is closed
+ - Fix feed filtering after a configuration change or process death
+ - Speed up the filtered subscriptions feed with a new publish time and duration index
+ - Reposition the filter icon in the main menu and shorten its title
+
 v3.005 - 2026-11-29
  - Add a filter panel for subscriptions, bookmarks and downloads (title, publish date, duration and watched state)
  - Consolidate the separate databases into one, automatically migrating existing data and older backups
