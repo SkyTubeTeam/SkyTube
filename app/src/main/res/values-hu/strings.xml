@@ -33,4 +33,20 @@
     <string name="cleaner_toast_finish">%1$s videó eltávolítva a könyvjelzők közül és %2$s MB letöltött videó törölve.</string>
     <string name="video_comments_are_disabled">A hozzászólások a videóhoz nem engedélyezettek</string>
     <string name="incorrect_pin">Helytelen PIN kód</string>
+    <string name="track_selection">Hangok/Feliratok</string>
+    <string name="no_tracks_available">Nincs elérhető videó/hangsáv</string>
+    <string name="track_off">Kikapcsolva</string>
+    <string name="audio_tab">Hangok</string>
+    <string name="subtitles_tab">Feliratok</string>
+    <string name="audio_language_selector_label">A hang nyelve</string>
+    <string name="audio_quality_selector_label">Hang minőség</string>
+    <string name="audio_language_unknown">Ismeretlen nyelv</string>
+    <string name="audio_language_translated_pattern">%1$s (Lefordított)</string>
+    <string name="audio_quality_unknown">Alapértelmezett minőség</string>
+    <string name="audio_quality_bitrate_bps">%1$d bit/sec</string>
+    <string name="audio_quality_bitrate_kbps">%1$d kilobit/sec</string>
+    <string name="subtitle_selector_label">Feliratok</string>
+    <string name="no_audio_tracks">Nincsenek alternatív hangsávok</string>
+    <string name="no_audio_qualities">Nincs elérhető hangminőség</string>
+    <string name="no_subtitle_tracks">Feliratok nem állnak rendelkezésre</string>
 </resources>
