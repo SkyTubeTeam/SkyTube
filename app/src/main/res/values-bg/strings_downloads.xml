@@ -16,4 +16,11 @@
     <string name="video_stream_not_found_with_request_resolution">Не е намерен видео поток в рамките на посочената резолюция %1$s-%2$s</string>
     <string name="starting_audio_download">Сваляне на аудиото на „%s“…</string>
     <string name="audio">Аудио</string>
+    <string name="download_notification_channel_name">Сваляния</string>
+    <string name="download_notification_channel_description">Показва напредъка по свалянията</string>
+    <string name="download_notification_progress_aggregate">%1$s / %2$s (%3$d%%)</string>
+    <string name="download_notification_downloaded">Свалено: %1$s</string>
+    <string name="download_notification_waiting">Изчакване за започване…</string>
+    <string name="download_notification_complete">Свалянето завърши</string>
+    <string name="download_notification_failed">Свалянето беше неуспешно</string>
 </resources>
