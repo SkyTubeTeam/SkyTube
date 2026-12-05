@@ -50,5 +50,4 @@
     <string name="no_audio_tracks">No alternative audio tracks</string>
     <string name="no_audio_qualities">No audio qualities available</string>
     <string name="no_subtitle_tracks">No subtitles available</string>
-    <string name="no_track_manager">No track manager</string>
 </resources>

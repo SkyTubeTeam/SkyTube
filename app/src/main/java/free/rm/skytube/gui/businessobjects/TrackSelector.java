@@ -112,7 +112,7 @@ public abstract class TrackSelector<T extends TrackSelectionManager.SelectableTr
     public void onClick(View v) {
         if (trackSelectionManager == null) {
             Toast.makeText(displayTextView.getContext(),
-                    resources.getString(getNoTrackManagerMessageResId()),
+                    "No track manager",
                     Toast.LENGTH_SHORT).show();
             return;
         }
@@ -122,9 +122,5 @@ public abstract class TrackSelector<T extends TrackSelectionManager.SelectableTr
         } else {
             Toast.makeText(displayTextView.getContext(), getNoTracksMessage(), Toast.LENGTH_SHORT).show();
         }
-    }
-
-    protected int getNoTrackManagerMessageResId() {
-        return free.rm.skytube.R.string.no_track_manager;
     }
 }
