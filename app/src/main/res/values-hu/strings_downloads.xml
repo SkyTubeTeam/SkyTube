@@ -14,4 +14,13 @@
     <string name="warning_metered_network_download">Letölti a videót a mért hálózatról, amelyhez csatlakozik\?</string>
     <string name="unable_to_delete_file">Nem lehet törölni a(z) \'%s\' letöltött fájlt.</string>
     <string name="download_failed_because">Nem sikerült letölteni a(z) %1$s-t mert %2$s .</string>
+    <string name="starting_audio_download">A \'%s\' hangjának letöltése …</string>
+    <string name="audio">Hang</string>
+    <string name="download_notification_channel_name">Letöltések</string>
+    <string name="download_notification_channel_description">Fájlletöltések előrehaladásának megjelenítése</string>
+    <string name="download_notification_progress_aggregate">%1$s / %2$s (%3$d%%)</string>
+    <string name="download_notification_downloaded">%1$s letöltve</string>
+    <string name="download_notification_waiting">Várakozás a kezdéshez…</string>
+    <string name="download_notification_complete">Letöltés befejezve</string>
+    <string name="download_notification_failed">Sikertelen letöltés</string>
 </resources>

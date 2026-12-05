@@ -32,4 +32,21 @@
     <string name="could_not_get_sponsorblock">Информацията за блокиране на спонсорите не може да бъде получена: %s.</string>
     <string name="cleaner_toast_finish">Премахнати видеа от отметките: %1$s, изтрити свалени видеа: %2$s МБ.</string>
     <string name="incorrect_pin">Грешен PIN</string>
+    <string name="track_selection">Аудио/надписи</string>
+    <string name="no_tracks_available">Няма налични пътечки</string>
+    <string name="track_off">Изкл</string>
+    <string name="audio_tab">Аудио</string>
+    <string name="subtitles_tab">Надписи</string>
+    <string name="audio_language_selector_label">Език на аудиото</string>
+    <string name="audio_quality_selector_label">Качество на аудиото</string>
+    <string name="audio_language_unknown">Неизвестен език</string>
+    <string name="audio_language_translated_pattern">%1$s (превод)</string>
+    <string name="audio_quality_unknown">Стандартно качество</string>
+    <string name="audio_quality_bitrate_bps">%1$d бит/сек</string>
+    <string name="audio_quality_bitrate_kbps">%1$d Кбит/сек</string>
+    <string name="subtitle_selector_label">Надписи</string>
+    <string name="no_audio_tracks">Няма алтернативни аудио пътечки</string>
+    <string name="no_audio_qualities">Няма налични възможности за качество на аудиото</string>
+    <string name="no_subtitle_tracks">Няма налични надписи</string>
+    <string name="no_track_manager">Няма система за управление на пътечките</string>
 </resources>
