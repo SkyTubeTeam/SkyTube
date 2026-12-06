@@ -209,13 +209,13 @@ dependencies {
 
     // YouTube modules
     // implementation 'com.github.SkyTubeTeam.NewPipeExtractor:NewPipeExtractor:0c8e500efd'
-    implementation 'com.github.SkyTubeTeam:NewPipeExtractor:skytube-2026-10-24'
+    implementation 'io.github.skytubeteam:extractor:2026-12-06'
 
-    def skytubeComponents = '0.0.10'
-    implementation ("com.github.SkyTubeTeam.components:okhttp-client:$skytubeComponents") {
-        exclude group: 'com.github.SkyTubeTeam.NewPipeExtractor', module: 'extractor'
+    def skytubeComponents = '0.0.11'
+    implementation ("io.github.skytubeteam:okhttp-client:$skytubeComponents") {
+        // exclude group: 'com.github.SkyTubeTeam.NewPipeExtractor', module: 'extractor'
     }
-    implementation "com.github.SkyTubeTeam.components:android-utils:$skytubeComponents"
+    implementation "io.github.skytubeteam:android-utils:$skytubeComponents"
 
     // Java HTML parser
     implementation "org.jsoup:jsoup:1.22.1"
