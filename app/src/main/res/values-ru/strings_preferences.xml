@@ -202,4 +202,6 @@
     <string name="pref_summary_require_pin_code">Для некоторых изменений требуется ввод PIN кода.</string>
     <string name="pref_title_change_security_pin">Изменить PIN безопасности</string>
     <string name="pref_summary_change_security_pin">Изменение PIN для контроля доступа к настройкам и важным действиям.</string>
+    <string name="privacy_control_title">Возможности приватности</string>
+    <string name="privacy_control_message">SkyTube предоставляет эти возможности улучшающие приватность. Используйте переключатели внизу чтобы включить или выключить их</string>
 </resources>
