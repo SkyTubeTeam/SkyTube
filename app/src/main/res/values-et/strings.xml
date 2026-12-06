@@ -30,4 +30,21 @@
     <string name="no">Ei</string>
     <string name="yes">Jah</string>
     <string name="incorrect_pin">Vigane PIN-kood</string>
+    <string name="track_selection">Heliriba/subtiitrid</string>
+    <string name="audio_tab">Heliriba</string>
+    <string name="subtitles_tab">Subtiitrid</string>
+    <string name="audio_language_selector_label">Heliriba keel</string>
+    <string name="audio_quality_selector_label">Heliriba kvaliteet</string>
+    <string name="audio_language_unknown">Tundmatu keel</string>
+    <string name="audio_language_translated_pattern">%1$s (tõlgitud)</string>
+    <string name="audio_quality_unknown">Vaikimisi kvaliteet</string>
+    <string name="audio_quality_bitrate_bps">%1$d bps</string>
+    <string name="audio_quality_bitrate_kbps">%1$d kbps</string>
+    <string name="subtitle_selector_label">Subtiitrid</string>
+    <string name="no_audio_tracks">Alternatiivseid heliribasid ei leidu</string>
+    <string name="no_audio_qualities">Heliribade kvaliteediteavet pole saadaval</string>
+    <string name="no_subtitle_tracks">Subtiitreid pole saadaval</string>
+    <string name="track_off">Väljas</string>
+    <string name="no_track_manager">Video sisuhaldust pole saadaval</string>
+    <string name="no_tracks_available">Ühtegi heli- või subtiitrite riba pole saadaval</string>
 </resources>

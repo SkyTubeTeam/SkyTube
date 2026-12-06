@@ -47,4 +47,8 @@
     <string name="sponsorblock_category_preview">Előzetes/Összefoglaló</string>
     <string name="sponsorblock_category_outro">Bezáró/Elismerések</string>
     <string name="sponsorblock_category_filler">Töltelék</string>
+    <string name="error_video_age_restricted">Ez a videó korhatáros, és a YouTube bejelentkezést igényel, amit a SkyTube nem támogat</string>
+    <string name="error_video_login_required">A YouTube bejelentkezést igényel ehhez a videóhoz, amit a SkyTube nem támogat</string>
+    <string name="error_video_captcha_required">A YouTube captcha-ellenőrzést követel meg, amelyet a SkyTube nem tud végrehajtani</string>
+    <string name="video_quality">Videó minőség</string>
 </resources>

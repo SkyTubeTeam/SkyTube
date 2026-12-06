@@ -108,7 +108,7 @@
     <string name="pref_summary_sponsorblock_category_list">Изберете които категории да се пропускат</string>
     <string name="pref_disable_search_history_deleted">Историята на търсенията е изтрита.</string>
     <string name="please_wait">Моля, изчакайте…</string>
-    <string name="pref_title_credit_sponsorblock">Надписи</string>
+    <string name="pref_title_credit_sponsorblock">Заслуги</string>
     <string name="pref_category_downloads">Сваляния</string>
     <string name="pref_sponsorblock_category">Блокиране на спонсорите</string>
     <string name="pref_other_filters_category">Други филтри</string>

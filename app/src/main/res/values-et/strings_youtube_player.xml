@@ -48,4 +48,7 @@
     <string name="sponsorblock_category_preview">Ülevaade või kordus</string>
     <string name="sponsorblock_category_filler">Ajatäide</string>
     <string name="video_quality">Videokvaliteet</string>
+    <string name="error_video_age_restricted">sellel videol on vanusepiirang ja YouTube eeldab sisselogimist, kuid SkyTube seda võimalust ei toeta</string>
+    <string name="error_video_login_required">YouTube eeldab selle video puhul sisselogimist, kuid SkyTube seda võimalust ei toeta</string>
+    <string name="error_video_captcha_required">YouTube eeldab selle video puhul robotilõksu lahendamist, kuid SkyTube seda teha ei saa</string>
 </resources>
