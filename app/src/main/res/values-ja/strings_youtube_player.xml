@@ -47,4 +47,8 @@
     <string name="sponsorblock_category_outro">エンドカード/クレジット</string>
     <string name="sponsorblock_category_preview">予告/前回あら筋</string>
     <string name="sponsorblock_category_filler">無関係な話/冗談</string>
+    <string name="video_quality">画質</string>
+    <string name="error_video_captcha_required">YouTubeでCAPTCHA認証を求められましたが、SkyTubeはこれを完了できません</string>
+    <string name="error_video_login_required">この動画の視聴にはログインが必要ですが、SkyTubeでは対応していません</string>
+    <string name="error_video_age_restricted">この動画には年齢制限があるためログインが必要ですが、SkyTubeでは対応していません</string>
 </resources>
