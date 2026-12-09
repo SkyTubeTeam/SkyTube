@@ -31,8 +31,8 @@
     <string name="resume">Riprendi</string>
     <string name="play_video">Riproduci video</string>
     <string name="error_get_comments_no_network">Connettiti prima a Internet per recuperare i commenti.</string>
-    <string name="error_video_parse_error">Impossibile riprodurre il video: <br/> <br/> %s.</string>
-    <string name="error_downloaded_file_is_corrupted">Il video scaricato sembra <b>corrotto</b>: <br/> <br/> %s. <br/> <br/> <b>Eliminare</b> il file\?</string>
+    <string name="error_video_parse_error">Impossibile riprodurre il video: &lt;br&gt; &lt;br&gt; %s.</string>
+    <string name="error_downloaded_file_is_corrupted">Il video scaricato sembra &lt;b&gt;corrotto&lt;/b&gt;: &lt;br&gt; &lt;br&gt; %s. &lt;br&gt; &lt;br&gt; &lt;b&gt;Eliminare&lt;/b&gt; il file?</string>
     <string name="reload_video">Ricarica video</string>
     <string name="warning_metered_network_disable">Non chiedere mai più.</string>
     <string name="metered_network_blocked_by_policy">Scaricamento interrotto perché sei connesso tramite una rete a consumo.</string>
