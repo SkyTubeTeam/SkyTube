@@ -8,7 +8,7 @@
     <string name="fetched_videos_from_channels">%2$d/%3$d チャンネルから %1$d 本の動画を取得しました。</string>
     <string name="no_new_videos_found">新しい動画はありません。</string>
     <string name="no_subscriptions_text">新着動画を表示するにはチャンネル登録してください。</string>
-    <string name="import_subscriptions_from_youtube">YouTube から登録チャンネルをインポート</string>
+    <string name="import_subscriptions_from_youtube">登録チャンネルを YouTube からインポート</string>
     <string name="notification_channel_feed_title">新着動画の通知</string>
     <string name="notification_new_videos_found">登録チャンネルから %d 本の新着動画</string>
     <string name="open_channel">チャンネルを開く</string>
