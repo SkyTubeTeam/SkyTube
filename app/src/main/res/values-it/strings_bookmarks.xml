@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="bookmarks">Segnalibri</string>
-    <string name="bookmark">Segnalibro</string>
+    <string name="bookmark">Aggiungi ai segnalibri</string>
     <string name="video_bookmarked">Aggiunto ai segnalibri</string>
     <string name="video_bookmarked_error">Impossibile aggiungere il video ai segnalibri.</string>
-    <string name="unbookmark">Elimina segnalibro</string>
+    <string name="unbookmark">Rimuovi dai segnalibri</string>
     <string name="video_unbookmarked">Segnalibro rimosso</string>
     <string name="video_unbookmarked_error">Impossibile rimuovere il segnalibro video.</string>
     <string name="no_bookmarked_videos_text">Aggiungi alcuni video ai segnalibri per trovarli qui.</string>
