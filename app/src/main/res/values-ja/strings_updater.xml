@@ -10,4 +10,9 @@
     <string name="downloading">ダウンロードしています…</string>
     <string name="release_notes">%sの変更点</string>
     <string name="android_too_old">残念ながら、あなたの Android が古すぎて更新できません。手動で SkyTube Legacy をインストールする必要があります！</string>
+    <string name="unable_to_check_for_updates">更新を確認できません: %s</string>
+    <string name="update_open_fdroid">F-Droid を開く</string>
+    <string name="update_available_fdroid">SkyTubeの最新版が利用できます。バージョン %s が F-Droid で利用できます。</string>
+    <string name="fdroid_web_page_opened">ブラウザで F-Droid のウェブサイトを開きます。そこから更新をダウンロードしてください。</string>
+    <string name="fdroid_open_failed">F-Droid を開けませんでした。f-droid.org から更新をインストールして再試行してください。</string>
 </resources>
