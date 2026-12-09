@@ -202,4 +202,6 @@
     <string name="opml_directory_use_default">Usa predefinito (download)</string>
     <string name="opml_directory_select">Seleziona directory</string>
     <string name="opml_export_location">Posizione di esportazione: %s</string>
+    <string name="privacy_control_title">Funzionalità privacy</string>
+    <string name="privacy_control_message">SkyTube offre queste funzionalità per migliorare la privacy. Utilizza gli interruttori qui sotto per abilitarle o disabilitarle.</string>
 </resources>
