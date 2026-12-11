@@ -16,4 +16,11 @@
     <string name="starting_video_download">Stahuji \'%s\'…</string>
     <string name="starting_audio_download">Stahování zvuku z „%s“…</string>
     <string name="audio">Zvuk</string>
+    <string name="download_notification_channel_name">Stahování</string>
+    <string name="download_notification_channel_description">Zobrazuje průběh stahování souborů</string>
+    <string name="download_notification_progress_aggregate">%1$s / %2$s (%3$d%%)</string>
+    <string name="download_notification_downloaded">Staženo %1$s</string>
+    <string name="download_notification_waiting">Čeká se na spuštění…</string>
+    <string name="download_notification_complete">Stahování dokončeno</string>
+    <string name="download_notification_failed">Stahování neúspěšné</string>
 </resources>
