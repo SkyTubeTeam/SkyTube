@@ -30,4 +30,20 @@
     <string name="search_channel">Hľadať kanál</string>
     <string name="cleaner">Čistič pozeraných videí</string>
     <string name="incorrect_pin">Nesprávny PIN</string>
+    <string name="audio_tab">Zvuk</string>
+    <string name="subtitles_tab">Titulky</string>
+    <string name="audio_language_selector_label">Jazyk audia</string>
+    <string name="audio_quality_selector_label">Kvalita zvuku</string>
+    <string name="audio_language_unknown">Neznámy jazyk</string>
+    <string name="audio_quality_unknown">Predvolená kvalita</string>
+    <string name="audio_quality_bitrate_bps">%1$d bps</string>
+    <string name="audio_quality_bitrate_kbps">%1$d kbps</string>
+    <string name="subtitle_selector_label">Titulky</string>
+    <string name="no_subtitle_tracks">Titulky nie sú k dispozícii</string>
+    <string name="track_selection">Zvuk/Titulky</string>
+    <string name="no_tracks_available">Žiadne dostupné stopy</string>
+    <string name="track_off">Vypnuté</string>
+    <string name="audio_language_translated_pattern">%1$s (preložené)</string>
+    <string name="no_audio_tracks">Nie sú žiadne alternatívne zvukové stopy</string>
+    <string name="no_audio_qualities">Nie je žiadna iná kvalita zvuku</string>
 </resources>
