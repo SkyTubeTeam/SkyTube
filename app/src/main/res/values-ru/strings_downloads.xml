@@ -14,4 +14,13 @@
     <string name="download_failed_because">Не удалось скачать %1$s из-за %2$s.</string>
     <string name="unable_to_delete_file">Невозможно удалить загруженный файл:\'%s\'</string>
     <string name="warning_metered_network_download">Скачать видео из сети с ограниченным доступом\?</string>
+    <string name="starting_audio_download">Загрузка аудио \'%s\'…</string>
+    <string name="audio">Аудио</string>
+    <string name="download_notification_channel_name">Загрузки</string>
+    <string name="download_notification_channel_description">Показывает прогресс загрузки файла</string>
+    <string name="download_notification_progress_aggregate">%1$s / %2$s (%3$d%%)</string>
+    <string name="download_notification_downloaded">%1$s загружено</string>
+    <string name="download_notification_waiting">Ждём старта…</string>
+    <string name="download_notification_complete">Загрузка завершена</string>
+    <string name="download_notification_failed">Загрузка завершилась ошибкой</string>
 </resources>

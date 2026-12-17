@@ -16,4 +16,11 @@
     <string name="playing_video_file_missing">Video sa prehráva online, pretože sa nepodarilo nájsť žiadny súbor na stiahnutie.</string>
     <string name="starting_audio_download">Sťahovanie zvuku z „%s“…</string>
     <string name="audio">Zvuk</string>
+    <string name="download_notification_progress_aggregate">%1$s / %2$s (%3$d%%)</string>
+    <string name="download_notification_complete">Sťahovanie dokončené</string>
+    <string name="download_notification_failed">Sťahovanie zlyhalo</string>
+    <string name="download_notification_channel_name">Sťahovania</string>
+    <string name="download_notification_channel_description">Zobrazuje priebeh sťahovania súborov</string>
+    <string name="download_notification_downloaded">Stiahnuté: %1$s</string>
+    <string name="download_notification_waiting">Čaká sa na spustenie…</string>
 </resources>

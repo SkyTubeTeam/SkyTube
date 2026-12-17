@@ -19,8 +19,8 @@
     <string name="databases_importing">インポートしています…</string>
     <string name="databases_import_fail">データベースをインポートできませんでした。</string>
     <string name="databases_import_success">新しいブックマークと登録チャンネルを反映するにはアプリを再起動してください。</string>
-    <string name="pref_title_import_subs">YouTube から登録チャンネルをインポート</string>
-    <string name="pref_summary_import_subs">YouTube アカウントから登録チャンネルをインポート。</string>
+    <string name="pref_title_import_subs">登録チャンネルを YouTube からインポート</string>
+    <string name="pref_summary_import_subs">YouTube アカウントから登録チャンネルをインポートします。</string>
     <string name="subs_import_select_backup">インポートする YouTube の XML ファイルをを選択</string>
     <string name="pref_about_category">アプリについて</string>
     <string name="pref_title_website">ウェブサイト</string>
@@ -184,4 +184,12 @@
     <string name="pref_summary_enter_security_pin">設定や重要な操作をするにはPINを入力してください。</string>
     <string name="pref_title_require_pin_code">PINコードが必要</string>
     <string name="pref_summary_require_pin_code">特定の変更には、PINコードの入力が必要です。</string>
+    <string name="pref_title_export_subs_opml">登録チャンネルをOPMLにエクスポート</string>
+    <string name="pref_summary_export_subs_opml">登録チャンネルを OPML ファイルにエクスポートします。</string>
+    <string name="pref_title_import_subs_opml">登録チャンネルをOPMLからインポート</string>
+    <string name="pref_summary_import_subs_opml">登録チャンネルを OPML ファイルからインポートします。</string>
+    <string name="opml_export_title">登録チャンネルをOPMLにエクスポート</string>
+    <string name="opml_file_picker_title">OPML ファイルを選択</string>
+    <string name="opml_export_confirm">エクスポート</string>
+    <string name="opml_export_cancel">キャンセル</string>
 </resources>

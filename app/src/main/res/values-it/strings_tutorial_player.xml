@@ -5,9 +5,9 @@
     <string name="done">Fatto</string>
     <string name="skip">Salta</string>
     <string name="page_counter">%1$d di %2$d</string>
-    <string name="tutorial_slide_1">Scorri a ← per vedere i commenti.</string>
-    <string name="tutorial_slide_2">Scorri in ↑ per vedere la descrizione del video.</string>
-    <string name="tutorial_slide_3">Scorri in ← → per la ricerca in avanti o indietro.</string>
-    <string name="tutorial_slide_4">Scorri in ↑ ↓ per regolare il volume.</string>
-    <string name="tutorial_slide_5">Scorri in ↑ ↓ per regolare la luminosità.</string>
+    <string name="tutorial_slide_1">Scorri verso ← per vedere i commenti.</string>
+    <string name="tutorial_slide_2">Scorri verso ↑ per vedere la descrizione del video.</string>
+    <string name="tutorial_slide_3">Scorri ← → per spostarti avanti o indietro nel video.</string>
+    <string name="tutorial_slide_4">Scorri ↑ ↓ per regolare il volume.</string>
+    <string name="tutorial_slide_5">Scorri ↑ ↓ per regolare la luminosità.</string>
 </resources>

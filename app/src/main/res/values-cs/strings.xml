@@ -30,4 +30,20 @@
     <string name="loading">Načítám…</string>
     <string name="video_comments_are_disabled">Komentáře videí vypnuté</string>
     <string name="incorrect_pin">Nesprávny PIN</string>
+    <string name="track_selection">Zvuk/Titulky</string>
+    <string name="no_tracks_available">Žádné stopy k dispozici</string>
+    <string name="track_off">Vypnuto</string>
+    <string name="audio_tab">Zvuk</string>
+    <string name="subtitles_tab">Titulky</string>
+    <string name="audio_language_selector_label">Jazyk zvuku</string>
+    <string name="audio_quality_selector_label">Kvalita zvuku</string>
+    <string name="audio_language_unknown">Neznámý jszyk</string>
+    <string name="audio_language_translated_pattern">%1$s (přeloženo)</string>
+    <string name="audio_quality_unknown">Výchozí kvalita</string>
+    <string name="audio_quality_bitrate_bps">%1$d bps</string>
+    <string name="audio_quality_bitrate_kbps">%1$d kbps</string>
+    <string name="subtitle_selector_label">Titulky</string>
+    <string name="no_audio_tracks">Žádné alternativní zvukové stopy</string>
+    <string name="no_audio_qualities">Žádná jiná kvalita zvuku není k dispozici</string>
+    <string name="no_subtitle_tracks">Žádné titulky nejsou k dispozici</string>
 </resources>

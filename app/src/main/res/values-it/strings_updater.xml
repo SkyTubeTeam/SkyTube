@@ -7,7 +7,12 @@
     <string name="update">Aggiorna</string>
     <string name="later">Più tardi</string>
     <string name="update_failure">Impossibile installare la nuova versione dell\'app.</string>
-    <string name="downloading">Scaricamento…</string>
+    <string name="downloading">Download in corso…</string>
     <string name="release_notes">Modifiche in %s</string>
     <string name="android_too_old">Sfortunatamente, la tua versione di Android è troppo vecchia per essere aggiornata. Devi installare manualmente \"SkyTube Legacy\"!</string>
+    <string name="unable_to_check_for_updates">Impossibile controllare gli aggiornamenti: %s</string>
+    <string name="update_available_fdroid">È disponibile una nuova versione di SkyTube. La versione %s è disponibile su F-Droid.</string>
+    <string name="update_open_fdroid">Apri F-Droid</string>
+    <string name="fdroid_web_page_opened">Apertura del sito web di F-Droid nel browser. Installa l\'aggiornamento da lì.</string>
+    <string name="fdroid_open_failed">Impossibile aprire F-Droid. Installalo da f-droid.org e riprova.</string>
 </resources>

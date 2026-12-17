@@ -7,11 +7,20 @@
     <string name="delete_download">Elimina download</string>
     <string name="video_downloaded">\'%s\' scaricato.</string>
     <string name="no_downloaded_videos_text">Scarica alcuni video per trovarli qui.</string>
-    <string name="playing_video_file_missing">Riproduzione di video in remoto poiché non è stato possibile trovare alcun file scaricabile.</string>
+    <string name="playing_video_file_missing">Riproduzione del video in remoto poiché non è stato possibile trovare alcun file scaricabile.</string>
     <string name="external_storage_not_available">Concedi l\'accesso alla memoria esterna prima di scaricare il file.</string>
     <string name="download">Download</string>
-    <string name="video_stream_not_found_with_request_resolution">Impossibile trovare un flusso video con la risoluzione richiesta %1$s-%2$s</string>
-    <string name="unable_to_delete_file">Impossibile eliminare il file scaricato0 \'%s\'.</string>
+    <string name="video_stream_not_found_with_request_resolution">Impossibile trovare alcun flusso video nell\'intervallo di risoluzione richiesto %1$s-%2$s</string>
+    <string name="unable_to_delete_file">Impossibile eliminare il file scaricato \'%s\'.</string>
     <string name="warning_metered_network_download">Scaricare video sulla rete a consumo a cui sei connesso\?</string>
     <string name="download_failed_because">Impossibile scaricare %1$s perché %2$s.</string>
+    <string name="starting_audio_download">Download dell\'audio di \'%s\'…</string>
+    <string name="audio">Audio</string>
+    <string name="download_notification_channel_name">Download</string>
+    <string name="download_notification_channel_description">Mostra l\'avanzamento dei download dei file</string>
+    <string name="download_notification_progress_aggregate">%1$s / %2$s (%3$d%%)</string>
+    <string name="download_notification_downloaded">%1$s scaricati</string>
+    <string name="download_notification_waiting">In attesa di iniziare…</string>
+    <string name="download_notification_complete">Download completato</string>
+    <string name="download_notification_failed">Download non riuscito</string>
 </resources>
