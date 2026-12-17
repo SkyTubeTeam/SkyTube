@@ -9,7 +9,6 @@
     <string name="search_videos">Αναζήτηση βίντεο</string>
     <string name="LIVE">Ζωντανή μετάδοση</string>
     <string name="most_popular">Πιο δημοφιλή</string>
-    <string name="trending_in">Τάσεις (%s)</string>
     <string name="video">Βίντεο</string>
     <string name="videos">Βίντεο</string>
     <string name="num_videos">%d βίντεο</string>

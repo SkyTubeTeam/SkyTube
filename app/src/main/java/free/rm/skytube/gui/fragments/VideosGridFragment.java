@@ -90,6 +90,14 @@ public abstract class VideosGridFragment extends BaseVideosGridFragment {
     }
 
     /**
+     * @return True when this tab has its own panel in the right-side filter drawer (either the
+     * feed filters or, for the Trending tab, the data source selector).
+     */
+    boolean hasFilterDrawerPanel() {
+        return isFeedFilteringEnabled();
+    }
+
+    /**
      * Wire the buttons of the shared filtered-out panel.
      */
     protected void setupFilterEmptyViewButtons(FilterEmptyViewBinding filterEmptyBinding) {

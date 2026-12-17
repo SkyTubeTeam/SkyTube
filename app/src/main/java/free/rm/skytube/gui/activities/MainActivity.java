@@ -335,7 +335,7 @@ public class MainActivity extends BaseActivity {
 		super.onPrepareOptionsMenu(menu);
 		final MainFragment mainFragment = getMainFragment();
 		final boolean filterAvailable = mainFragment != null && mainFragment.isVisible()
-				&& mainFragment.isFeedFilteringEnabled();
+				&& mainFragment.isFilterDrawerAvailable();
 		final MenuItem filterItem = menu.findItem(R.id.menu_filter);
 		if (filterItem != null) {
 			filterItem.setVisible(filterAvailable);

@@ -20,7 +20,6 @@
     <string name="close">閉じる</string>
     <string name="could_not_get_channel_detailed">チャンネル情報をダウンロードできませんでした。: %s</string>
     <string name="recaptcha_challenge_requested">YouTube があなたをロボットだと思っています。reCAPTHCA を解いてください。</string>
-    <string name="trending_in">急上昇 (%s)</string>
     <string name="could_not_get_sponsorblock">スポンサーブロック情報を取得できませんでした。: %s</string>
     <string name="cleaner">視聴済み動画クリーナー</string>
     <string name="cleaner_explanation">ブックマーク済み・ダウンロード済みの動画を削除します。以下のフィルタオプションを使用してください。</string>

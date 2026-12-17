@@ -10,7 +10,6 @@
     <string name="num_videos">%d 个视频</string>
     <string name="videos">视频</string>
     <string name="video">视频</string>
-    <string name="trending_in">趋势（%s）</string>
     <string name="most_popular">最流行</string>
     <string name="LIVE">直播</string>
     <string name="search_videos">搜索视频</string>

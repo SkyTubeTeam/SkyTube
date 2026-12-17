@@ -19,7 +19,6 @@
     <string name="could_not_get_channel_detailed">Kunne ikke laste ned kanalinfo: %s.</string>
     <string name="search_channel">Kanalsøk</string>
     <string name="close">Lukk</string>
-    <string name="trending_in">På vei opp (%s)</string>
     <string name="recaptcha_challenge_requested">YouTube blokkerer dine nettverksforespørsmler. Du må løse en reCAPTCHA.</string>
     <string name="could_not_get_sponsorblock">Kunne ikke hente SponsorBlock-info: %s.</string>
     <string name="cleaner">Renser for sette videoer</string>

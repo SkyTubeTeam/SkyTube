@@ -19,7 +19,6 @@
     <string name="could_not_get_channel_detailed">Kanalinformationen von %s konnten nicht heruntergeladen werden.</string>
     <string name="search_channel">Kanal suchen</string>
     <string name="close">Schließen</string>
-    <string name="trending_in">Beliebt (%s)</string>
     <string name="recaptcha_challenge_requested">YouTube hält dich für einen Bot, also musst du zuerst ein reCAPTCHA lösen.</string>
     <string name="could_not_get_sponsorblock">Folgende SponsorBlock-Information konnte nicht abgerufen werden: %s.</string>
     <string name="cleaner_explanation">Säubere Lesezeichen/Downloads. Benutze die folgenden Filteroptionen:</string>

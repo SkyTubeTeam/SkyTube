@@ -17,7 +17,6 @@
     <string name="yes">نعم</string>
     <string name="no">لا</string>
     <string name="could_not_get_channel_detailed">لا يمكن تحميل معلومات القناة: %s.</string>
-    <string name="trending_in">شائع (%s)</string>
     <string name="close">إغلاق</string>
     <string name="search_channel">بحث قناة</string>
     <string name="recaptcha_challenge_requested">يعتقد يوتيوب أنك روبوت ، لذا يجب عليك حل reCAPTCHA أولاً.</string>

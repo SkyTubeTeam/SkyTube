@@ -20,7 +20,6 @@
     <string name="error">Viga</string>
     <string name="LIVE">Otseeeter</string>
     <string name="most_popular">Populaarseimad</string>
-    <string name="trending_in">Populaarsust koguvad videod (%s)</string>
     <string name="video">Video</string>
     <string name="videos">Videod</string>
     <string name="num_videos">%d videot</string>

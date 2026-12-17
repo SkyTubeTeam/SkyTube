@@ -19,7 +19,6 @@
     <string name="search_channel">Cerca canale</string>
     <string name="close">Chiudi</string>
     <string name="could_not_get_channel_detailed">Impossibile scaricare le informazioni sul canale: %s.</string>
-    <string name="trending_in">Tendenze (%s)</string>
     <string name="recaptcha_challenge_requested">YouTube pensa che tu sia un bot, quindi devi prima risolvere un reCAPTCHA.</string>
     <string name="could_not_get_sponsorblock">Impossibile recuperare le informazioni di SponsorBlock: %s.</string>
     <string name="cleaner">Pulisci video già visti</string>

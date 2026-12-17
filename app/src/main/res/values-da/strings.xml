@@ -11,7 +11,6 @@
     <string name="LIVE">Direkte</string>
     <string name="could_not_get_playlists">Kunne ikke hente %s spillelister.</string>
     <string name="most_popular">Mest populært</string>
-    <string name="trending_in">På vej op (%s)</string>
     <string name="video">Video</string>
     <string name="cleaner_watched_bookmarks">Fjern bogmærker for sætte videoer</string>
     <string name="video_comments_are_disabled">Videokommentarer afslået</string>

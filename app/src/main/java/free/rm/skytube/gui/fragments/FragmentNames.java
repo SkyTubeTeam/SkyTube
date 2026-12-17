@@ -19,6 +19,7 @@ package free.rm.skytube.gui.fragments;
 
 import free.rm.skytube.R;
 import free.rm.skytube.app.SkyTubeApp;
+import free.rm.skytube.businessobjects.TrendingSource;
 
 import static free.rm.skytube.gui.fragments.MainFragment.*;
 
@@ -32,7 +33,10 @@ public class FragmentNames {
 
     public String getName(String key) {
         if (MOST_POPULAR_VIDEOS_FRAGMENT.equals(key)) {
-            return app.getString(R.string.trending_in, app.getAppSettings().getPreferredContentCountry());
+            final TrendingSource source = app.getAppSettings().getTrendingSource();
+            return app.getString(R.string.trending_tab_title,
+                    app.getString(source.getNameResId()),
+                    app.getAppSettings().getPreferredContentCountry());
         }
         if (SUBSCRIPTIONS_FEED_FRAGMENT.equals(key)) {
             return app.getString(R.string.feed);

@@ -505,6 +505,7 @@
         <item>MainFragment.bookmarksFragment</item>
         <item>MainFragment.downloadedVideosFragment</item>
     </string-array>
+    <string name="pref_key_trending_source" translatable="false">pref_key_trending_source</string>
     <string name="pref_key_feed_notification" translatable="false">pref_key_feed_notification</string>
     <string name="pref_title_feed_notification">Feed Auto Notification</string>
     <string name="pref_summary_feed_notification">How often to look for new videos from subscribed channels: %s</string>

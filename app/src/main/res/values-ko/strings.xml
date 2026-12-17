@@ -20,6 +20,5 @@
     <string name="could_not_get_channel">채널 정보를 다운로드 할 수 없습니다.</string>
     <string name="could_not_get_videos">%s 영상을 다운로드 할 수 없습니다.</string>
     <string name="most_popular">인기</string>
-    <string name="trending_in">트렌딩 (%s)</string>
     <string name="could_not_get_playlists">%s 재생목록은 가져올 수 없습니다.</string>
 </resources>

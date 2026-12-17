@@ -63,6 +63,7 @@ import java.util.List;
 import java.util.Objects;
 
 import free.rm.skytube.BuildConfig;
+import free.rm.skytube.R;
 import free.rm.skytube.app.Settings;
 import free.rm.skytube.app.SkyTubeApp;
 import free.rm.skytube.businessobjects.Logger;
@@ -254,14 +255,57 @@ public class NewPipeService {
         return getChannelVideos(channelId);
     }
 
-    public VideoPager getTrending() throws NewPipeException {
+    /**
+     * Returns the videos of the kiosk identified by the given id.
+     *
+     * @param kioskId the id of the kiosk, as registered in the {@link KioskList}.
+     * @return a {@link VideoPager} for the kiosk.
+     * @throws NewPipeException if the kiosk cannot be found or its page cannot be fetched.
+     */
+    public VideoPager getKiosk(String kioskId) throws NewPipeException {
         try {
             KioskList kiosks = streamingService.getKioskList();
-            KioskExtractor kex = kiosks.getDefaultKioskExtractor();
+            return fetchKioskPage(kiosks.getExtractorById(kioskId, null), "kiosk '" + kioskId + "' list");
+        } catch (ExtractionException | IOException | RuntimeException e) {
+            throw new NewPipeException("Unable to get kiosk '" + kioskId + "' list:" + e.getMessage(), e);
+        }
+    }
+
+    /**
+     * Returns the videos of the extractor's default kiosk.
+     *
+     * @return a {@link VideoPager} for the default kiosk.
+     * @throws NewPipeException if the default kiosk's page cannot be fetched.
+     */
+    public VideoPager getDefaultKiosk() throws NewPipeException {
+        try {
+            KioskList kiosks = streamingService.getKioskList();
+            return fetchKioskPage(kiosks.getDefaultKioskExtractor(), "default kiosk list");
+        } catch (ExtractionException | IOException | RuntimeException e) {
+            throw new NewPipeException("Unable to get default kiosk list:" + e.getMessage(), e);
+        }
+    }
+
+    /**
+     * Fetches the first page of the given kiosk extractor and wraps it in a {@link VideoPager}.
+     *
+     * @throws NewPipeException if the page cannot be fetched, or when the kiosk returns no
+     * videos at all (e.g. it is not available in the selected country).
+     */
+    private VideoPager fetchKioskPage(KioskExtractor kex, String description) throws NewPipeException {
+        try {
             kex.fetchPage();
+
+            // The extractor returns an empty page (without throwing) when YouTube refuses to
+            // serve the kiosk, for example when the YouTube Charts endpoint replies with HTTP
+            // 403, or when the kiosk is not available in the selected country.  Turn that into
+            // an error so the UI can explain the situation instead of showing an empty tab.
+            if (kex.getInitialPage().getItems().isEmpty()) {
+                throw new NewPipeException(SkyTubeApp.getStr(R.string.trending_source_unavailable), null);
+            }
             return new VideoPager(streamingService, kex);
-        } catch (ExtractionException | IOException e) {
-            throw new NewPipeException("Unable to get 'trending' list:" + e.getMessage(), e);
+        } catch (ExtractionException | IOException | RuntimeException e) {
+            throw new NewPipeException("Unable to get " + description + ":" + e.getMessage(), e);
         }
     }
 

@@ -10,7 +10,8 @@
     <string name="search_videos">Search Videos</string>
     <string name="LIVE">Live</string>
     <string name="most_popular">Most Popular</string>
-    <string name="trending_in">Trending (%s)</string>
+    <string name="trending_tab_title">%1$s (%2$s)</string>
+    <string name="trending_source_unavailable">YouTube doesn\'t provide this service for this country. Choose a different country or category in the filter panel.</string>
     <string name="video">Video</string>
     <string name="videos">Videos</string>
     <string name="num_videos">%d videos</string>

@@ -19,7 +19,6 @@
     <string name="search_channel">Buscar canal</string>
     <string name="could_not_get_channel_detailed">No se puede descargar info del canal: %s.</string>
     <string name="close">Cerrar</string>
-    <string name="trending_in">Tendencia (%s)</string>
     <string name="recaptcha_challenge_requested">YouTube cree que eres un bot por lo que primero debes resolver un reCAPTCHA.</string>
     <string name="could_not_get_sponsorblock">No se pudo recuperar la información de Patrocinadores: %s.</string>
     <string name="cleaner">Limpiador de vídeos ya vistos</string>

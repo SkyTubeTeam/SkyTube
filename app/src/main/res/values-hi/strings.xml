@@ -11,7 +11,6 @@
     <string name="search_channel">चैनल खोजें</string>
     <string name="LIVE">लाईव</string>
     <string name="most_popular">सबसे लोकप्रिय</string>
-    <string name="trending_in">रुझान में (%s)</string>
     <string name="video">वीडियो</string>
     <string name="videos">वीडियोज़</string>
     <string name="num_videos">%d वीडियो</string>

@@ -11,7 +11,6 @@
     <string name="search_videos">வீடியோக்களைத் தேடுங்கள்</string>
     <string name="LIVE">நேரலை</string>
     <string name="most_popular">மிகவும் பிரபலமான</string>
-    <string name="trending_in">பிரபலமாகும் (%s)</string>
     <string name="video">வீடியோ</string>
     <string name="videos">வீடியோக்கள்</string>
     <string name="num_videos">%d வீடியோக்கள்</string>
