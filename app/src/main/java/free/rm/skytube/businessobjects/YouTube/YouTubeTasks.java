@@ -367,10 +367,18 @@ public class YouTubeTasks {
                 .observeOn(AndroidSchedulers.mainThread())
                 .doOnError(error -> {
                     Log.e(TAG, "Error getting YouTube videos: " + error.getMessage(), error);
-                    SkyTubeApp.notifyUserOnError(context, error);
+                    if (videoGridAdapter.isErrorToastsEnabled()) {
+                        SkyTubeApp.notifyUserOnError(context, error);
+                    } else {
+                        // The fragment displays fetch errors itself (e.g. in a permanent panel),
+                        // so let it know the load finished without videos.
+                        videoGridAdapter.notifyVideoGridUpdated(false);
+                    }
                 })
                 .doOnSuccess(videosList -> {
-                    SkyTubeApp.notifyUserOnError(context, getYouTubeVideos.getLastException());
+                    if (videoGridAdapter.isErrorToastsEnabled()) {
+                        SkyTubeApp.notifyUserOnError(context, getYouTubeVideos.getLastException());
+                    }
 
                     if (requestId != videoGridAdapter.getRefreshId()) {
                         // A newer refresh has been started (e.g. after a filter change) - discard

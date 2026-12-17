@@ -88,6 +88,12 @@ public class VideoGridAdapter extends RecyclerViewAdapterEx<CardData, GridViewHo
 
 	private VideoGridAdapter.Callback videoGridUpdated;
 
+	/**
+	 * Set to false by fragments which display video fetching errors themselves (e.g. the
+	 * Trending tab shows a permanent error panel) instead of showing toasts.
+	 */
+	private boolean errorToastsEnabled = true;
+
 	private final CompositeDisposable compositeDisposable = new CompositeDisposable();
 
 	/**
@@ -284,6 +290,14 @@ public class VideoGridAdapter extends RecyclerViewAdapterEx<CardData, GridViewHo
 
 	public void setVideoGridUpdated(Callback videoGridUpdated) {
 		this.videoGridUpdated = videoGridUpdated;
+	}
+
+	public void setErrorToastsEnabled(boolean errorToastsEnabled) {
+		this.errorToastsEnabled = errorToastsEnabled;
+	}
+
+	public boolean isErrorToastsEnabled() {
+		return errorToastsEnabled;
 	}
 
 	public YouTubeChannel getYouTubeChannel() {

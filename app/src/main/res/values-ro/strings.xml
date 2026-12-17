@@ -8,7 +8,6 @@
     <string name="ok">OK</string>
     <string name="search_videos">Căutare videoclipuri</string>
     <string name="most_popular">Cele mai populare</string>
-    <string name="trending_in">Tendințe (%s)</string>
     <string name="video">Video</string>
     <string name="videos">Videoclipuri</string>
     <string name="num_videos">%d videoclipuri</string>

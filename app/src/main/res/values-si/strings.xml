@@ -18,7 +18,6 @@
     <string name="could_not_get_channel_detailed">නාලිකාවේ තොරතුරු බාගැනීමට නොහැකි විය: %s.</string>
     <string name="videos">වීඩියෝ</string>
     <string name="video">වීඩියෝව</string>
-    <string name="trending_in">නැඟී එන (%s)</string>
     <string name="num_videos">%d වීඩියෝ දර්ශන</string>
     <string name="playlists">සංගීත ලැයිස්තු</string>
     <string name="cleaner_confirm">පිරිසිදු කරන්න</string>

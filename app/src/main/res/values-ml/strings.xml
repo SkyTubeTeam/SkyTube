@@ -11,7 +11,6 @@
     <string name="ok">ശരി</string>
     <string name="search_videos">വീഡിയോകൾ തിരയുക</string>
     <string name="most_popular">ഏറ്റവും ജനപ്രിയമായത്</string>
-    <string name="trending_in">ട്രെൻഡിംഗ് (%s)</string>
     <string name="video">വീഡിയോ</string>
     <string name="videos">വീഡിയോകൾ</string>
     <string name="num_videos">%d വീഡിയോകൾ</string>

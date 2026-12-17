@@ -17,12 +17,23 @@
 
 package free.rm.skytube.businessobjects.YouTube.newpipe;
 
+import free.rm.skytube.app.SkyTubeApp;
+import free.rm.skytube.businessobjects.TrendingSource;
 import free.rm.skytube.businessobjects.YouTube.NewPipeVideos;
 
+/**
+ * Fetches the videos of the trending data source selected in the Trending tab's filter panel.
+ */
 public class NewPipeTrendingItems extends NewPipeVideos {
 
     @Override
     protected VideoPager createNewPager() throws NewPipeException {
-        return NewPipeService.get().getTrending();
+        final TrendingSource source = SkyTubeApp.getSettings().getTrendingSource();
+        final String kioskId = source.getKioskId();
+        if (kioskId == null) {
+            // The source follows the extractor's default kiosk.
+            return NewPipeService.get().getDefaultKiosk();
+        }
+        return NewPipeService.get().getKiosk(kioskId);
     }
 }

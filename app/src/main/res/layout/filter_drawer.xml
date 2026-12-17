@@ -20,6 +20,7 @@
         style="@style/SubsTextView" />
 
     <ScrollView
+        android:id="@+id/feed_filter_content"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
@@ -147,7 +148,89 @@
 
     </ScrollView>
 
+    <ScrollView
+        android:id="@+id/trending_filter_content"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/trending_filter_category"
+                android:textStyle="bold"
+                style="@style/SubsTextView" />
+
+            <RadioGroup
+                android:id="@+id/trending_source_group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <RadioButton
+                    android:id="@+id/trending_source_trending"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/trending_source_trending"
+                    android:textColor="@color/subs_text" />
+
+                <RadioButton
+                    android:id="@+id/trending_source_podcasts"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/trending_source_podcasts"
+                    android:textColor="@color/subs_text" />
+
+                <RadioButton
+                    android:id="@+id/trending_source_gaming"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/trending_source_gaming"
+                    android:textColor="@color/subs_text" />
+
+                <RadioButton
+                    android:id="@+id/trending_source_movies_and_shows"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/trending_source_movies_and_shows"
+                    android:textColor="@color/subs_text" />
+
+                <RadioButton
+                    android:id="@+id/trending_source_music"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/trending_source_music"
+                    android:textColor="@color/subs_text" />
+
+            </RadioGroup>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/trending_filter_country"
+                android:textStyle="bold"
+                style="@style/SubsTextView" />
+
+            <Spinner
+                android:id="@+id/trending_country_spinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
     <LinearLayout
+        android:id="@+id/filter_reset_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"

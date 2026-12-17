@@ -10,6 +10,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.ImageView;
 import android.widget.Spinner;
@@ -46,7 +47,9 @@ import free.rm.skytube.app.SkyTubeApp;
 import free.rm.skytube.app.utils.WeaklyReferencedMap;
 import free.rm.skytube.businessobjects.FeedFilter;
 import free.rm.skytube.businessobjects.Logger;
+import free.rm.skytube.businessobjects.TrendingSource;
 import free.rm.skytube.businessobjects.YouTube.newpipe.ChannelId;
+import free.rm.skytube.businessobjects.YouTube.newpipe.NewPipeService;
 import free.rm.skytube.databinding.FilterDrawerBinding;
 import free.rm.skytube.databinding.FragmentMainBinding;
 import free.rm.skytube.databinding.SubsDrawerBinding;
@@ -182,7 +185,8 @@ public class MainFragment extends FragmentEx {
 			@Override
 			public void onTabSelected(TabLayout.Tab tab) {
 				fragmentBinding.pager.setCurrentItem(tab.getPosition());
-				if (!isFeedFilteringEnabled()) {
+				updateFilterDrawerContent();
+				if (!isFilterDrawerAvailable()) {
 					closeFilterDrawer();
 				}
 				requireActivity().invalidateOptionsMenu();
@@ -235,6 +239,7 @@ public class MainFragment extends FragmentEx {
 		// won't know that it's selected. When the Feeds fragment is the default tab, this will prevent the
 		// refresh dialog from showing when an automatic refresh happens.
 		videosPagerAdapter.selectTabAtPosition(fragmentBinding.pager.getCurrentItem());
+		updateFilterDrawerContent();
 
 		EventBus.getInstance().registerMainFragment(this);
 
@@ -321,6 +326,8 @@ public class MainFragment extends FragmentEx {
 			}
 			case CONTENT_COUNTRY: {
 				videosPagerAdapter.notifyDataSetChanged();
+				// Reload the Trending tab so the new country takes effect.
+				reloadTrendingVideos();
 				break;
 			}
 			case SUBSCRIPTION_LIST_CHANGED: {
@@ -556,7 +563,7 @@ public class MainFragment extends FragmentEx {
 	 * Open or close the feed filter drawer (which is on the end/right side).
 	 */
 	public void toggleFilterDrawer() {
-		if (fragmentBinding == null || !isFeedFilteringEnabled()) {
+		if (fragmentBinding == null || !isFilterDrawerAvailable()) {
 			return;
 		}
 		if (fragmentBinding.subsDrawerLayout.isDrawerOpen(GravityCompat.END)) {
@@ -567,20 +574,20 @@ public class MainFragment extends FragmentEx {
 	}
 
 	/**
-	 * @return True when the currently selected tab is backed by a local database and therefore
-	 * supports the feed filters.
+	 * @return True when the currently selected tab has a panel in the right-side filter drawer:
+	 * either the feed filters (database-backed tabs) or the trending data source selector.
 	 */
-	public boolean isFeedFilteringEnabled() {
+	public boolean isFilterDrawerAvailable() {
 		if (fragmentBinding == null || videosPagerAdapter == null) {
 			return false;
 		}
 		final VideosGridFragment fragment = videosPagerAdapter.getFragmentFrom(
 				fragmentBinding.pager.getCurrentItem(), true);
-		return fragment != null && fragment.isFeedFilteringEnabled();
+		return fragment != null && fragment.hasFilterDrawerPanel();
 	}
 
 	public void showFilterDrawer() {
-		if (fragmentBinding != null && isFeedFilteringEnabled()) {
+		if (fragmentBinding != null && isFilterDrawerAvailable()) {
 			fragmentBinding.subsDrawerLayout.openDrawer(GravityCompat.END);
 		}
 	}
@@ -608,6 +615,7 @@ public class MainFragment extends FragmentEx {
 		filterDrawerBinding.filterTitleEdit.addTextChangedListener(filterTextWatcher);
 		filterDrawerBinding.filterClearTitleButton.setOnClickListener(v ->
 				filterDrawerBinding.filterTitleEdit.setText(""));
+		setupTrendingFilterControls();
 
 		filterDrawerListener = new DrawerLayout.DrawerListener() {
 			@Override
@@ -626,11 +634,13 @@ public class MainFragment extends FragmentEx {
 			public void onDrawerOpened(@NonNull View drawerView) {
 				if (drawerView.getId() == R.id.filter_drawer) {
 					syncFilterDrawerFromState();
+					syncTrendingFilterFromState();
 				}
 			}
 		};
 		fragmentBinding.subsDrawerLayout.addDrawerListener(filterDrawerListener);
 		syncFilterDrawerFromState();
+		syncTrendingFilterFromState();
 	}
 
 	/**
@@ -772,6 +782,157 @@ public class MainFragment extends FragmentEx {
 	private void refreshFilteredTabs() {
 		if (videosPagerAdapter != null) {
 			videosPagerAdapter.refreshFeedTabs();
+		}
+	}
+
+	/**
+	 * Show the filter drawer section matching the currently selected tab: the feed filters for
+	 * database-backed tabs, the trending data source selector for the Trending tab.
+	 */
+	private void updateFilterDrawerContent() {
+		if (filterDrawerBinding == null || fragmentBinding == null || videosPagerAdapter == null) {
+			return;
+		}
+		final VideosGridFragment fragment = videosPagerAdapter.getFragmentFrom(
+				fragmentBinding.pager.getCurrentItem(), true);
+		final boolean trending = fragment instanceof MostPopularVideosFragment;
+		final boolean feedFilters = fragment != null && fragment.isFeedFilteringEnabled();
+		filterDrawerBinding.feedFilterContent.setVisibility(feedFilters ? View.VISIBLE : View.GONE);
+		filterDrawerBinding.trendingFilterContent.setVisibility(trending ? View.VISIBLE : View.GONE);
+		filterDrawerBinding.filterResetBar.setVisibility(feedFilters ? View.VISIBLE : View.GONE);
+		filterDrawerBinding.filterDrawerTitle.setText(
+				trending ? R.string.trending_filter_title : R.string.filter_drawer_title);
+		if (trending) {
+			syncTrendingFilterFromState();
+		}
+	}
+
+	/**
+	 * Wire the Trending tab's filter panel: the data source selector and the country selector.
+	 */
+	private void setupTrendingFilterControls() {
+		filterDrawerBinding.trendingSourceGroup.setOnCheckedChangeListener((group, checkedId) -> {
+			if (syncingFilterUi) {
+				return;
+			}
+			final TrendingSource source = trendingSourceForViewId(checkedId);
+			if (source != null && source != SkyTubeApp.getSettings().getTrendingSource()) {
+				SkyTubeApp.getSettings().setTrendingSource(source);
+				reloadTrendingVideos();
+				// Refresh the tab title, which shows the selected data source.
+				if (videosPagerAdapter != null) {
+					videosPagerAdapter.notifyDataSetChanged();
+				}
+			}
+		});
+
+		final String[] countryCodes = getResources().getStringArray(R.array.country_codes);
+		final String[] countryNames = getResources().getStringArray(R.array.country_names);
+		final String[] countryNamesWithSystemDefault = new String[countryNames.length];
+		System.arraycopy(countryNames, 1, countryNamesWithSystemDefault, 1, countryNames.length - 1);
+		countryNamesWithSystemDefault[0] = getString(R.string.system_default_country);
+		final ArrayAdapter<String> countryAdapter = new ArrayAdapter<>(requireContext(),
+				android.R.layout.simple_spinner_item, countryNamesWithSystemDefault);
+		countryAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+		filterDrawerBinding.trendingCountrySpinner.setAdapter(countryAdapter);
+		filterDrawerBinding.trendingCountrySpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+			@Override
+			public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+				if (syncingFilterUi || position < 0 || position >= countryCodes.length) {
+					return;
+				}
+				final String newCountry = countryCodes[position];
+				if (!newCountry.equals(SkyTubeApp.getSettings().getRawContentCountry())) {
+					onTrendingCountryChanged(newCountry);
+				}
+			}
+
+			@Override
+			public void onNothingSelected(AdapterView<?> parent) {
+			}
+		});
+	}
+
+	/**
+	 * Reflect the persisted trending data source and country in the drawer's controls.
+	 */
+	private void syncTrendingFilterFromState() {
+		if (filterDrawerBinding == null) {
+			return;
+		}
+		syncingFilterUi = true;
+		try {
+			filterDrawerBinding.trendingSourceGroup.check(
+					trendingViewIdForSource(SkyTubeApp.getSettings().getTrendingSource()));
+
+			final String[] countryCodes = getResources().getStringArray(R.array.country_codes);
+			final String currentCountry = SkyTubeApp.getSettings().getRawContentCountry();
+			int position = 0;
+			for (int i = 0; i < countryCodes.length; i++) {
+				if (countryCodes[i].equals(currentCountry)) {
+					position = i;
+					break;
+				}
+			}
+			filterDrawerBinding.trendingCountrySpinner.setSelection(position);
+		} finally {
+			syncingFilterUi = false;
+		}
+	}
+
+	@Nullable
+	private TrendingSource trendingSourceForViewId(int viewId) {
+		if (viewId == R.id.trending_source_trending) {
+			return TrendingSource.TRENDING;
+		} else if (viewId == R.id.trending_source_podcasts) {
+			return TrendingSource.PODCASTS;
+		} else if (viewId == R.id.trending_source_gaming) {
+			return TrendingSource.GAMING;
+		} else if (viewId == R.id.trending_source_movies_and_shows) {
+			return TrendingSource.MOVIES_AND_SHOWS;
+		} else if (viewId == R.id.trending_source_music) {
+			return TrendingSource.MUSIC;
+		}
+		return null;
+	}
+
+	private int trendingViewIdForSource(TrendingSource source) {
+		switch (source) {
+			case PODCASTS:
+				return R.id.trending_source_podcasts;
+			case GAMING:
+				return R.id.trending_source_gaming;
+			case MOVIES_AND_SHOWS:
+				return R.id.trending_source_movies_and_shows;
+			case MUSIC:
+				return R.id.trending_source_music;
+			case TRENDING:
+			default:
+				return R.id.trending_source_trending;
+		}
+	}
+
+	/**
+	 * Persist a country selection made in the Trending tab's filter panel and apply it.
+	 */
+	private void onTrendingCountryChanged(String countryCode) {
+		SkyTubeApp.getSettings().setContentCountry(countryCode);
+		NewPipeService.setCountry(countryCode);
+		EventBus.getInstance().notifyMainTabChanged(EventBus.SettingChange.CONTENT_COUNTRY);
+	}
+
+	/**
+	 * Reload the Trending tab from its currently selected data source, discarding any request
+	 * which is still in flight.
+	 */
+	private void reloadTrendingVideos() {
+		if (videosPagerAdapter == null) {
+			return;
+		}
+		final VideosGridFragment fragment = videosPagerAdapter.createOrGetFromCache(
+				MOST_POPULAR_VIDEOS_FRAGMENT, false);
+		if (fragment != null) {
+			fragment.reloadVideos();
 		}
 	}
 

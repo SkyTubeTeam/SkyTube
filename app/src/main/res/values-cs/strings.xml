@@ -21,7 +21,6 @@
     <string name="search_videos">Hledat videa</string>
     <string name="LIVE">Živě</string>
     <string name="most_popular">Nejpopulárnější</string>
-    <string name="trending_in">Trendy (%s)</string>
     <string name="video">Video</string>
     <string name="videos">Videa</string>
     <string name="could_not_get_playlists">Nelze načíst %s playlistů.</string>

@@ -91,6 +91,14 @@ public abstract class BaseVideosGridFragment extends TabFragment implements Swip
 		consumePendingFilterRefresh();
 	}
 
+	/**
+	 * Reload the videos from the beginning, replacing any request which is still in flight.
+	 * Used when the tab's data source changes (e.g. a different trending kiosk or country).
+	 */
+	public void reloadVideos() {
+		refreshVideosWithFilters();
+	}
+
 	private void consumePendingFilterRefresh() {
 		if (pendingFilterRefresh && videoGridAdapter != null) {
 			pendingFilterRefresh = false;

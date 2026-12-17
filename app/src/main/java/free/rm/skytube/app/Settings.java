@@ -34,6 +34,7 @@ import java.util.Set;
 import free.rm.skytube.R;
 import free.rm.skytube.app.enums.Policy;
 import free.rm.skytube.businessobjects.Logger;
+import free.rm.skytube.businessobjects.TrendingSource;
 import free.rm.skytube.businessobjects.YouTube.VideoStream.VideoQuality;
 import free.rm.skytube.businessobjects.YouTube.VideoStream.VideoResolution;
 import free.rm.skytube.gui.fragments.MainFragment;
@@ -183,6 +184,31 @@ public class Settings {
         String code = getPreference(R.string.pref_key_default_content_country, "");
         Logger.i(this, "Default country code is %s - app selection: %s", defaultCountryCode, code);
         return (code != null && !code.isEmpty()) ? code : defaultCountryCode;
+    }
+
+    /**
+     * @return The raw content country preference; an empty string means the system default.
+     *         Use {@link #getPreferredContentCountry()} for the resolved country.
+     */
+    public String getRawContentCountry() {
+        return getPreference(R.string.pref_key_default_content_country, "");
+    }
+
+    public void setContentCountry(String countryCode) {
+        setPreference(R.string.pref_key_default_content_country, countryCode);
+    }
+
+    /**
+     * @return The data source selected in the Trending tab's filter panel.
+     */
+    public TrendingSource getTrendingSource() {
+        final TrendingSource source = TrendingSource.fromName(
+                getPreference(R.string.pref_key_trending_source, TrendingSource.TRENDING.name()));
+        return source != null ? source : TrendingSource.TRENDING;
+    }
+
+    public void setTrendingSource(TrendingSource source) {
+        setPreference(R.string.pref_key_trending_source, source.name());
     }
 
     public boolean isPlaybackStatusEnabled() {

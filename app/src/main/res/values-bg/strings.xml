@@ -10,7 +10,6 @@
     <string name="videos">Видеа</string>
     <string name="cleaner_watched_bookmarks">Премахване на гледаните видеа от отметките</string>
     <string name="search_channel">Търсене на канал</string>
-    <string name="trending_in">Набиращи популярност (%s)</string>
     <string name="yes">Да</string>
     <string name="could_not_get_videos">Не могат да бъдат получени видеата на %s.</string>
     <string name="could_not_get_channel">Информацията за канала не може да бъде свалена.</string>

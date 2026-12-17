@@ -19,7 +19,6 @@
     <string name="search_channel">Sök efter kanal</string>
     <string name="close">Stäng</string>
     <string name="could_not_get_channel_detailed">Det gick inte att hämta kanalinformation: %s.</string>
-    <string name="trending_in">Populärt i %s</string>
     <string name="video_comments_are_disabled">Kommentarer är inaktiverade för den här videon.</string>
     <string name="recaptcha_challenge_requested">YouTube tror att du är en robot, så du måste först lösa en reCAPTCHA.</string>
     <string name="could_not_get_sponsorblock">Det gick inte att hämta information från SponsorBlock: %s.</string>

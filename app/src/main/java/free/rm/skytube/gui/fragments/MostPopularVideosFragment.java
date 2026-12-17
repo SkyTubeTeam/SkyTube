@@ -17,17 +17,73 @@
 
 package free.rm.skytube.gui.fragments;
 
+import android.content.Context;
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
 import free.rm.skytube.app.SkyTubeApp;
 import free.rm.skytube.businessobjects.VideoCategory;
+import free.rm.skytube.databinding.FragmentTrendingBinding;
+import free.rm.skytube.gui.businessobjects.adapters.VideoGridAdapter;
 
 /**
  * A fragment that holds today's most popular videos.
+ *
+ * <p>The displayed feed is selected in the right-side filter panel (trending, podcasts, gaming,
+ * movies &amp; shows or music, optionally restricted to a country).  When the selected source does
+ * not return any videos, a permanent panel explains the situation instead of a transient toast.</p>
  */
 public class MostPopularVideosFragment extends VideosGridFragment {
+	private FragmentTrendingBinding binding;
+
+	@Override
+	public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
+							 @Nullable Bundle savedInstanceState) {
+		initTrending(inflater.getContext(), FragmentTrendingBinding.inflate(inflater, container, false));
+		return binding.getRoot();
+	}
+
+	private void initTrending(@NonNull Context context, @NonNull FragmentTrendingBinding bindingParam) {
+		this.binding = bindingParam;
+		final VideoGridAdapter adapter = new VideoGridAdapter();
+		// Fetch errors are displayed in the permanent error panel, not as toasts.
+		adapter.setErrorToastsEnabled(false);
+		adapter.setVideoGridUpdated((hasItems, videosFilteredOut) -> showErrorPanel(!hasItems));
+		initVideos(context, adapter, bindingParam.videosGridview);
+		showErrorPanel(false);
+	}
+
+	/**
+	 * Show either the video grid or the permanent panel explaining that the selected trending
+	 * source did not return any videos.
+	 */
+	private void showErrorPanel(boolean show) {
+		if (binding == null || gridviewBinding == null) {
+			return;
+		}
+		gridviewBinding.swipeRefreshLayout.setVisibility(show ? View.GONE : View.VISIBLE);
+		binding.trendingErrorText.setVisibility(show ? View.VISIBLE : View.GONE);
+	}
+
+	@Override
+	public void onDestroyView() {
+		binding = null;
+		super.onDestroyView();
+	}
 
 	@Override
 	protected VideoCategory getVideoCategory() {
 		return VideoCategory.MOST_POPULAR;
+	}
+
+	@Override
+	boolean hasFilterDrawerPanel() {
+		return true;
 	}
 
 	@Override
