@@ -1,0 +1,3 @@
+* Fix a download crash when starting video and audio downloads back-to-back
+* Remove the YouTube API key handling and the built-in YouTube player
+* Use libraries from Maven Central

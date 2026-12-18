@@ -1,3 +1,10 @@
+v3.007 - 2026-12-18
+ - Fix a download crash when starting video and audio downloads back-to-back
+ - Remove the YouTube API key handling and the built-in YouTube player
+ - Use libraries from Maven Central
+ - Translators:
+                * Massimo Pissarello, Milan, Priit Jõerüüt, Yoshi, Zsombor, Любомир Василев, Риад Рагимов
+
 v3.006 - 2026-12-03
  - Fix a player crash when a delayed gesture fires after the screen is closed
  - Fix feed filtering after a configuration change or process death
