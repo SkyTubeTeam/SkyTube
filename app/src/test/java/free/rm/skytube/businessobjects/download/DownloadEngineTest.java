@@ -19,16 +19,22 @@ package free.rm.skytube.businessobjects.download;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.InputStreamReader;
+import java.io.ObjectOutputStream;
 import java.io.OutputStream;
+import java.io.ObjectInputStream;
 import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.Arrays;
+import java.lang.reflect.Method;
+import java.lang.reflect.Field;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -90,6 +96,51 @@ public class DownloadEngineTest {
         assertNull(restored.getInit());
         assertEquals(3, restored.getMaxRetry());
         assertFalse(restored.getRunning());
+    }
+
+    @Test
+    void javaDeserializedMissionRestoresTransientRuntimeState() throws Exception {
+        File target = new File(tempDir, "video.mp4");
+        DownloadMission mission = new DownloadMission(
+                new String[]{"https://example.com/video.mp4"}, target);
+        mission.setTitle("Test video");
+
+        DownloadMission restored;
+        try (ByteArrayOutputStream baos = new ByteArrayOutputStream();
+             ObjectOutputStream oos = new ObjectOutputStream(baos)) {
+            oos.writeObject(mission);
+            oos.flush();
+            try (ObjectInputStream ois = new ObjectInputStream(
+                    new ByteArrayInputStream(baos.toByteArray()))) {
+                restored = (DownloadMission) ois.readObject();
+            }
+        }
+
+        assertNotNull(restored.getThreads(), "readObject must restore threads");
+        assertEquals(0, restored.getThreads().length);
+        assertNull(restored.getInit());
+        assertEquals(3, restored.getMaxRetry());
+        assertFalse(restored.getRunning());
+
+        // These used to NPE when readObject was stripped by R8 / not run.
+        Method joinForThreads = DownloadMission.class.getDeclaredMethod("joinForThreads", int.class);
+        joinForThreads.setAccessible(true);
+        joinForThreads.invoke(restored, 0);
+
+        Method notifyFinished = DownloadMission.class.getDeclaredMethod("notifyFinished");
+        notifyFinished.setAccessible(true);
+        notifyFinished.invoke(restored);
+
+        // Simulate a mission whose transient threads field is null (e.g. old
+        // serialized form / missing readObject) and make sure the defensive
+        // code paths do not dereference it.
+        Field threads = DownloadMission.class.getDeclaredField("threads");
+        threads.setAccessible(true);
+        threads.set(restored, null);
+        assertNotNull(restored.getThreads(), "getThreads() must not return null");
+        assertEquals(0, restored.getThreads().length);
+        joinForThreads.invoke(restored, 0);
+        notifyFinished.invoke(restored);
     }
 
     @Test
