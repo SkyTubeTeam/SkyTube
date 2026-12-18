@@ -146,7 +146,13 @@ public class DownloadMission extends Mission {
     /** Thread of the last asynchronous metadata write, or null if none ran yet. */
     private transient volatile Thread pendingWriteThread;
 
-    @NonNull
+    /**
+     * Threads of the current download.  The field is restored by
+     * {@link #readObject(ObjectInputStream)}, but it is kept nullable so that
+     * R8 cannot optimize away the defensive null checks (for example when an
+     * older/optimized build deserializes a mission without running the hook).
+     */
+    @Nullable
     private transient Thread[] threads;
     private transient Thread init;
     private transient DownloadInitializer initRunnable;
@@ -234,6 +240,10 @@ public class DownloadMission extends Mission {
      * service through an {@link android.content.Intent}; without it, fields
      * such as {@link #threads} remain {@code null} and crash the mission on
      * resume.
+     *
+     * <p>The release build keeps this method (and the serialized fields) via
+     * {@code proguard-rules.pro}; R8 would otherwise remove it because it is
+     * only called reflectively by {@link ObjectInputStream}.</p>
      */
     private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
         in.defaultReadObject();
@@ -244,6 +254,8 @@ public class DownloadMission extends Mission {
         blockAcquired = null;
         writingToFileNext = 0;
         writingToFile = false;
+        pendingWriteThread = null;
+        finishCount = 0;
         threads = new Thread[0];
         init = null;
         initRunnable = null;
@@ -456,8 +468,10 @@ public class DownloadMission extends Mission {
         this.handler = handler;
     }
 
+    @NonNull
     public Thread[] getThreads() {
-        return threads;
+        final Thread[] currentThreads = threads;
+        return currentThreads != null ? currentThreads : new Thread[0];
     }
 
     public void resetThreads() {
@@ -663,7 +677,9 @@ public class DownloadMission extends Mission {
 
     synchronized void notifyFinished() {
         if (current < urls.length) {
-            if (++finishCount < threads.length) {
+            final Thread[] currentThreads = threads;
+            final int threadCount = currentThreads != null ? currentThreads.length : 0;
+            if (++finishCount < threadCount) {
                 return;
             }
 
@@ -694,7 +710,7 @@ public class DownloadMission extends Mission {
      * Start downloading with multiple threads.
      */
     public void start() {
-        if (running || isFinished() || urls.length < 1) {
+        if (running || urls == null || urls.length < 1 || isFinished()) {
             return;
         }
 
@@ -732,7 +748,11 @@ public class DownloadMission extends Mission {
         blockAcquired = new boolean[blocks.length];
 
         if (blocks.length < 1) {
-            threads = new Thread[]{runAsync(1, new DownloadRunnableFallback(this))};
+            // Publish the array before starting the worker so that a concurrent
+            // pause()/start() never observes a worker that is not in threads.
+            final Thread thread = newAsyncThread(1, new DownloadRunnableFallback(this));
+            threads = new Thread[]{thread};
+            thread.start();
         } else {
             int remainingBlocks = 0;
             for (int block : blocks) {
@@ -746,10 +766,14 @@ public class DownloadMission extends Mission {
                 return;
             }
 
-            threads = new Thread[Math.min(threadCount, remainingBlocks)];
-
-            for (int i = 0; i < threads.length; i++) {
-                threads[i] = runAsync(i + 1, new DownloadRunnable(this, i));
+            final Thread[] downloadThreads =
+                    new Thread[Math.min(threadCount, remainingBlocks)];
+            for (int i = 0; i < downloadThreads.length; i++) {
+                downloadThreads[i] = newAsyncThread(i + 1, new DownloadRunnable(this, i));
+            }
+            threads = downloadThreads;
+            for (Thread thread : downloadThreads) {
+                thread.start();
             }
         }
     }
@@ -951,9 +975,13 @@ public class DownloadMission extends Mission {
         }
     }
 
-    private Thread runAsync(int id, Runnable runnable) {
+    private Thread newAsyncThread(int id, Runnable runnable) {
         String safeName = getTargetFile().getName().replaceAll("[^\\x20-\\x7E]", "");
-        Thread who = new Thread(runnable, safeName + '[' + id +']');
+        return new Thread(runnable, safeName + '[' + id +']');
+    }
+
+    private Thread runAsync(int id, Runnable runnable) {
+        Thread who = newAsyncThread(id, runnable);
         who.start();
         return who;
     }
@@ -989,7 +1017,7 @@ public class DownloadMission extends Mission {
         }
 
         for (Thread thread : downloadThreads) {
-            if (!thread.isAlive() || thread == currentThread) {
+            if (thread == null || !thread.isAlive() || thread == currentThread) {
                 continue;
             }
             thread.interrupt();
@@ -997,7 +1025,7 @@ public class DownloadMission extends Mission {
 
         try {
             for (Thread thread : downloadThreads) {
-                if (!thread.isAlive()) {
+                if (thread == null || !thread.isAlive()) {
                     continue;
                 }
                 if (millis > 0) {

@@ -17,6 +17,32 @@
 #}
 -dontobfuscate
 
+# Keep Java serialization hooks for Serializable classes.  Download missions
+# are handed to DownloadService through an Intent as Serializable extras; R8
+# otherwise removes DownloadMission.readObject() because it is only invoked
+# reflectively by ObjectInputStream.  Without that hook the transient runtime
+# state (most importantly `threads`) stays null after deserialization and the
+# mission crashes with a NullPointerException when started.
+-keepclassmembers class * implements java.io.Serializable {
+    private static final long serialVersionUID;
+    private static final java.io.ObjectStreamField[] serialPersistentFields;
+    private void writeObject(java.io.ObjectOutputStream);
+    private void readObject(java.io.ObjectInputStream);
+    java.lang.Object writeReplace();
+    java.lang.Object readResolve();
+}
+
+# Preserve the fields that take part in Java serialization of missions and
+# downloaders passed through Intent extras.
+-keepclassmembers class free.rm.skytube.businessobjects.download.Mission,
+                          free.rm.skytube.businessobjects.download.DownloadMission,
+                          free.rm.skytube.businessobjects.download.FinishedMission,
+                          free.rm.skytube.businessobjects.FileDownloader,
+                          free.rm.skytube.businessobjects.YouTube.POJOs.YouTubeVideo$VideoDownloader,
+                          free.rm.skytube.businessobjects.YouTube.POJOs.YouTubeVideo$AudioDownloader {
+    !static !transient <fields>;
+}
+
 -keep class org.schabi.newpipe.extractor.timeago.patterns.** { *; }
 -keep class org.mozilla.javascript.** { *; }
 -keep class org.ocpsoft.prettytime.i18n.** { *; }
