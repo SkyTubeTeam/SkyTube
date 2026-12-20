@@ -17,6 +17,7 @@
 
 package free.rm.skytube.app;
 
+import android.app.Activity;
 import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.content.ActivityNotFoundException;
@@ -31,6 +32,7 @@ import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Bundle;
 import android.os.Looper;
 import android.os.StrictMode;
 import android.os.SystemClock;
@@ -41,6 +43,7 @@ import androidx.annotation.ArrayRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.app.NotificationChannelCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.app.PendingIntentCompat;
@@ -55,6 +58,7 @@ import org.ocpsoft.prettytime.PrettyTime;
 import org.schabi.newpipe.extractor.exceptions.ReCaptchaException;
 
 import java.io.IOException;
+import java.lang.ref.WeakReference;
 import java.net.SocketException;
 import java.time.LocalDate;
 import java.util.Arrays;
@@ -90,38 +94,76 @@ public class SkyTubeApp extends MultiDexApplication {
 	private Settings settings;
 	private FragmentNames names;
 
-	private static final String TAG = "SkyTubeApp";
+    private volatile WeakReference<Activity> currentActivityRef = new WeakReference<>(null);
+
+    private static final String TAG = "SkyTubeApp";
 
 	public static final String KEY_SUBSCRIPTIONS_LAST_UPDATED = "SkyTubeApp.KEY_SUBSCRIPTIONS_LAST_UPDATED";
 	public static final String NEW_VIDEOS_NOTIFICATION_CHANNEL = "free.rm.skytube.NEW_VIDEOS_NOTIFICATION_CHANNEL";
 	public static final int NEW_VIDEOS_NOTIFICATION_CHANNEL_ID = 1;
 
-	@Override
-	public void onCreate() {
-		super.onCreate();
-		this.settings = new Settings(this);
-		this.settings.migrate();
-		this.names = new FragmentNames(this);
-		skyTubeApp = this;
-		setupRxJava();
-		preloadPrettyTime();
-		if (BuildConfig.DEBUG) {
-			StrictMode.setThreadPolicy(new StrictMode.ThreadPolicy.Builder()
-					.detectDiskReads()
-					.detectDiskWrites()
-					.detectCustomSlowCalls()
-					.detectNetwork()   // or .detectAll() for all detectable problems
-					.penaltyLog()
-					.build());
-			StrictMode.setVmPolicy(new StrictMode.VmPolicy.Builder()
-					.detectLeakedSqlLiteObjects()
-					.detectLeakedClosableObjects()
-					.penaltyLog()
-					//.penaltyDeath()
-					.build());
-		}
-		initChannels();
-	}
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        this.settings = new Settings(this);
+        this.settings.migrate();
+        this.names = new FragmentNames(this);
+        skyTubeApp = this;
+        registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
+            @Override
+            public void onActivityCreated(@NonNull Activity activity, Bundle savedInstanceState) {
+                currentActivityRef = new WeakReference<>(activity);
+            }
+
+            @Override
+            public void onActivityStarted(@NonNull Activity activity) {
+                currentActivityRef = new WeakReference<>(activity);
+            }
+
+            @Override
+            public void onActivityResumed(@NonNull Activity activity) {
+                currentActivityRef = new WeakReference<>(activity);
+            }
+
+            @Override
+            public void onActivityPaused(@NonNull Activity activity) {
+                Activity cur = currentActivityRef.get();
+                if (cur == activity) currentActivityRef.clear();
+            }
+
+            @Override
+            public void onActivityStopped(@NonNull Activity activity) {
+            }
+
+            @Override
+            public void onActivitySaveInstanceState(@NonNull Activity activity, @NonNull Bundle outState) {
+            }
+
+            @Override
+            public void onActivityDestroyed(@NonNull Activity activity) {
+                Activity cur = currentActivityRef.get();
+                if (cur == activity) currentActivityRef.clear();
+            }
+        });
+        setupRxJava();
+        preloadPrettyTime();
+        if (BuildConfig.DEBUG) {
+            StrictMode.setThreadPolicy(new StrictMode.ThreadPolicy.Builder()
+                    .detectDiskReads()
+                    .detectDiskWrites()
+                    .detectCustomSlowCalls()
+                    .detectNetwork()   // or .detectAll() for all detectable problems
+                    .penaltyLog()
+                    .build());
+            StrictMode.setVmPolicy(new StrictMode.VmPolicy.Builder()
+                    .detectLeakedSqlLiteObjects()
+                    .detectLeakedClosableObjects()
+                    .penaltyLog()
+                    //.penaltyDeath()
+                    .build());
+        }
+        initChannels();
+    }
 
 	private void setupRxJava() {
 		RxJavaPlugins.setErrorHandler(e -> {
@@ -268,15 +310,13 @@ public class SkyTubeApp extends MultiDexApplication {
 	}
 
 
-	/**
-	 * @param colorId   Color resource ID (e.g. R.color.green).
-	 *
-	 * @return The color for the given color resource id.
-	 */
-	public static int getColorEx(int colorId) {
-		return ResourcesCompat.getColor(skyTubeApp.getResources(), colorId, null);
-	}
-
+    /**
+     * @param colorId Color resource ID (e.g. R.color.green).
+     * @return The color for the given color resource id.
+     */
+    public static int getColorEx(int colorId) {
+        return ResourcesCompat.getColor(skyTubeApp.getResources(), colorId, null);
+    }
 
 	/**
 	 * @return {@link Context}.
@@ -285,9 +325,46 @@ public class SkyTubeApp extends MultiDexApplication {
 		return skyTubeApp.getBaseContext();
 	}
 
-	public static FragmentNames getFragmentNames() {
-		return skyTubeApp.names;
-	}
+    @Nullable
+    public static Activity getCurrentActivity() {
+        Activity activity = skyTubeApp != null ? skyTubeApp.currentActivityRef.get() : null;
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+            return null;
+        }
+        return activity;
+    }
+
+    /**
+     * Show a download error to the user. Uses the current Activity (AppCompat-themed)
+     * when available so the message is readable and dismissible; falls back to a Toast
+     * when no UI is in the foreground.
+     */
+    public static void showDownloadError(@Nullable String title, @NonNull String message) {
+        Log.e(TAG, String.format("Download failed: '%s'", message));
+        Activity activity = getCurrentActivity();
+        if (activity != null) {
+            final String dialogTitle = (title == null || title.isEmpty()) ? getStr(R.string.error) : title;
+            activity.runOnUiThread(() -> {
+                Activity a = getCurrentActivity();
+                if (a == null) {
+                    Toast.makeText(getContext(), message, Toast.LENGTH_LONG).show();
+                    return;
+                }
+                new AlertDialog.Builder(a)
+                        .setTitle(dialogTitle)
+                        .setMessage(message)
+                        .setIcon(android.R.drawable.ic_dialog_alert)
+                        .setPositiveButton(R.string.ok, null)
+                        .show();
+            });
+            return;
+        }
+        Toast.makeText(getContext(), message, Toast.LENGTH_LONG).show();
+    }
+
+    public static FragmentNames getFragmentNames() {
+        return skyTubeApp.names;
+    }
 
 	/**
 	 * Restart the app.

@@ -176,9 +176,15 @@ public abstract class FileDownloader implements Serializable, PermissionsActivit
 
 			@Override
 			public void onFailed(DownloadMission failedMission, Exception error) {
+				String reason = buildMissionFailureReason(failedMission, error);
 				RuntimeException runtimeException = error instanceof RuntimeException
 						? (RuntimeException) error
-						: new RuntimeException(error);
+						: new RuntimeException(reason, error);
+				if (runtimeException.getMessage() == null || runtimeException.getMessage().trim().isEmpty()) {
+					runtimeException = new RuntimeException(reason, error);
+				} else if (error == null || error.getMessage() == null || error.getMessage().trim().isEmpty()) {
+					runtimeException = new RuntimeException(reason, error);
+				}
 				onDownloadStartFailed(title, runtimeException);
 			}
 		};
@@ -212,6 +218,90 @@ public abstract class FileDownloader implements Serializable, PermissionsActivit
 						? allowedNetworkTypesFlags
 						: (android.app.DownloadManager.Request.NETWORK_WIFI
 								| android.app.DownloadManager.Request.NETWORK_MOBILE));
+	}
+
+	private String buildMissionFailureReason(@Nullable DownloadMission failedMission, @Nullable Exception error) {
+		StringBuilder sb = new StringBuilder();
+		if (error != null) {
+			String msg = error.getMessage();
+			if (msg != null && !msg.trim().isEmpty()) {
+				sb.append(msg.trim());
+			} else {
+				sb.append(error.getClass().getSimpleName());
+			}
+		}
+
+		if (failedMission != null) {
+			String codeDescription = describeMissionErrorCode(failedMission.getErrCode());
+			if (sb.length() == 0) {
+				sb.append(codeDescription);
+			}
+			sb.append("\n\nDownload details:\n");
+			sb.append("- error: ").append(codeDescription)
+					.append(" (code ").append(failedMission.getErrCode()).append(")\n");
+			if (failedMission.getErrObject() != null && failedMission.getErrObject() != error) {
+				String missionMsg = failedMission.getErrObject().getMessage();
+				sb.append("- engine error: ")
+						.append(missionMsg != null && !missionMsg.trim().isEmpty()
+								? missionMsg.trim()
+								: failedMission.getErrObject().getClass().getSimpleName())
+						.append('\n');
+			}
+			if (failedMission.getUrls() != null && failedMission.getUrls().length > 0) {
+				sb.append("- source URLs (").append(failedMission.getUrls().length).append("):\n");
+				for (String url : failedMission.getUrls()) {
+					sb.append("  - ").append(url).append('\n');
+				}
+			}
+			if (failedMission.getTargetFile() != null) {
+				sb.append("- target: ").append(failedMission.getTargetFile().getName()).append('\n');
+			}
+			sb.append("- downloaded: ").append(failedMission.getDone())
+					.append(" / ").append(failedMission.getLength()).append(" bytes\n");
+		}
+
+		if (sb.length() == 0) {
+			sb.append("Unknown download error");
+		}
+		return sb.toString();
+	}
+
+	private String describeMissionErrorCode(int code) {
+		switch (code) {
+			case DownloadMission.ERROR_NOTHING:
+				return "No error reported";
+			case DownloadMission.ERROR_PATH_CREATION:
+				return "Could not create the download directory";
+			case DownloadMission.ERROR_FILE_CREATION:
+				return "Could not create the download file";
+			case DownloadMission.ERROR_UNKNOWN_EXCEPTION:
+				return "Unexpected download error";
+			case DownloadMission.ERROR_PERMISSION_DENIED:
+				return "Permission denied while writing the file";
+			case DownloadMission.ERROR_SSL_EXCEPTION:
+				return "Secure connection (SSL/TLS) failed";
+			case DownloadMission.ERROR_UNKNOWN_HOST:
+				return "Host name could not be resolved";
+			case DownloadMission.ERROR_CONNECT_HOST:
+				return "Could not connect to the server";
+			case DownloadMission.ERROR_HTTP_NO_CONTENT:
+				return "Server returned no content (HTTP 204)";
+			case DownloadMission.ERROR_INSUFFICIENT_STORAGE:
+				return "Insufficient storage space";
+			case DownloadMission.ERROR_PROGRESS_LOST:
+				return "Download progress was lost";
+			case DownloadMission.ERROR_TIMEOUT:
+				return "Connection timed out";
+			case DownloadMission.ERROR_RESOURCE_GONE:
+				return "The file is no longer available on the server (HTTP 410/expired)";
+			case 403:
+				return "Access denied by server (HTTP 403) - the download URL may have expired";
+			default:
+				if (code >= 400 && code < 600) {
+					return "Server returned HTTP error " + code;
+				}
+				return "Download error";
+		}
 	}
 
 	/**
