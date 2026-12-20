@@ -174,6 +174,152 @@ public class StreamSelectionPolicy {
         return context.getString(R.string.video_stream_not_found_with_request_resolution, min, max);
     }
 
+    /**
+     * Builds a human-readable explanation of why no stream could be selected for the given
+     * {@link StreamInfo}.  Intended for diagnostics when a download (or playback) cannot start.
+     */
+    public String getSelectionFailureDetails(StreamInfo streamInfo) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Selection policy:\n");
+        sb.append("- allowVideoOnly: ").append(allowVideoOnly).append('\n');
+        sb.append("- minResolution: ").append(minResolution != null ? minResolution.name() : "*").append('\n');
+        sb.append("- maxResolution: ").append(maxResolution != null ? maxResolution.name() : "*").append('\n');
+        sb.append("- videoQuality: ").append(videoQuality).append('\n');
+        sb.append("- allowHlsFallback: ").append(allowHlsFallback).append('\n');
+        sb.append("- preferredAudioLanguage: ").append(preferredAudioLanguage != null ? preferredAudioLanguage : "*").append('\n');
+
+        sb.append("\nMuxed video streams:");
+        appendVideoStreams(sb, streamInfo.getVideoStreams(), false);
+
+        sb.append("\n\nVideo-only streams:");
+        appendVideoStreams(sb, streamInfo.getVideoOnlyStreams(), true);
+
+        sb.append("\n\nAudio streams:");
+        appendAudioStreams(sb, streamInfo.getAudioStreams());
+
+        String hlsUrl = streamInfo.getHlsUrl();
+        sb.append("\n\nHLS manifest: ").append(hlsUrl != null && !hlsUrl.isEmpty() ? "present" : "none");
+
+        StreamSelection selection = select(streamInfo);
+        sb.append("\n\nResult: ").append(selection != null ? "a stream is selectable" : "no suitable stream found");
+        return sb.toString();
+    }
+
+    private void appendVideoStreams(StringBuilder sb, List<VideoStream> streams, boolean videoOnly) {
+        if (streams == null || streams.isEmpty()) {
+            sb.append("\n- (none)");
+            return;
+        }
+        for (VideoStream stream : streams) {
+            sb.append("\n- ").append(describeVideoStream(stream));
+            String reason = getVideoRejectionReason(stream, videoOnly);
+            sb.append(reason == null ? " [usable as video source]" : " [filtered: " + reason + "]");
+        }
+    }
+
+    private String describeVideoStream(VideoStream stream) {
+        if (stream == null) {
+            return "null";
+        }
+        return stream.getResolution()
+                + ", format=" + stream.getFormat()
+                + ", codec=" + stream.getCodec()
+                + ", videoOnly=" + stream.isVideoOnly()
+                + ", url=" + stream.isUrl()
+                + ", delivery=" + stream.getDeliveryMethod();
+    }
+
+    private String getVideoRejectionReason(VideoStream stream, boolean videoOnly) {
+        if (stream == null) {
+            return "missing stream";
+        }
+        if (videoOnly && !allowVideoOnly) {
+            return "video-only streams are not allowed by this selection";
+        }
+        if (!stream.isUrl()) {
+            return "not a downloadable/playable URL";
+        }
+        if (!isAllowedVideoFormat(stream.getFormat())) {
+            return "unsupported format (" + stream.getFormat() + ")";
+        }
+        VideoResolution resolution = VideoResolution.resolutionToVideoResolution(stream.getResolution());
+        if (minResolution != null && minResolution.isBetterQualityThan(resolution)) {
+            return "resolution " + resolution.name() + " is below minimum " + minResolution.name();
+        }
+        if (maxResolution != null && resolution.isBetterQualityThan(maxResolution)) {
+            return "resolution " + resolution.name() + " is above maximum " + maxResolution.name();
+        }
+        return null;
+    }
+
+    private void appendAudioStreams(StringBuilder sb, List<AudioStream> audioStreams) {
+        if (audioStreams == null || audioStreams.isEmpty()) {
+            sb.append("\n- (none)");
+            return;
+        }
+        for (AudioStream audioStream : audioStreams) {
+            sb.append("\n- ").append(describeAudioStream(audioStream));
+            String reason = getAudioRejectionReason(audioStream, audioStreams);
+            sb.append(reason == null ? " [usable]" : " [note: " + reason + "]");
+        }
+        AudioStream picked = pickAudioFromList(audioStreams);
+        sb.append("\n- selected for video-only: ").append(picked != null ? describeAudioStream(picked) : "(none)");
+    }
+
+    private String describeAudioStream(AudioStream as) {
+        if (as == null) {
+            return "null";
+        }
+        String lang = as.getAudioLocale() != null ? as.getAudioLocale().getLanguage() : null;
+        return "bitrate=" + as.getAverageBitrate()
+                + ", format=" + as.getFormat()
+                + ", codec=" + as.getCodec()
+                + ", trackType=" + as.getAudioTrackType()
+                + ", locale=" + (lang != null ? lang : "*")
+                + ", url=" + as.isUrl()
+                + ", delivery=" + as.getDeliveryMethod();
+    }
+
+    private String getAudioRejectionReason(AudioStream audioStream, List<AudioStream> audioStreams) {
+        if (audioStream == null) {
+            return "missing stream";
+        }
+        if (!audioStream.isUrl()) {
+            return "not a downloadable/playable URL";
+        }
+        if (preferredAudioLanguage != null) {
+            AudioStream preferred = findAudioByLanguage(audioStreams, preferredAudioLanguage);
+            if (preferred != null && preferred != audioStream) {
+                return "preferred language " + preferredAudioLanguage + " was selected instead";
+            }
+            if (preferred == null && !isOriginalAudio(audioStream)) {
+                return "not original audio and preferred language " + preferredAudioLanguage + " not found";
+            }
+        } else if (!isOriginalAudio(audioStream)) {
+            return "not original audio track";
+        }
+        return null;
+    }
+
+    private AudioStream pickAudioFromList(List<AudioStream> audioStreams) {
+        if (audioStreams == null || audioStreams.isEmpty()) {
+            return null;
+        }
+        if (preferredAudioLanguage != null) {
+            AudioStream preferred = findAudioByLanguage(audioStreams, preferredAudioLanguage);
+            if (preferred != null) {
+                return preferred;
+            }
+        }
+        AudioStream best = null;
+        for (AudioStream audioStream : audioStreams) {
+            if (audioStream != null && audioStream.isUrl() && isOriginalAudio(audioStream) && isBetter(best, audioStream)) {
+                best = audioStream;
+            }
+        }
+        return best;
+    }
+
     private AudioStream pickAudio(StreamInfo streamInfo) {
         final List<AudioStream> audioStreams = streamInfo.getAudioStreams();
         if (audioStreams == null || audioStreams.isEmpty()) {
@@ -198,7 +344,7 @@ public class StreamSelectionPolicy {
 
         AudioStream best = null;
         for (AudioStream audioStream : audioStreams) {
-            if (audioStream != null && isOriginalAudio(audioStream) && isBetter(best, audioStream)) {
+            if (audioStream != null && audioStream.isUrl() && isOriginalAudio(audioStream) && isBetter(best, audioStream)) {
                 if (BuildConfig.DEBUG) {
                     Logger.d(this, "better %s -> %s", toHumanReadable(best), toHumanReadable(audioStream));
                 }
@@ -214,7 +360,7 @@ public class StreamSelectionPolicy {
     private AudioStream findAudioByLanguage(List<AudioStream> audioStreams, String languageCode) {
         AudioStream bestMatch = null;
         for (AudioStream audioStream : audioStreams) {
-            if (audioStream == null || audioStream.getAudioLocale() == null) {
+            if (audioStream == null || !audioStream.isUrl() || audioStream.getAudioLocale() == null) {
                 continue;
             }
             String lang = audioStream.getAudioLocale().getLanguage();

@@ -25,6 +25,8 @@ import android.os.Environment;
 import android.view.Menu;
 import android.widget.Toast;
 
+
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.FileProvider;
@@ -430,6 +432,15 @@ public class YouTubeVideo extends CardData implements Serializable {
 		this.setDescription(NewPipeUtils.filterHtml(streamInfo.getDescription()));
 	}
 
+	private void showDownloadSelectionFailedDialog(Context context,
+			StreamSelectionPolicy selectionPolicy, StreamInfo streamInfo) {
+		String summary = selectionPolicy.getErrorMessage(context);
+		String details = selectionPolicy.getSelectionFailureDetails(streamInfo);
+		String message = context.getString(R.string.download_unavailable_detailed, getTitle(), summary, details);
+		Logger.e(this, "Download unavailable: %s", message);
+		SkyTubeApp.showDownloadError(context.getString(R.string.download_video), message);
+	}
+
 	/**
 	 * Downloads this video.
 	 *
@@ -461,7 +472,7 @@ public class YouTubeVideo extends CardData implements Serializable {
 							// download the video (and the audio separately when it is not muxed)
 							downloadTheVideo(streamSelection, settings);
 						} else {
-							Toast.makeText(context, selectionPolicy.getErrorMessage(context), Toast.LENGTH_LONG).show();
+							showDownloadSelectionFailedDialog(context, selectionPolicy, streamInfo);
 						}
 					}
 
@@ -491,12 +502,11 @@ public class YouTubeVideo extends CardData implements Serializable {
 					@Override
 					public void onGetDesiredStreamError(Throwable throwable) {
 						Logger.e(YouTubeVideo.this, "Stream error: " + throwable.getMessage(), throwable);
-						Context context = getContext();
 						final String reason = NewPipeUtils.getUserFriendlyErrorMessage(context, throwable);
 						final String message = reason != null
 								? context.getString(R.string.download_failed_because, getTitle(), reason)
 								: context.getString(R.string.video_download_stream_error, getTitle());
-						Toast.makeText(context, message, Toast.LENGTH_LONG).show();
+						SkyTubeApp.showDownloadError(context.getString(R.string.download_video), message);
 					}
 				});
 			}
@@ -586,7 +596,7 @@ public class YouTubeVideo extends CardData implements Serializable {
 		@Override
 		public void onFileDownloadCompleted(boolean success, Uri localFileUri) {
 			if (!success || pairFailed) {
-				failPair();
+				failPairWithMessage(String.format(getContext().getString(R.string.video_download_stream_error), downloadNameOrTitle()));
 				return;
 			}
 			videoCompleted = true;
@@ -605,8 +615,11 @@ public class YouTubeVideo extends CardData implements Serializable {
 
 		@Override
 		public void onDownloadStartFailed(String downloadName, final RuntimeException runtimeException) {
-			failPair();
-			showDownloadStartFailed(downloadName, runtimeException);
+			failPairWithMessage(buildDownloadStartFailedMessage(downloadName, runtimeException));
+		}
+
+		private String downloadNameOrTitle() {
+			return getTitle();
 		}
 
 		@Override
@@ -683,7 +696,14 @@ public class YouTubeVideo extends CardData implements Serializable {
 			if (audioDownloader != null) {
 				audioDownloader.deleteDownloadedFile();
 			}
-			showToast(false);
+		}
+
+		private void failPairWithMessage(String message) {
+			if (pairFailed) {
+				return;
+			}
+			failPair();
+			showDownloadFailedDialog(message);
 		}
 	}
 
@@ -706,7 +726,8 @@ public class YouTubeVideo extends CardData implements Serializable {
 		@Override
 		public void onFileDownloadCompleted(boolean success, Uri localFileUri) {
 			if (!success) {
-				videoDownloader.failPair();
+				videoDownloader.failPairWithMessage(
+						String.format(getContext().getString(R.string.video_download_stream_error), getTitle()));
 				return;
 			}
 
@@ -718,7 +739,7 @@ public class YouTubeVideo extends CardData implements Serializable {
 
 		@Override
 		public void onDownloadStartFailed(String downloadName, final RuntimeException runtimeException) {
-			videoDownloader.failPair();
+			videoDownloader.failPairWithMessage(buildDownloadStartFailedMessage(downloadName, runtimeException));
 		}
 
 		@Override
@@ -735,19 +756,40 @@ public class YouTubeVideo extends CardData implements Serializable {
 	}
 
 	void showToast(boolean success) {
-		Toast.makeText(getContext(),
-				String.format(getContext().getString(success ? R.string.video_downloaded : R.string.video_download_stream_error), getTitle()),
-				Toast.LENGTH_LONG).show();
-	}
-
-	private void showDownloadStartFailed(String downloadName, RuntimeException runtimeException) {
-		Toast.makeText(getContext(),
-				String.format(getContext().getString(R.string.download_failed_because), downloadName, runtimeException.getMessage()),
-				Toast.LENGTH_LONG).show();
+		if (success) {
+			Toast.makeText(getContext(),
+					String.format(getContext().getString(R.string.video_downloaded), getTitle()),
+					Toast.LENGTH_LONG).show();
+		} else {
+			showDownloadFailedDialog(String.format(getContext().getString(R.string.video_download_stream_error), getTitle()));
+		}
 	}
 
 	private void showExternalStorageNotAvailable() {
-		Toast.makeText(getContext(), R.string.external_storage_not_available, Toast.LENGTH_LONG).show();
+		showDownloadFailedDialog(getContext().getString(R.string.external_storage_not_available));
+	}
+
+	private String buildDownloadStartFailedMessage(String downloadName, RuntimeException runtimeException) {
+		String reason = null;
+		if (runtimeException != null) {
+			reason = runtimeException.getMessage();
+			if ((reason == null || reason.trim().isEmpty()) && runtimeException.getCause() != null) {
+				reason = runtimeException.getCause().getMessage();
+			}
+			if (reason == null || reason.trim().isEmpty()) {
+				reason = runtimeException.getClass().getSimpleName();
+			}
+		}
+		if (reason == null || reason.trim().isEmpty()) {
+			reason = getContext().getString(R.string.video_download_stream_error, downloadName);
+			return reason;
+		}
+		return String.format(getContext().getString(R.string.download_failed_because), downloadName, reason);
+	}
+
+	private void showDownloadFailedDialog(String message) {
+		Logger.e(this, "Download failed: %s", message);
+		SkyTubeApp.showDownloadError(getStr(R.string.download_video), message);
 	}
 
 }
