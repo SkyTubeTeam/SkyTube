@@ -31,8 +31,8 @@
     <string name="resume">Возобновить</string>
     <string name="play_video">Проиграть видео</string>
     <string name="error_get_comments_no_network">Подключитесь к сети для получения комментариев.</string>
-    <string name="error_video_parse_error">Не удалось запустить видео: <br/> <br/> %s.</string>
-    <string name="error_downloaded_file_is_corrupted">Загруженное видео выглядит <b>поврежденным</b>: <br/><br/> %s. <br/><br/><b>Удалить</b> файл\?</string>
+    <string name="error_video_parse_error">Не удалось запустить видео: &lt;br&gt; &lt;br&gt; %s.</string>
+    <string name="error_downloaded_file_is_corrupted">Загруженное видео выглядит &lt;b&gt;поврежденным&lt;/b&gt;: &lt;br&gt;&lt;br&gt; %s. &lt;br&gt;&lt;br&gt;&lt;b&gt;Удалить&lt;/b&gt; файл?</string>
     <string name="reload_video">Перезагрузить видео</string>
     <string name="warning_metered_network_disable">Больше не спрашивать.</string>
     <string name="metered_network_blocked_by_policy">Загрузка заблокирована, потому что вы подключены к сети с ограниченными трафиком.</string>
@@ -47,4 +47,8 @@
     <string name="sponsorblock_category_intro">Интро</string>
     <string name="sponsorblock_category_filler">Оффтоп</string>
     <string name="sponsorblock_category_interaction">Напоминание о взаимодействии</string>
+    <string name="error_video_age_restricted">это видео имеет ограничение по возрасту, и для просмотра требуется войти в аккаунт YouTube, а SkyTube это не поддерживает</string>
+    <string name="error_video_login_required">Youtube требует войти в аккаунт для этого видео, но SkyTube это не поддерживает</string>
+    <string name="error_video_captcha_required">YouTube требует пройти капчу, и SkyTube не может ее пройти</string>
+    <string name="video_quality">Качество видео</string>
 </resources>
