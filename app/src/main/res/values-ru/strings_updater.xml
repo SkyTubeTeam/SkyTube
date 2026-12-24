@@ -10,4 +10,9 @@
     <string name="downloading">Загрузка выполняется…</string>
     <string name="release_notes">Изменения в %s</string>
     <string name="android_too_old">К сожалению, ваш Android слишком стар для обновления. Вам необходимо вручную установить \"SkyTube Legacy\"!</string>
+    <string name="unable_to_check_for_updates">Не удалось проверить обновления: %s</string>
+    <string name="update_available_fdroid">Доступна новая версия SkyTube. Версия %s доступна на F-Droid.</string>
+    <string name="update_open_fdroid">Открыть F-Droid</string>
+    <string name="fdroid_web_page_opened">Открываем сайт F-Droid в вашем браузере. Пожалуйста, установите обновление оттуда.</string>
+    <string name="fdroid_open_failed">Не удалось открыть F-Droid. Пожалуйста, установите его на f-droid.org и попробуйте снова.</string>
 </resources>
