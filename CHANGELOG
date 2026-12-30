@@ -1,3 +1,9 @@
+v3.008 - 2026-12-30
+ - Show detailed error dialogs with diagnostics when a download fails
+ - Update NewPipeExtractor and disable xtags parsing on Android versions below API 26 to fix a native crash
+ - Translators:
+                * Besnik Bleta, Daniel Nylander, Grzegorz J, vityatii
+
 v3.007 - 2026-12-18
  - Fix a download crash when starting video and audio downloads back-to-back
  - Remove the YouTube API key handling and the built-in YouTube player
