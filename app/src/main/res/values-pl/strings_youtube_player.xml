@@ -47,4 +47,8 @@
     <string name="sponsorblock_category_outro">Napisy końcowe</string>
     <string name="sponsorblock_category_preview">Zapowiedź/Podsumowanie</string>
     <string name="sponsorblock_category_filler">Wypełniacz</string>
+    <string name="error_video_age_restricted">Ten film ma ograniczenie wiekowe. YouTube wymaga logowania, którego SkyTube nie wspiera.</string>
+    <string name="error_video_login_required">YouTube do obejrzenia tego filmu wymaga zalogowania się. SkyTube tego nie wspiera.</string>
+    <string name="error_video_captcha_required">YouTube wymaga weryfikacji captcha, której SkyTube nie może ukończyć.</string>
+    <string name="video_quality">Jakość filmu</string>
 </resources>
