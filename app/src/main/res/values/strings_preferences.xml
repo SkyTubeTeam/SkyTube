@@ -726,6 +726,15 @@
         <item>90</item>
         <item>100</item>
     </string-array>
+    <string name="pref_key_blocked_keywords" translatable="false">pref_key_blocked_keywords</string>
+    <string name="pref_title_blocked_keywords">Blocked Keywords</string>
+    <string name="pref_summary_blocked_keywords">Block videos whose title contains any of these keywords.</string>
+    <string name="pref_title_blocked_keywords_category">Keyword Filters</string>
+    <string name="input_keyword">Keyword to block:</string>
+    <string name="keyword_already_blocked">Keyword already in the blocked list.</string>
+    <string name="keyword_blocklist_updated">Refresh videos to use the new keyword list.</string>
+    <string name="keyword_blocklist_empty">The keyword list is empty.</string>
+    <string name="remove">Remove</string>
     <string name="remove_selected">Remove selected</string>
     <string name="block_selected">Block selected</string>
     <string name="pref_privacy_category">Privacy</string>

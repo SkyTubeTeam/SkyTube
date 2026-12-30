@@ -95,6 +95,7 @@ public class VideoBlocker {
 		final Set<String>   preferredLanguages    = SkyTubeApp.getPreferenceManager().getStringSet(getStr(R.string.pref_key_preferred_languages), defaultPrefLanguages);
 		final BigInteger    minimumVideoViews     = getViewsFilteringValue();
 		final int           minimumVideoDislikes  = getDislikesFilteringValue();
+		final Set<String>   blockedKeywords       = settings.getBlockedKeywords();
 
 		for (CardData cardData : videosList) {
 			if (cardData instanceof YouTubeVideo) {
@@ -104,7 +105,8 @@ public class VideoBlocker {
 						|| filterByLanguage(video, preferredLanguages)
 						|| filterByLanguageDetection(video, preferredLanguages)
 						|| filterByViews(video, minimumVideoViews)
-						|| filterByDislikes(video, minimumVideoDislikes))) {
+						|| filterByDislikes(video, minimumVideoDislikes)
+						|| filterByKeywords(video, blockedKeywords))) {
 					filteredVideosList.add(video);
 				}
 			} else {
@@ -402,6 +404,33 @@ public class VideoBlocker {
 	}
 
 
+	/**
+	 * Filter videos by keywords found in the title.  If any of the user's blocked keywords is
+	 * found in the video's title, then filter it out.
+	 *
+	 * @param video           Video being processed.
+	 * @param blockedKeywords Set of keywords to block (case-insensitive).
+	 *
+	 * @return True to filter out the video; false otherwise.
+	 */
+	private boolean filterByKeywords(YouTubeVideo video, Set<String> blockedKeywords) {
+		// if there are no blocked keywords, then do not filter this video
+		if (blockedKeywords == null || blockedKeywords.isEmpty())
+			return false;
+
+		final String title = video.getTitle() != null ? video.getTitle().toLowerCase() : "";
+
+		for (String keyword : blockedKeywords) {
+			if (title.contains(keyword.toLowerCase())) {
+				log(video, FilterType.KEYWORD, keyword);
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+
 
 	////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -415,7 +444,8 @@ public class VideoBlocker {
 		LANGUAGE,
 		LANGUAGE_DETECTION,
 		VIEWS,
-		DISLIKES;
+		DISLIKES,
+		KEYWORD;
 
 		@Override
 		public String toString() {
@@ -436,6 +466,8 @@ public class VideoBlocker {
 					return emojisSupported ? "\uD83D\uDC41️" : "V";
 				case DISLIKES:
 					return emojisSupported ? "\uD83D\uDC4E" : "D";
+				case KEYWORD:
+					return emojisSupported ? "\uD83D\uDD11" : "K";
 			}
 
 			return super.toString();

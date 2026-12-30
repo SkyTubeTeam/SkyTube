@@ -22,9 +22,8 @@ import android.text.InputType;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.preference.Preference;
-
-import com.afollestad.materialdialogs.MaterialDialog;
 
 import org.schabi.newpipe.extractor.ServiceList;
 import org.schabi.newpipe.extractor.StreamingService;
@@ -98,6 +97,12 @@ public class VideoBlockerPreferenceFragment extends BasePreferenceFragment {
 		findPreference(getString(R.string.pref_key_lang_detection_video_filtering)).setOnPreferenceChangeListener(settingUpdatesPreferenceChange);
 		findPreference(getString(R.string.pref_key_low_views_filter)).setOnPreferenceChangeListener(settingUpdatesPreferenceChange);
 		findPreference(getString(R.string.pref_key_dislikes_filter)).setOnPreferenceChangeListener(settingUpdatesPreferenceChange);
+
+		// blocked keywords
+		findPreference(getString(R.string.pref_key_blocked_keywords)).setOnPreferenceClickListener(preference -> {
+			new BlockedKeywordsDialog(getActivity()).show();
+			return true;
+		});
 	}
 
 	/**
@@ -252,22 +257,38 @@ public class VideoBlockerPreferenceFragment extends BasePreferenceFragment {
 			setItems(ChannelFilteringDb.getChannelFilteringDb().getDeniedChannels());
 
 			title(R.string.pref_title_channel_blacklist);
-			positiveText(R.string.unblock);
-			onPositive((dialog, which) -> {
-				final List<MultiSelectListPreferenceItem> channels = getSelectedItems();
+			positiveText("");
+			negativeText(R.string.close);
 
-				if (channels != null  &&  !channels.isEmpty()) {
-					// remove the selected channels from the blacklist
-					final boolean success = ChannelFilteringDb.getChannelFilteringDb().removeDenyList(channels);
+			// Action button lives below the list (inside the custom view),
+			// so clicking it does not dismiss the dialog.
+			setupActionButtons(
+					null,
+					null,
+					context.getString(R.string.remove_selected),
+					this::removeSelectedChannels
+			);
+		}
 
-					Toast.makeText(getActivity(),
-							success ? R.string.channel_blacklist_updated : R.string.channel_blacklist_update_failure,
-							Toast.LENGTH_LONG)
-							.show();
-				}
+		/**
+		 * Removes the currently selected channels from the blacklist and refreshes
+		 * the dialog's list without closing it.
+		 */
+		private void removeSelectedChannels() {
+			final List<MultiSelectListPreferenceItem> channels = getSelectedItems();
 
-				dialog.dismiss();
-			});
+			if (channels != null && !channels.isEmpty()) {
+				final boolean success = ChannelFilteringDb.getChannelFilteringDb().removeDenyList(channels);
+
+				Toast.makeText(getActivity(),
+						success ? R.string.channel_blacklist_updated : R.string.channel_blacklist_update_failure,
+						Toast.LENGTH_LONG)
+						.show();
+
+				// Refresh the list in-place; the dialog stays open.
+				setItems(ChannelFilteringDb.getChannelFilteringDb().getDeniedChannels());
+				refreshList();
+			}
 		}
 	}
 
@@ -284,31 +305,47 @@ public class VideoBlockerPreferenceFragment extends BasePreferenceFragment {
 			// set the items of this list as the whitelisted channels
 			setItems(ChannelFilteringDb.getChannelFilteringDb().getAllowedChannels());
 
-			// when the "Add" button is clicked, do not close this dialog...
-			autoDismiss(false);
-
 			title(R.string.pref_title_channel_whitelist);
-			positiveText(R.string.block);
-			onPositive((dialog, which) -> {
-				compositeDisposable.add(
-						toYouTubeChannelList(getSelectedItems())
-								.flatMapSingle(channel -> channel.blockChannel(false))
-								.reduce((blockChannel1, blockChannel2) -> blockChannel1 && blockChannel2)
-								.subscribeOn(Schedulers.io())
-								.observeOn(AndroidSchedulers.mainThread())
-								.subscribe(success ->
-										Toast.makeText(getActivity(),
-												success ? R.string.channel_unwhitelist_success
-														: R.string.channel_unwhitelist_failure,
-												Toast.LENGTH_LONG).show()
-								)
-				);
+			positiveText("");
+			negativeText(R.string.close);
 
-				dialog.dismiss();
-			});
+			// Action buttons live below the list (inside the custom view),
+			// so clicking them does not dismiss the dialog.
+			setupActionButtons(
+					context.getString(R.string.add),
+					this::displayInputChannelUrlDialog,
+					context.getString(R.string.block_selected),
+					this::blockSelectedChannels
+			);
+		}
 
-			neutralText(R.string.add);
-			onNeutral((dialog, which) -> displayInputChannelUrlDialog());
+		/**
+		 * Blocks the currently selected channels (removes them from the whitelist)
+		 * and refreshes the dialog's list without closing it.
+		 */
+		private void blockSelectedChannels() {
+			final List<MultiSelectListPreferenceItem> selected = getSelectedItems();
+			if (selected == null || selected.isEmpty()) {
+				return;
+			}
+
+			compositeDisposable.add(
+					toYouTubeChannelList(selected)
+							.flatMapSingle(channel -> channel.blockChannel(false))
+							.reduce((blockChannel1, blockChannel2) -> blockChannel1 && blockChannel2)
+							.subscribeOn(Schedulers.io())
+							.observeOn(AndroidSchedulers.mainThread())
+							.subscribe(success -> {
+								Toast.makeText(getActivity(),
+										success ? R.string.channel_unwhitelist_success
+												: R.string.channel_unwhitelist_failure,
+										Toast.LENGTH_LONG).show();
+
+								// Refresh the list in-place; the dialog stays open.
+								setItems(ChannelFilteringDb.getChannelFilteringDb().getAllowedChannels());
+								refreshList();
+							})
+			);
 		}
 
 		/**
@@ -352,13 +389,103 @@ public class VideoBlockerPreferenceFragment extends BasePreferenceFragment {
 		}
 	}
 
+	//////////////////////////
+
+	/**
+	 * Display a dialog which allows the user to manage blocked keywords.
+	 */
+	private class BlockedKeywordsDialog extends MultiSelectListPreferenceDialog {
+		public BlockedKeywordsDialog(@NonNull Context context) {
+			super(context);
+
+			// set the items of this list as the blocked keywords
+			setItems(getBlockedKeywordsItems());
+
+			title(R.string.pref_title_blocked_keywords);
+			positiveText("");
+			negativeText(R.string.close);
+
+			// Action buttons live below the list (inside the custom view),
+			// so clicking them does not dismiss the dialog.
+			setupActionButtons(
+					context.getString(R.string.add),
+					this::displayInputKeywordDialog,
+					context.getString(R.string.remove_selected),
+					this::removeSelectedKeywords
+			);
+		}
+
+		/**
+		 * Removes the currently selected keywords from the blocked list and refreshes
+		 * the dialog's list without closing it.
+		 */
+		private void removeSelectedKeywords() {
+			final List<MultiSelectListPreferenceItem> selectedItems = getSelectedItems();
+
+			if (selectedItems != null && !selectedItems.isEmpty()) {
+				Set<String> keywords = new HashSet<>(SkyTubeApp.getSettings().getBlockedKeywords());
+				for (MultiSelectListPreferenceItem item : selectedItems) {
+					keywords.remove(item.id);
+				}
+				SkyTubeApp.getSettings().setBlockedKeywords(keywords);
+
+				Toast.makeText(getActivity(), R.string.keyword_blocklist_updated, Toast.LENGTH_LONG).show();
+
+				// Refresh the list in-place; the dialog stays open.
+				setItems(getBlockedKeywordsItems());
+				refreshList();
+			}
+		}
+
+		/**
+		 * @return The blocked keywords as a list of {@link MultiSelectListPreferenceItem}.
+		 */
+		private List<MultiSelectListPreferenceItem> getBlockedKeywordsItems() {
+			Set<String> keywords = SkyTubeApp.getSettings().getBlockedKeywords();
+			List<MultiSelectListPreferenceItem> items = new ArrayList<>();
+
+			for (String keyword : keywords) {
+				items.add(new MultiSelectListPreferenceItem(keyword, keyword, false));
+			}
+
+			return items;
+		}
+
+		/**
+		 * Display a dialog which allows the user to input a keyword to block.
+		 */
+		private void displayInputKeywordDialog() {
+			new SkyTubeMaterialDialog(getActivity())
+				.autoDismiss(true)
+				.title(R.string.pref_title_blocked_keywords)
+				.content(R.string.input_keyword)
+				.positiveText(R.string.add)
+				.inputType(InputType.TYPE_CLASS_TEXT)
+				.input("", null, false, (dialog, keyword) -> {
+					final String keywordStr = keyword.toString().trim();
+					if (!keywordStr.isEmpty()) {
+						Set<String> keywords = new HashSet<>(SkyTubeApp.getSettings().getBlockedKeywords());
+						if (keywords.contains(keywordStr)) {
+							Toast.makeText(getActivity(), R.string.keyword_already_blocked, Toast.LENGTH_LONG).show();
+						} else {
+							keywords.add(keywordStr);
+							SkyTubeApp.getSettings().setBlockedKeywords(keywords);
+							addItem(new MultiSelectListPreferenceItem(keywordStr, keywordStr, false));
+							Toast.makeText(getActivity(), R.string.keyword_blocklist_updated, Toast.LENGTH_LONG).show();
+						}
+					}
+				})
+				.show();
+		}
+	}
+
 	/**
 	 * A task that given a channel URL will return the channel's ID.
 	 */
 	private class GetChannelIdFromUrlTask extends AsyncTaskParallel<Void, Void, MultiSelectListPreferenceItem> {
 		private String                      channelUrl;
 		private OnGetChannelInfoListener    onGetChannelInfoListener;
-		private MaterialDialog              getChannelInfoDialog;
+		private AlertDialog                 getChannelInfoDialog;
 
 		public GetChannelIdFromUrlTask(String channelUrl, OnGetChannelInfoListener onGetChannelInfoListener) {
 			this.channelUrl = channelUrl;

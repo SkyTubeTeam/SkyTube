@@ -80,6 +80,20 @@
     </PreferenceCategory>
 
 	<PreferenceCategory
+		app:key="keyword_filters"
+		app:title="@string/pref_title_blocked_keywords_category"
+		app:iconSpaceReserved="false">
+
+		<Preference
+			app:key="@string/pref_key_blocked_keywords"
+			app:title="@string/pref_title_blocked_keywords"
+			app:summary="@string/pref_summary_blocked_keywords"
+			app:iconSpaceReserved="false"
+			app:dependency="@string/pref_key_enable_video_blocker" />
+
+	</PreferenceCategory>
+
+	<PreferenceCategory
 		app:key="other_filters"
 		app:title="@string/pref_other_filters_category"
 		app:iconSpaceReserved="false">
