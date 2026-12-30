@@ -281,6 +281,24 @@ public class Settings {
     }
 
     /**
+     * @return The set of keywords used to block videos by title.
+     */
+    public Set<String> getBlockedKeywords() {
+        return getPreference(R.string.pref_key_blocked_keywords, Collections.emptySet());
+    }
+
+    /**
+     * Saves the set of keywords used to block videos by title.
+     *
+     * @param keywords The keywords to block.
+     */
+    public void setBlockedKeywords(Set<String> keywords) {
+        final SharedPreferences.Editor editor = getSharedPreferences().edit();
+        editor.putStringSet(getStr(R.string.pref_key_blocked_keywords), keywords);
+        editor.apply();
+    }
+
+    /**
      * @return True if channel deny list is enabled;  false if channel allow list is enabled.
      */
     public boolean isChannelDenyListEnabled() {
