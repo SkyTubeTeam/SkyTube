@@ -14,4 +14,13 @@
     <string name="warning_metered_network_download">Pobrać wideo w sieci taryfowej, z którą jesteś połączony\?</string>
     <string name="unable_to_delete_file">Nie można usunąć pobranego pliku \'%s\'.</string>
     <string name="download_failed_because">Nie można pobrać %1$s ponieważ %2$s.</string>
+    <string name="starting_audio_download">Pobieranie ścieżki dźwiękowej filmu \'%s\'…</string>
+    <string name="audio">Dźwięk</string>
+    <string name="download_notification_channel_name">Pobierane</string>
+    <string name="download_notification_channel_description">Pokazuje postęp pobierania plików</string>
+    <string name="download_notification_progress_aggregate">%1$s / %2$s (%3$d%%)</string>
+    <string name="download_notification_downloaded">Pobrano %1$s</string>
+    <string name="download_notification_waiting">Oczekiwanie na rozpoczęcie…</string>
+    <string name="download_notification_complete">Pobieranie zakończone</string>
+    <string name="download_notification_failed">Pobieranie nie powiodło się</string>
 </resources>

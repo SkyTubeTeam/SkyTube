@@ -42,7 +42,7 @@
     <string name="hide_replies">Fshihi përgjigjet</string>
     <string name="sponsorblock_category_selfpromo">Promocion i Vetes</string>
     <string name="sponsorblock_category_interaction">Kujtues Ndërveprimesh</string>
-    <string name="sponsorblock_category_music_offtopic">Pjesë Jomuzikore</string>
+    <string name="sponsorblock_category_music_offtopic">Seksion jomuzikor</string>
     <string name="sponsorblock_category_intro">Hyrje</string>
     <string name="sponsorblock_category_filler">Mbushës</string>
 </resources>
