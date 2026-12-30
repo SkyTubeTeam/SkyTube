@@ -29,4 +29,21 @@
     <string name="cleaner_explanation">Wyczyść filmy pobrane/zapisane do zakładek . Użyj poniższych filtrów:</string>
     <string name="cleaner_toast_finish">Usunęliśmy %1$s filmów z zakładek i %2$s MB pobranych filmów.</string>
     <string name="cleaner_confirm">Wyczyść</string>
+    <string name="incorrect_pin">Niewłaściwy PIN</string>
+    <string name="track_selection">Dźwięk/napisy</string>
+    <string name="no_tracks_available">Brak dostępnych ścieżek</string>
+    <string name="track_off">Wył.</string>
+    <string name="audio_tab">Dźwięk</string>
+    <string name="subtitles_tab">Napisy</string>
+    <string name="audio_language_selector_label">Język dźwięku</string>
+    <string name="audio_quality_selector_label">Jakość dźwięku</string>
+    <string name="audio_language_unknown">Nieznany język</string>
+    <string name="audio_language_translated_pattern">%1$s (Przetłumaczony)</string>
+    <string name="audio_quality_unknown">Domyślna</string>
+    <string name="audio_quality_bitrate_bps">%1$d b/s</string>
+    <string name="audio_quality_bitrate_kbps">%1$d kb/s</string>
+    <string name="subtitle_selector_label">Napisy</string>
+    <string name="no_audio_tracks">Brak alternatywnych ścieżek dźwiękowych</string>
+    <string name="no_audio_qualities">Żadna inna jakość dźwięku nie jest dostępna</string>
+    <string name="no_subtitle_tracks">Napisy niedostępne</string>
 </resources>
