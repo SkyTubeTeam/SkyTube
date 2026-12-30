@@ -1,0 +1,2 @@
+* Show detailed error dialogs with diagnostics when a download fails
+* Update NewPipeExtractor and fix a crash on older Android versions
