@@ -209,7 +209,7 @@ dependencies {
 
     // YouTube modules
     // implementation 'com.github.SkyTubeTeam.NewPipeExtractor:NewPipeExtractor:0c8e500efd'
-    implementation 'io.github.skytubeteam:extractor:2026-12-06'
+    implementation 'io.github.skytubeteam:extractor:2026-12-30'
 
     def skytubeComponents = '0.0.11'
     implementation ("io.github.skytubeteam:okhttp-client:$skytubeComponents") {

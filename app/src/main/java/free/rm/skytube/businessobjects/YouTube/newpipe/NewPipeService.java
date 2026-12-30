@@ -16,6 +16,7 @@
  */
 package free.rm.skytube.businessobjects.YouTube.newpipe;
 
+import android.os.Build;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
@@ -537,7 +538,12 @@ public class NewPipeService {
         OkHttpDownloader downloader = OkHttpDownloader.getInstance();
         downloader.setApiUserAgent("SkyTube-Android-" + BuildConfig.VERSION_CODE);
         if (NewPipe.getDownloader() == null) {
-            NewPipe.init(downloader, Localization.DEFAULT, toContentCountry(SkyTubeApp.getSettings().getPreferredContentCountry()));
+            // Parsing xtags aborts the ART runtime natively on old Android versions (API < 26,
+            // e.g. Android 7.1), so xtags parsing is only enabled on API 26+.
+            // See https://github.com/SkyTubeTeam/SkyTube/issues/1506
+            NewPipe.init(downloader, Localization.DEFAULT,
+                    toContentCountry(SkyTubeApp.getSettings().getPreferredContentCountry()),
+                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.O);
         }
         return downloader;
     }
