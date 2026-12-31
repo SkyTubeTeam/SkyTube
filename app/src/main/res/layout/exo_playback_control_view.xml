@@ -3,8 +3,7 @@
 	xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:app="http://schemas.android.com/apk/res-auto"
 	android:layout_width="match_parent"
-	android:layout_height="match_parent"
-	android:orientation="vertical">
+	android:layout_height="match_parent">
 
 	<!-- TOOLBAR / ACTIONBAR -->
 	<androidx.appcompat.widget.Toolbar
@@ -20,8 +19,7 @@
 	<LinearLayout
 		android:id="@+id/exo_controls"
 		android:layout_width="wrap_content"
-		android:layout_height="0dp"
-		android:layout_marginBottom="0dp"
+		android:layout_height="wrap_content"
 		android:background="@color/video_player_v2_hud"
 		android:gravity="center_vertical|center_horizontal"
 		android:orientation="horizontal"
@@ -29,35 +27,17 @@
 		app:layout_constraintEnd_toEndOf="parent"
 		app:layout_constraintStart_toStartOf="parent">
 
-		<!-- <ImageButton
-			android:id="@id/exo_prev"
-			style="@style/ExoMediaButton.Previous"/> -->
-
 		<ImageButton
 			android:id="@id/exo_rew"
 			style="@style/ExoMediaButton.Rewind"/>
 
-		<!-- <ImageButton android:id="@id/exo_shuffle"
-		             style="@style/ExoMediaButton.Shuffle"/>
-
-		<ImageButton android:id="@id/exo_repeat_toggle"
-		             style="@style/ExoMediaButton"/> -->
-
 		<ImageButton
-			android:id="@id/exo_play"
+			android:id="@id/exo_play_pause"
 			style="@style/ExoMediaButton.Play"/>
-
-		<ImageButton
-			android:id="@id/exo_pause"
-			style="@style/ExoMediaButton.Pause"/>
 
 		<ImageButton
 			android:id="@id/exo_ffwd"
 			style="@style/ExoMediaButton.FastForward"/>
-
-		<!-- <ImageButton
-			android:id="@id/exo_next"
-			style="@style/ExoMediaButton.Next"/> -->
 
 	</LinearLayout>
 
@@ -86,7 +66,7 @@
 			android:orientation="vertical"
 			android:layout_weight="20">
 
-			<com.google.android.exoplayer2.ui.DefaultTimeBar
+			<androidx.media3.ui.DefaultTimeBar
 				android:id="@id/exo_progress"
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"

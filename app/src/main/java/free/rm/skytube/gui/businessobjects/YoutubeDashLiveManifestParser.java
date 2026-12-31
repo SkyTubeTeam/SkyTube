@@ -1,16 +1,15 @@
 package free.rm.skytube.gui.businessobjects;
 
-import android.net.Uri;
-
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.google.android.exoplayer2.source.dash.manifest.DashManifest;
-import com.google.android.exoplayer2.source.dash.manifest.DashManifestParser;
-import com.google.android.exoplayer2.source.dash.manifest.Period;
-import com.google.android.exoplayer2.source.dash.manifest.ProgramInformation;
-import com.google.android.exoplayer2.source.dash.manifest.ServiceDescriptionElement;
-import com.google.android.exoplayer2.source.dash.manifest.UtcTimingElement;
+import androidx.media3.exoplayer.dash.manifest.DashManifest;
+import androidx.media3.exoplayer.dash.manifest.DashManifestParser;
+import androidx.media3.exoplayer.dash.manifest.Location;
+import androidx.media3.exoplayer.dash.manifest.Period;
+import androidx.media3.exoplayer.dash.manifest.ProgramInformation;
+import androidx.media3.exoplayer.dash.manifest.ServiceDescriptionElement;
+import androidx.media3.exoplayer.dash.manifest.UtcTimingElement;
 
 import java.util.List;
 
@@ -48,8 +47,8 @@ public class YoutubeDashLiveManifestParser extends DashManifestParser {
             @Nullable final ProgramInformation programInformation,
             @Nullable final UtcTimingElement utcTiming,
             @Nullable final ServiceDescriptionElement serviceDescription,
-            @Nullable final Uri location,
-            @NonNull final List<Period> periods) {
+            @NonNull final List<Period> periods,
+            @NonNull final List<Location> locations) {
         return super.buildMediaPresentationDescription(
                 AVAILABILITY_START_TIME_TO_USE,
                 durationMs,
@@ -62,7 +61,7 @@ public class YoutubeDashLiveManifestParser extends DashManifestParser {
                 programInformation,
                 utcTiming,
                 serviceDescription,
-                location,
-                periods);
+                periods,
+                locations);
     }
 }

@@ -7,12 +7,12 @@ apply plugin: "de.mannodermaus.android-junit5"
 apply plugin: 'checkstyle'
 
 android {
-    compileSdk = 34
+    compileSdk = 36
     namespace = 'free.rm.skytube'
 
     defaultConfig {
         applicationId = "free.rm.skytube"
-        minSdk = 19
+        minSdk = 23
         //noinspection ExpiredTargetSdkVersion
         targetSdk = 28
 
@@ -160,15 +160,15 @@ dependencies {
     implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
     implementation 'com.google.android.material:material:1.12.0'
 
-/** ExoPlayer **/
+/** Media3 (ExoPlayer) **/
     // Application level media player
-    def exoplayerVersion = '2.19.1'
-    implementation "com.google.android.exoplayer:exoplayer-core:$exoplayerVersion"
-    implementation "com.google.android.exoplayer:exoplayer-ui:$exoplayerVersion"
-    implementation "com.google.android.exoplayer:exoplayer-dash:$exoplayerVersion"
-    implementation "com.google.android.exoplayer:exoplayer-hls:$exoplayerVersion"
-    implementation "com.google.android.exoplayer:exoplayer-smoothstreaming:$exoplayerVersion"
-    implementation "com.google.android.exoplayer:exoplayer-database:$exoplayerVersion"
+    def media3Version = '1.11.2'
+    implementation "androidx.media3:media3-exoplayer:$media3Version"
+    implementation "androidx.media3:media3-ui:$media3Version"
+    implementation "androidx.media3:media3-exoplayer-dash:$media3Version"
+    implementation "androidx.media3:media3-exoplayer-hls:$media3Version"
+    implementation "androidx.media3:media3-exoplayer-smoothstreaming:$media3Version"
+    implementation "androidx.media3:media3-database:$media3Version"
 
 /** Third-party **/
 

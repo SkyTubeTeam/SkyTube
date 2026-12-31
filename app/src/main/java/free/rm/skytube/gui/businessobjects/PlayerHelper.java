@@ -4,7 +4,7 @@ import android.content.Context;
 
 import androidx.annotation.NonNull;
 
-import com.google.android.exoplayer2.source.ProgressiveMediaSource;
+import androidx.media3.exoplayer.source.ProgressiveMediaSource;
 
 public final class PlayerHelper {
     private static final long PREFERRED_CACHE_SIZE = 64L * 1024 * 1024;
