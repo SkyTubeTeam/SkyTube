@@ -1,4 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="trending_source_trending">Felkapott</string>
+    <string name="filter_menu_title">Szűrő</string>
+    <string name="filter_drawer_title">Videó szűrés</string>
+    <string name="filter_no_matches">Nincs videó ami a szűrési feltételeknek megfelelne. Változtassa meg vagy állítsa alaphelyzetbe a szűrőket az oldal panelen.</string>
+    <string name="filter_published_before">Publikálva lett ezen időpont előtt</string>
+    <string name="filter_any_date">Bármikor</string>
+    <string name="filter_unwatched_only">Csak nem látott videók mutatása</string>
+    <string name="filter_partially_watched_only">Csak részben végignézettek</string>
+    <string name="filter_duration">Videó hossza</string>
+    <string name="filter_any_duration">Bármilyen hosszúságú</string>
+    <string name="filter_shorter_than">Rövidebb mint</string>
+    <string name="filter_longer_than">Hosszabb mint</string>
+    <string name="filter_title_contains">A cím tartalmaz</string>
+    <string name="filter_reset">Alaphelyzetbe állítás</string>
+    <string name="filter_reset_filters">Szűrő alaphelyzetbe állítása</string>
+    <string name="filter_show_filters">A szűrők mutatása</string>
+    <string name="trending_filter_title">Aktuálisan legnépszerűbb</string>
+    <string name="trending_filter_category">Kategória</string>
+    <string name="trending_filter_country">Ország</string>
+    <string name="trending_source_podcasts">Podcastok</string>
+    <string name="trending_source_gaming">Játékok</string>
+    <string name="trending_source_movies_and_shows">Filmek és sorozatok előzetesei</string>
+    <string name="trending_source_music">Zenék</string>
 </resources>
