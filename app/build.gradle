@@ -12,7 +12,7 @@ android {
 
     defaultConfig {
         applicationId = "free.rm.skytube"
-        minSdk = 23
+        minSdk = 19
         //noinspection ExpiredTargetSdkVersion
         targetSdk = 28
 
@@ -142,7 +142,7 @@ tasks.withType(JavaCompile).configureEach { task ->
 
 dependencies {
 /** Desugaring **/
-    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.2'
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
 
 /** Kotlin **/
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:${rootProject.ext.kotlinVersion}"
@@ -163,12 +163,13 @@ dependencies {
 /** Media3 (ExoPlayer) **/
     // Application level media player
     def media3Version = '1.11.2'
-    implementation "androidx.media3:media3-exoplayer:$media3Version"
-    implementation "androidx.media3:media3-ui:$media3Version"
-    implementation "androidx.media3:media3-exoplayer-dash:$media3Version"
-    implementation "androidx.media3:media3-exoplayer-hls:$media3Version"
-    implementation "androidx.media3:media3-exoplayer-smoothstreaming:$media3Version"
-    implementation "androidx.media3:media3-database:$media3Version"
+    def groupId = 'io.github.skytubeteam'
+    implementation "$groupId:media3-exoplayer:$media3Version"
+    implementation "$groupId:media3-ui:$media3Version"
+    implementation "$groupId:media3-exoplayer-dash:$media3Version"
+    implementation "$groupId:media3-exoplayer-hls:$media3Version"
+    implementation "$groupId:media3-exoplayer-smoothstreaming:$media3Version"
+    implementation "$groupId:media3-database:$media3Version"
 
 /** Third-party **/
 
