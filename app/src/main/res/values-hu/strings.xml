@@ -46,4 +46,6 @@
     <string name="no_audio_tracks">Nincsenek alternatív hangsávok</string>
     <string name="no_audio_qualities">Nincs elérhető hangminőség</string>
     <string name="no_subtitle_tracks">Feliratok nem állnak rendelkezésre</string>
+    <string name="trending_tab_title">%1$s (%2$s)</string>
+    <string name="trending_source_unavailable">A YouTube ebben az országban nem nyújtja ezt a szolgáltatást. Válasszon másik országot vagy kategóriát a szűrőpanelen.</string>
 </resources>

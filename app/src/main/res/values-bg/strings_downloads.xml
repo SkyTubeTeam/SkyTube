@@ -23,4 +23,5 @@
     <string name="download_notification_waiting">Изчакване за започване…</string>
     <string name="download_notification_complete">Свалянето завърши</string>
     <string name="download_notification_failed">Свалянето беше неуспешно</string>
+    <string name="download_unavailable_detailed">Свалянето на „%1$s“ е невъзможно.\n\n%2$s\n\nПодробности:\n%3$s</string>
 </resources>

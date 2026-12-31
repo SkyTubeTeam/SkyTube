@@ -1,4 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="trending_source_trending">Në modë</string>
+    <string name="filter_menu_title">Filtroni</string>
+    <string name="filter_drawer_title">Filtroni video</string>
+    <string name="filter_no_matches">S’ka video me përkim me filtrat e tanishëm. Ndryshoni, ose zerojini filtrat te paneli anësor.</string>
+    <string name="filter_published_before">Botuar para datës</string>
+    <string name="filter_any_date">Çfarëdo date</string>
+    <string name="filter_unwatched_only">Vetëm video të papara</string>
+    <string name="filter_partially_watched_only">Vetëm video të para pjesërisht</string>
+    <string name="filter_duration">Kohëzgjatjeje video</string>
+    <string name="filter_any_duration">Çfarëdo</string>
+    <string name="filter_shorter_than">Më të shkurtra se</string>
+    <string name="filter_longer_than">Më të gjata se</string>
+    <string name="filter_title_contains">Titulli përmban</string>
+    <string name="filter_reset">Zeroji</string>
+    <string name="filter_reset_filters">Zerojini filtrat</string>
+    <string name="filter_show_filters">Shfaqi filtrat</string>
+    <string name="trending_filter_title">Mundësi për në modë</string>
+    <string name="trending_filter_category">Kategori</string>
+    <string name="trending_filter_country">Vend</string>
+    <string name="trending_source_podcasts">Podcast-e</string>
+    <string name="trending_source_gaming">Lojëra</string>
+    <string name="trending_source_movies_and_shows">Copëza nga Filma dhe Shfaqje</string>
+    <string name="trending_source_music">Muzikë</string>
 </resources>

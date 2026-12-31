@@ -23,4 +23,5 @@
     <string name="download_notification_waiting">Várakozás a kezdéshez…</string>
     <string name="download_notification_complete">Letöltés befejezve</string>
     <string name="download_notification_failed">Sikertelen letöltés</string>
+    <string name="download_unavailable_detailed">Nem sikerült letölteni \'%1$s\'-t.\n\n%2$s\n\nRészletek:\n%3$s</string>
 </resources>
