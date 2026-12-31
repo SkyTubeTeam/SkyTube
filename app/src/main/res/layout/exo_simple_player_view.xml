@@ -14,7 +14,7 @@
 	xmlns:tools="http://schemas.android.com/tools"
 	xmlns:drawer="http://schemas.android.com/apk/res-auto">
 
-	<com.google.android.exoplayer2.ui.AspectRatioFrameLayout android:id="@id/exo_content_frame"
+	<androidx.media3.ui.AspectRatioFrameLayout android:id="@id/exo_content_frame"
 	                                                         android:layout_width="match_parent"
 	                                                         android:layout_height="match_parent"
 	                                                         android:layout_gravity="center">
@@ -31,11 +31,11 @@
 		           android:layout_height="match_parent"
 		           android:scaleType="fitXY"/>
 
-		<com.google.android.exoplayer2.ui.SubtitleView android:id="@id/exo_subtitles"
+		<androidx.media3.ui.SubtitleView android:id="@id/exo_subtitles"
 		                                               android:layout_width="match_parent"
 		                                               android:layout_height="match_parent"/>
 
-	</com.google.android.exoplayer2.ui.AspectRatioFrameLayout>
+	</androidx.media3.ui.AspectRatioFrameLayout>
 
 	<FrameLayout android:id="@id/exo_overlay"
 	             android:layout_width="match_parent"
@@ -67,8 +67,24 @@
 
 	</FrameLayout>
 
-	<View android:id="@id/exo_controller_placeholder"
+	<!-- Playback controller. Hosts the custom control layout (bottom button row, central
+	     seek bar with position/duration, SponsorBlock overlay and the top toolbar), restoring
+	     the pre-Media3 player UI. The controller toggles this whole view's visibility, so the
+	     toolbar and SponsorBlock bar (inside the controller layout) follow it automatically.
+	     animation_enabled=false: Media3's show/hide animators use distances hardcoded for its
+	     default layout and target views this layout does not have, so animation is disabled
+	     (instant show/hide) to avoid misplaced movement and null-target crashes. The icon
+	     attributes keep the original legacy icons, which the controller otherwise overrides
+	     with its own styled drawables. -->
+	<androidx.media3.ui.PlayerControlView
+	      android:id="@id/exo_controller"
 	      android:layout_width="match_parent"
-	      android:layout_height="match_parent"/>
+	      android:layout_height="match_parent"
+	      drawer:controller_layout_id="@layout/exo_playback_control_view"
+	      drawer:animation_enabled="false"
+	      drawer:play_icon="@drawable/exo_legacy_controls_play"
+	      drawer:pause_icon="@drawable/exo_legacy_controls_pause"
+	      drawer:rewind_icon="@drawable/exo_legacy_controls_rewind"
+	      drawer:fastforward_icon="@drawable/exo_legacy_controls_fastforward"/>
 
 </merge>

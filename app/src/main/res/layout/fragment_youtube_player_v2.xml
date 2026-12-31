@@ -9,12 +9,11 @@
              tools:context=".gui.fragments.YouTubePlayerV1Fragment">
 
 	<!-- Video Player -->
-	<com.google.android.exoplayer2.ui.PlayerView
+	<androidx.media3.ui.PlayerView
 		android:id="@+id/player_view"
 		android:layout_width="match_parent"
 		android:layout_height="match_parent"
 		android:background="@android:color/black"
-		app:controller_layout_id="@layout/exo_playback_control_view"
 		app:player_layout_id="@layout/exo_simple_player_view"
 		tools:context="com.example.ramon.exoplayertest.MainActivity" />
 

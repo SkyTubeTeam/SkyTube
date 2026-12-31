@@ -51,20 +51,21 @@ import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
 import androidx.media.AudioManagerCompat;
+import androidx.media3.common.C;
+import androidx.media3.common.PlaybackException;
+import androidx.media3.common.Player;
+import androidx.media3.common.Tracks;
+import androidx.media3.exoplayer.DefaultLoadControl;
+import androidx.media3.exoplayer.ExoPlayer;
+import androidx.media3.exoplayer.source.UnrecognizedInputFormatException;
+import androidx.media3.exoplayer.trackselection.DefaultTrackSelector;
+import androidx.media3.exoplayer.upstream.DefaultBandwidthMeter;
+import androidx.media3.ui.AspectRatioFrameLayout;
+import androidx.media3.ui.PlayerControlView;
+import androidx.media3.ui.PlayerView;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.RequestOptions;
-import com.google.android.exoplayer2.C;
-import com.google.android.exoplayer2.DefaultLoadControl;
-import com.google.android.exoplayer2.DefaultRenderersFactory;
-import com.google.android.exoplayer2.PlaybackException;
-import com.google.android.exoplayer2.Player;
-import com.google.android.exoplayer2.SimpleExoPlayer;
-import com.google.android.exoplayer2.Tracks;
-import com.google.android.exoplayer2.source.UnrecognizedInputFormatException;
-import com.google.android.exoplayer2.trackselection.DefaultTrackSelector;
-import com.google.android.exoplayer2.ui.AspectRatioFrameLayout;
-import com.google.android.exoplayer2.upstream.DefaultBandwidthMeter;
 
 import org.schabi.newpipe.extractor.StreamingService;
 import org.schabi.newpipe.extractor.stream.StreamInfo;
@@ -102,6 +103,7 @@ import free.rm.skytube.databinding.FragmentYoutubePlayerV2Binding;
 import free.rm.skytube.databinding.VideoDescriptionBinding;
 import free.rm.skytube.gui.activities.ThumbnailViewerActivity;
 import free.rm.skytube.gui.businessobjects.DatasourceBuilder;
+import free.rm.skytube.gui.businessobjects.LegacySubtitleRenderersFactory;
 import free.rm.skytube.gui.businessobjects.MobileNetworkWarningDialog;
 import free.rm.skytube.gui.businessobjects.AudioLanguageSelector;
 import free.rm.skytube.gui.businessobjects.AudioQualitySelector;
@@ -133,7 +135,7 @@ public class YouTubePlayerV2Fragment extends ImmersiveModeFragment implements Yo
     private FragmentYoutubePlayerV2Binding fragmentBinding;
     private VideoDescriptionBinding videoDescriptionBinding;
 
-    private SimpleExoPlayer player;
+    private ExoPlayer player;
     private DefaultTrackSelector trackSelector;
     private long playerInitialPosition = 0;
     private DatasourceBuilder datasourceBuilder;
@@ -341,7 +343,18 @@ public class YouTubePlayerV2Fragment extends ImmersiveModeFragment implements Yo
             }
             player.addListener(new Player.Listener() {
                 @Override
-                public void onPlayerStateChanged(boolean playWhenReady, int playbackState) {
+                public void onPlaybackStateChanged(int playbackState) {
+                    handlePlayerStateChanged();
+                }
+
+                @Override
+                public void onPlayWhenReadyChanged(boolean playWhenReady, int reason) {
+                    handlePlayerStateChanged();
+                }
+
+                private void handlePlayerStateChanged() {
+                    final boolean playWhenReady = player.getPlayWhenReady();
+                    final int playbackState = player.getPlaybackState();
                     Logger.i(this, ">> onPlayerStateChanged " + playWhenReady + " state=" + playbackState);
                     videoIsPlaying = playbackState == Player.STATE_READY && playWhenReady;
 
@@ -427,12 +440,12 @@ public class YouTubePlayerV2Fragment extends ImmersiveModeFragment implements Yo
         return trackSelector;
     }
 
-    private SimpleExoPlayer createExoPlayer() {
+    private ExoPlayer createExoPlayer() {
         Context context = getContext();
         DefaultBandwidthMeter bandwidthMeter = new DefaultBandwidthMeter.Builder(context).build();
-        DefaultRenderersFactory defaultRenderersFactory = new DefaultRenderersFactory(context);
+        LegacySubtitleRenderersFactory renderersFactory = new LegacySubtitleRenderersFactory(context);
 
-        return new SimpleExoPlayer.Builder(context, defaultRenderersFactory)
+        return new ExoPlayer.Builder(context, renderersFactory)
                 .setTrackSelector(getTrackSelector())
                 .setLoadControl(new DefaultLoadControl())
                 .setBandwidthMeter(bandwidthMeter)
@@ -531,7 +544,7 @@ public class YouTubePlayerV2Fragment extends ImmersiveModeFragment implements Yo
                             long pos = Math.round(payloadSegment.getEndPos() * 1000);
                             player.seekTo(pos);
                         })
-                        .setHandler(handler)
+                        .setLooper(handler.getLooper())
                         .setPosition(startPosMs)
                         .setPayload(segment)
                         .setDeleteAfterDelivery(false)
@@ -1076,7 +1089,7 @@ public class YouTubePlayerV2Fragment extends ImmersiveModeFragment implements Yo
      * This will handle any gesture swipe event performed by the user on the player view.
      */
     class PlayerViewGestureHandler extends PlayerViewGestureDetector {
-        private boolean isControllerVisible = true;
+        private boolean isControllerVisible = false;
         private VideoBrightness videoBrightness;
         private float startVolumePercent = -1.0f;
         private long startVideoTime = -1;
@@ -1096,7 +1109,7 @@ public class YouTubePlayerV2Fragment extends ImmersiveModeFragment implements Yo
         }
 
         void initView() {
-            fragmentBinding.playerView.setControllerVisibilityListener(visibility -> {
+            fragmentBinding.playerView.setControllerVisibilityListener((PlayerView.ControllerVisibilityListener) visibility -> {
                 isControllerVisible = (visibility == View.VISIBLE);
                 playerControlsVisible = isControllerVisible;
                 updateTrackSelectorVisibility();
@@ -1191,12 +1204,36 @@ public class YouTubePlayerV2Fragment extends ImmersiveModeFragment implements Yo
                 return !isControllerVisible;
             }
 
-            if (isControllerVisible) {
+            // Query the controller's real visibility instead of the tracked field: the field can
+            // be stale because the controller starts hidden while the listener that updates the
+            // field is registered afterwards and only fires on subsequent changes.
+            if (isControllerReallyVisible()) {
                 fragmentBinding.playerView.hideController();
             } else {
                 fragmentBinding.playerView.showController();
             }
 
+            return false;
+        }
+
+        /**
+         * Returns the actual visibility of the controller view. PlayerView installs its controller
+         * as a direct {@link PlayerControlView} child, so it can be found by type. This is more
+         * reliable than the tracked field, which can be stale because the controller starts hidden
+         * while the listener that updates the field is registered afterwards and only fires on
+         * subsequent changes.
+         */
+        private boolean isControllerReallyVisible() {
+            if (fragmentBinding == null) {
+                return false;
+            }
+            final PlayerView playerView = fragmentBinding.playerView;
+            for (int i = 0; i < playerView.getChildCount(); i++) {
+                final View child = playerView.getChildAt(i);
+                if (child instanceof PlayerControlView) {
+                    return child.getVisibility() == View.VISIBLE;
+                }
+            }
             return false;
         }
 

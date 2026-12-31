@@ -23,8 +23,8 @@ import android.view.View;
 import android.widget.PopupMenu;
 import android.widget.TextView;
 
-import com.google.android.exoplayer2.PlaybackParameters;
-import com.google.android.exoplayer2.SimpleExoPlayer;
+import androidx.media3.common.PlaybackParameters;
+import androidx.media3.exoplayer.ExoPlayer;
 
 import java.util.Objects;
 
@@ -37,10 +37,10 @@ public class PlaybackSpeedController implements PopupMenu.OnMenuItemClickListene
 
     private final PopupMenu playbackSpeedPopupMenu;
     private final TextView playbackSpeedTextView;
-    private final SimpleExoPlayer player;
+    private final ExoPlayer player;
 
-    public PlaybackSpeedController(Context context, TextView playbackSpeedTextView, SimpleExoPlayer player) {
-        this.player = Objects.requireNonNull(player, "SimpleExoPlayer");
+    public PlaybackSpeedController(Context context, TextView playbackSpeedTextView, ExoPlayer player) {
+        this.player = Objects.requireNonNull(player, "ExoPlayer");
         this.playbackSpeedTextView = Objects.requireNonNull(playbackSpeedTextView, "playbackSpeedTextView");
         this.playbackSpeedPopupMenu = new PopupMenu(context, playbackSpeedTextView);
         this.playbackSpeedTextView.setOnClickListener(this);
