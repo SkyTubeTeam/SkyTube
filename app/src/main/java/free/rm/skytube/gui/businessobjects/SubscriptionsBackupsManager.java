@@ -37,7 +37,6 @@ import com.grack.nanojson.JsonObject;
 import com.grack.nanojson.JsonParser;
 import com.grack.nanojson.JsonParserException;
 
-import com.afollestad.materialdialogs.MaterialDialog;
 import com.obsez.android.lib.filechooser.ChooserDialog;
 
 import java.io.File;
@@ -785,9 +784,11 @@ public class SubscriptionsBackupsManager {
     private @NonNull Single<Object[]> subscribeToImportedChannels(final List<MultiSelectListPreferenceItem> channels) {
         return Single.fromCallable(() -> {
             // display the "Subscribing to channels …" dialog
-            final MaterialDialog dialog = new MaterialDialog.Builder(activity)
+            final AlertDialog dialog = new SkyTubeMaterialDialog(activity)
                     .content(R.string.subscribing_to_channels)
                     .progress(true, 0)
+                    .positiveText("")
+                    .negativeText("")
                     .build();
             dialog.show();
             return dialog;
@@ -814,7 +815,7 @@ public class SubscriptionsBackupsManager {
                 .observeOn(AndroidSchedulers.mainThread())
                 .map(inputs -> {
                     // hide the dialog
-                    ((MaterialDialog) inputs[0]).dismiss();
+                    ((AlertDialog) inputs[0]).dismiss();
                     int totalChannelsSubscribedTo = (Integer) inputs[1];
                     // inform the SubsAdapter that it needs to repopulate the subbed channels list
                     EventBus.getInstance().notifyMainTabChanged(EventBus.SettingChange.SUBSCRIPTION_LIST_CHANGED);

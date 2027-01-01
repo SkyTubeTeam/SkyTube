@@ -10,16 +10,11 @@
 	<color name="skytube_theme_colour">#ff6600</color>
 
 	<!--
-		Material Dialog Colors
+		Material Dialog Colors (optimized for dark theme)
 	-->
-	<color name="dialog_title">#000</color>
-	<color name="dialog_background">@color/brightText</color>
-	<color name="dialog_content_text">#000</color>
-	<color name="dialog_positive_text">@color/colorAccent</color>
-	<color name="dialog_negative_text">@color/colorAccent</color>
-	<color name="dialog_neutral_text">@color/colorAccent</color>
-	<color name="dialog_row_0">#F0F0F0</color>
-	<color name="dialog_row_1">@color/dialog_background</color>
+	<color name="dialog_content_text">#E0E0E0</color>
+	<color name="dialog_row_0">#424242</color>
+	<color name="dialog_row_1">#303030</color>
 
 	<!--
 		Sponsorblock, contains transparency
