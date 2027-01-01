@@ -726,6 +726,8 @@
         <item>90</item>
         <item>100</item>
     </string-array>
+    <string name="remove_selected">Remove selected</string>
+    <string name="block_selected">Block selected</string>
     <string name="pref_privacy_category">Privacy</string>
     <string name="pref_key_disable_search_history" translatable="false">pref_disable_search_history</string>
     <string name="pref_title_disable_search_history">No Search History</string>

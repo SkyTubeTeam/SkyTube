@@ -33,7 +33,6 @@ import androidx.mediarouter.media.MediaRouteSelector;
 import androidx.mediarouter.media.MediaRouter;
 import androidx.preference.PreferenceManager;
 
-import com.afollestad.materialdialogs.MaterialDialog;
 import com.google.android.gms.cast.CastMediaControlIntent;
 import com.google.android.gms.cast.MediaInfo;
 import com.google.android.gms.cast.MediaLoadOptions;
@@ -65,6 +64,7 @@ import free.rm.skytube.businessobjects.YouTube.newpipe.ChannelId;
 import free.rm.skytube.businessobjects.interfaces.GetDesiredStreamListener;
 import free.rm.skytube.databinding.ActivityMainBinding;
 import free.rm.skytube.gui.businessobjects.MainActivityListener;
+import free.rm.skytube.gui.businessobjects.SkyTubeMaterialDialog;
 import free.rm.skytube.gui.businessobjects.YouTubePlayer;
 import free.rm.skytube.gui.fragments.ChromecastControllerFragment;
 import free.rm.skytube.gui.fragments.ChromecastMiniControllerFragment;
@@ -161,10 +161,9 @@ public abstract class BaseActivity extends AppCompatActivity implements MainActi
 		} else {
 			final SharedPreferences preferences = SkyTubeApp.getPreferenceManager();
 			if(!preferences.getBoolean(PREF_GPS_POPUP_VIEWED, false)) {
-				MaterialDialog gpsMissingDialog = new MaterialDialog.Builder(this)
+				AlertDialog gpsMissingDialog = new SkyTubeMaterialDialog(this)
 						.title(R.string.gps_missing_title)
 						.content(R.string.gps_missing_description)
-						.backgroundColorRes(R.color.colorPrimary)
 						.positiveText(R.string.ok)
 						.onPositive((dialog, which) -> {
 							SharedPreferences.Editor editor = preferences.edit();

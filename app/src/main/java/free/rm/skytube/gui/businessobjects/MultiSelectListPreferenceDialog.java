@@ -18,11 +18,11 @@
 package free.rm.skytube.gui.businessobjects;
 
 import android.content.Context;
+import android.view.View;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
-
-import com.afollestad.materialdialogs.MaterialDialog;
 
 import java.util.List;
 import java.util.Set;
@@ -34,10 +34,22 @@ import free.rm.skytube.gui.businessobjects.adapters.MultiSelectListPreferenceAda
 /**
  * A dialog builder that displays a lists items, allows to user to select multiple items and can
  * select/deselect all items.
+ *
+ * <p>Subclasses can optionally show "Add" / "Remove" action buttons below the list by calling
+ * {@link #setupActionButtons(CharSequence, Runnable, CharSequence, Runnable)}.  These buttons
+ * live inside the dialog's custom view (not the dialog button bar), so clicking them does not
+ * dismiss the dialog.</p>
  */
 public class MultiSelectListPreferenceDialog extends SkyTubeMaterialDialog {
 
 	private MultiSelectListPreferenceAdapter listAdapter;
+	private SubsYoutubeImportDialogListBinding binding;
+
+	// Optional action button configuration (applied in buildContentView)
+	private CharSequence addButtonText;
+	private Runnable addButtonAction;
+	private CharSequence removeButtonText;
+	private Runnable removeButtonAction;
 
 
 	public MultiSelectListPreferenceDialog(@NonNull Context context) {
@@ -76,18 +88,78 @@ public class MultiSelectListPreferenceDialog extends SkyTubeMaterialDialog {
 	}
 
 
+	/**
+	 * Configures optional "Add" and "Remove" buttons shown below the list.  Either button can
+	 * be omitted by passing {@code null} for its text.  These buttons are part of the custom
+	 * view, so clicking them does not dismiss the dialog.
+	 *
+	 * @param addText     Text for the "Add" button, or {@code null} to hide it.
+	 * @param onAdd       Action to run when "Add" is clicked.
+	 * @param removeText  Text for the "Remove" button, or {@code null} to hide it.
+	 * @param onRemove    Action to run when "Remove" is clicked.
+	 */
+	protected void setupActionButtons(@Nullable CharSequence addText, @Nullable Runnable onAdd,
+									  @Nullable CharSequence removeText, @Nullable Runnable onRemove) {
+		this.addButtonText = addText;
+		this.addButtonAction = onAdd;
+		this.removeButtonText = removeText;
+		this.removeButtonAction = onRemove;
+	}
+
+
+	/**
+	 * Re-attaches the adapter to the RecyclerView.  Call this after {@link #setItems(List)} to
+	 * refresh the list while the dialog is showing.
+	 */
+	protected void refreshList() {
+		if (binding != null && listAdapter != null) {
+			binding.channelList.setAdapter(listAdapter);
+		}
+	}
+
+
 	@Override
-	public MaterialDialog build() {
-		MaterialDialog materialDialog = super.build();
-		SubsYoutubeImportDialogListBinding binding = SubsYoutubeImportDialogListBinding
-				.bind(materialDialog.getCustomView());
+	protected View buildContentView() {
+		View view = super.buildContentView();
+		if (view != null && listAdapter != null) {
+			binding = SubsYoutubeImportDialogListBinding.bind(view);
 
-		binding.channelList.setAdapter(listAdapter);
-		binding.channelList.setLayoutManager(new LinearLayoutManager(materialDialog.getContext()));
-		binding.selectAllButton.setOnClickListener(view -> listAdapter.selectAll());
-		binding.selectNoneButton.setOnClickListener(view -> listAdapter.selectNone());
+			binding.channelList.setAdapter(listAdapter);
+			binding.channelList.setLayoutManager(new LinearLayoutManager(context));
+			binding.selectAllButton.setOnClickListener(v -> listAdapter.selectAll());
+			binding.selectNoneButton.setOnClickListener(v -> listAdapter.selectNone());
 
-		return materialDialog;
+			// Configure optional action buttons below the list
+			if (addButtonText != null || removeButtonText != null) {
+				binding.actionButtonsRow.setVisibility(View.VISIBLE);
+
+				if (addButtonText != null) {
+					binding.addButton.setText(addButtonText);
+					binding.addButton.setVisibility(View.VISIBLE);
+					binding.addButton.setOnClickListener(v -> {
+						if (addButtonAction != null) {
+							addButtonAction.run();
+						}
+					});
+				} else {
+					binding.addButton.setVisibility(View.GONE);
+				}
+
+				if (removeButtonText != null) {
+					binding.removeButton.setText(removeButtonText);
+					binding.removeButton.setVisibility(View.VISIBLE);
+					binding.removeButton.setOnClickListener(v -> {
+						if (removeButtonAction != null) {
+							removeButtonAction.run();
+						}
+					});
+				} else {
+					binding.removeButton.setVisibility(View.GONE);
+				}
+			}
+		}
+
+		return view;
 	}
 
 

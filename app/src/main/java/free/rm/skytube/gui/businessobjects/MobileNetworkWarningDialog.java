@@ -23,8 +23,6 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 
-import com.afollestad.materialdialogs.MaterialDialog;
-
 import free.rm.skytube.R;
 import free.rm.skytube.app.SkyTubeApp;
 import free.rm.skytube.app.enums.Policy;
@@ -88,25 +86,26 @@ public class MobileNetworkWarningDialog extends SkyTubeMaterialDialog {
 	}
 
 	@Override
-	public MobileNetworkWarningDialog onPositive(@NonNull MaterialDialog.SingleButtonCallback callback) {
+	public MobileNetworkWarningDialog onPositive(@NonNull SingleButtonCallback callback) {
 		this.onPositiveCallback = (dialog, action) -> {
-            if (dialog.isPromptCheckBoxChecked()) {
-                SkyTubeApp.getSettings().setWarningMobilePolicy(Policy.ALLOW);
-            }
-            callback.onClick(dialog, action);
-        };
+			if (isPromptCheckBoxChecked()) {
+				SkyTubeApp.getSettings().setWarningMobilePolicy(Policy.ALLOW);
+			}
+			callback.onClick(dialog, action);
+		};
 		return this;
 	}
 
 	@Override
 	public MobileNetworkWarningDialog onNegativeOrCancel(@NonNull DialogInterface.OnCancelListener callback) {
-		this.onNegativeCallback = (dialog, action) -> {
-		    if (dialog.isPromptCheckBoxChecked()) {
-                SkyTubeApp.getSettings().setWarningMobilePolicy(Policy.BLOCK);
-            }
-            // no need to call the 'callback', as the cancelListener will be called.
-        };
-		this.cancelListener = callback;
+		DialogInterface.OnCancelListener wrapped = (dialog) -> {
+			if (isPromptCheckBoxChecked()) {
+				SkyTubeApp.getSettings().setWarningMobilePolicy(Policy.BLOCK);
+			}
+			callback.onCancel(dialog);
+		};
+		this.onNegativeCallback = (dialog, action) -> wrapped.onCancel(dialog);
+		this.cancelListener = wrapped;
 		return this;
 	}
 
