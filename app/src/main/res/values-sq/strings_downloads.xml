@@ -14,4 +14,14 @@
     <string name="playing_video_file_missing">Videoja po luhet së largëti, ngaqë s’u gjet kartelë e shkarkuar.</string>
     <string name="external_storage_not_available">Që të shkarkohet kartela, së pari akordoni hyrje te depo e jashtme.</string>
     <string name="download">Shkarkim</string>
+    <string name="starting_audio_download">Po shkarkohet audioja e \'%s\'…</string>
+    <string name="audio">Audio</string>
+    <string name="download_unavailable_detailed">S’u shkarkua dot \'%1$s\'.\n\n%2$s\n\nHollësi:\n%3$s</string>
+    <string name="download_notification_channel_name">Shkarkime</string>
+    <string name="download_notification_channel_description">Shfaq ecurinë e shkarkimeve të kartelave</string>
+    <string name="download_notification_progress_aggregate">%1$s / %2$s (%3$d%%)</string>
+    <string name="download_notification_downloaded">%1$s u shkarkua</string>
+    <string name="download_notification_waiting">Po pritet të niset…</string>
+    <string name="download_notification_complete">Shkarkim i plotësuar</string>
+    <string name="download_notification_failed">Shkarkimi dështoi</string>
 </resources>
