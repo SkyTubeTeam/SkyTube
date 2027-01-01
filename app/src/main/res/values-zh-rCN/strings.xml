@@ -46,4 +46,6 @@
     <string name="no_audio_qualities">无音频质量可用</string>
     <string name="no_subtitle_tracks">无字幕可用</string>
     <string name="no_track_manager">无音轨管理器</string>
+    <string name="trending_tab_title">%1$s (%2$s)</string>
+    <string name="trending_source_unavailable">YouTube 不为这个地区提供此服务。在筛选器面板中选择不同的地区或类别。</string>
 </resources>

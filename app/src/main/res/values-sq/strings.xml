@@ -29,4 +29,22 @@
     <string name="video_comments_are_disabled">Komentet për videon të çaktivizuara</string>
     <string name="cleaner_watched_bookmarks">Hiqi faqerojtësit e parë</string>
     <string name="incorrect_pin">PIN i pasaktë</string>
+    <string name="trending_tab_title">%1$s (%2$s)</string>
+    <string name="trending_source_unavailable">YouTube-i s’e ofron këtë shërbim për këtë vend. Zgjidhni një vend, ose kategori tjetër, te paneli i filtrave.</string>
+    <string name="track_selection">Audio/Titra</string>
+    <string name="no_tracks_available">S’ka pjesë</string>
+    <string name="track_off">Off</string>
+    <string name="audio_tab">Audio</string>
+    <string name="subtitles_tab">Titra</string>
+    <string name="audio_language_selector_label">Gjuhë audioje</string>
+    <string name="audio_quality_selector_label">Cilësi audioje</string>
+    <string name="audio_language_unknown">Gjuhë e panjohur</string>
+    <string name="audio_language_translated_pattern">%1$s (Përkthyer)</string>
+    <string name="audio_quality_unknown">Cilësi parazgjedhje</string>
+    <string name="audio_quality_bitrate_bps">%1$d bps</string>
+    <string name="audio_quality_bitrate_kbps">%1$d kbps</string>
+    <string name="subtitle_selector_label">Titra</string>
+    <string name="no_audio_tracks">S’ka pjesë alternative audio</string>
+    <string name="no_audio_qualities">S’ka cilësi audioje</string>
+    <string name="no_subtitle_tracks">S’ka titra</string>
 </resources>
