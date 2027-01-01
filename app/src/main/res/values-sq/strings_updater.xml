@@ -10,4 +10,9 @@
     <string name="update_failure">S’u instalua dot versioni i ri i aplikacionit.</string>
     <string name="downloading">Po shkarkohet…</string>
     <string name="android_too_old">Mjerisht, Android-i juaj është shumë i vjetër për ta përditësuar. Duhet të instaloni dorazi “SkyTube Legacy”!</string>
+    <string name="unable_to_check_for_updates">S’arrihet të kontrollohet për përditësime: %s</string>
+    <string name="update_available_fdroid">Ka gati një version të ri të SkyTube-it. Versioni %s mund të kihet në F-Droid.</string>
+    <string name="update_open_fdroid">Hapni F-Droid-in</string>
+    <string name="fdroid_web_page_opened">Po hapet sajti F-Droid në shfletuesin tuaj. Ju lutemi, instalojeni përditësimin që nga atje.</string>
+    <string name="fdroid_open_failed">S’arrihet të hapet F-Droid. Ju lutemi, instalojeni që nga f-droid.org dhe riprovoni.</string>
 </resources>
