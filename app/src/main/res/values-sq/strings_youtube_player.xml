@@ -16,8 +16,8 @@
     <string name="error_video_streams">S’u pru dot ndonjë nga rrjedhat e videos.</string>
     <string name="error_get_video_desc">S’u soll dot përshkrim videoje.</string>
     <string name="error_invalid_url">URL videoje e pavlefshme: %s</string>
-    <string name="error_downloaded_file_is_corrupted">Videoja e shkarkuar duhet e <b>dëmtuar</b>: <br/> <br/> %s. <br/> <br/> <b>Të fshihet</b> kartela\?</string>
-    <string name="error_video_parse_error">S’u fillua dot videoja: <br/> <br/> %s.</string>
+    <string name="error_downloaded_file_is_corrupted">Videoja e shkarkuar duhet e &lt;b&gt;dëmtuar&lt;/b&gt;: &lt;br&gt; &lt;br&gt; %s. &lt;br&gt; &lt;br&gt; &lt;b&gt;Të fshihet&lt;/b&gt; kartela?</string>
+    <string name="error_video_parse_error">S’u fillua dot videoja: &lt;br&gt; &lt;br&gt; %s.</string>
     <string name="metered_network">Rrjet Me Kuota</string>
     <string name="warning_metered_network_play">Së pari lidhuni me një rrjet pa kuota, për të shmangur pagesa përdorimi të dhënash. Të lihet videoja, sido që të jetë\?</string>
     <string name="warning_metered_network_disable">Mos ripyet më kurrë.</string>
@@ -45,4 +45,8 @@
     <string name="sponsorblock_category_music_offtopic">Seksion jomuzikor</string>
     <string name="sponsorblock_category_intro">Hyrje</string>
     <string name="sponsorblock_category_filler">Mbushës</string>
+    <string name="error_video_age_restricted">kjo video ka kufizime moshe dhe YouTube-i kërkon doemos hyrje në llogari, çka SkyTube-i s’e mbulon</string>
+    <string name="error_video_login_required">YouTube-i kërkon doemos hyrje në llogari për këtë video, çka SkyTube-i s’e mbulon</string>
+    <string name="error_video_captcha_required">YouTube-i kërkon doemos një verifikim me <em>captcha</em>, çka SkyTube-i s’e mbulon</string>
+    <string name="video_quality">Cilësi Videoje</string>
 </resources>
