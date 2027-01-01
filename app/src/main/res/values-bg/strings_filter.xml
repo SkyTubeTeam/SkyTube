@@ -1,4 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="trending_source_trending">Набиращи популярност</string>
+    <string name="filter_menu_title">Филтриране</string>
+    <string name="filter_drawer_title">Филтриране на видеата</string>
+    <string name="filter_no_matches">Няма видеа отговарящи на текущите филтри. Променете или нулирайте филтрите в страничния панел.</string>
+    <string name="filter_published_before">Публикувани преди дата</string>
+    <string name="filter_any_date">Която и да е дата</string>
+    <string name="filter_unwatched_only">Само неизгледани видеа</string>
+    <string name="filter_partially_watched_only">Само частично гледани видеа</string>
+    <string name="filter_duration">Продължителност на видеото</string>
+    <string name="filter_any_duration">Каквато и да е</string>
+    <string name="filter_shorter_than">По-къси от</string>
+    <string name="filter_longer_than">По-дълги от</string>
+    <string name="filter_title_contains">Заглавието съдържа</string>
+    <string name="filter_reset">Нулиране</string>
+    <string name="filter_reset_filters">Нулиране на филтрите</string>
+    <string name="filter_show_filters">Показване на филтрите</string>
+    <string name="trending_filter_title">Настройки за набиращи популярност</string>
+    <string name="trending_filter_category">Категория</string>
+    <string name="trending_filter_country">Държава</string>
+    <string name="trending_source_podcasts">Подкасти</string>
+    <string name="trending_source_gaming">Игри</string>
+    <string name="trending_source_movies_and_shows">Трейлъри за филми и сериали</string>
+    <string name="trending_source_music">Музика</string>
 </resources>
