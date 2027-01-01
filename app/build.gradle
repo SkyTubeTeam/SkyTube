@@ -276,7 +276,7 @@ androidComponents {
         variant.outputs.each { output ->
             def flavor = variant.flavorName
             if (flavor) {
-                output.outputFileName.set("${project.parent.name}-${flavor.capitalize()}-${android.defaultConfig.versionName}.apk")
+                output.outputFileName.set("SkyTube-${flavor.capitalize()}-${android.defaultConfig.versionName}.apk")
             }
         }
         tasks.matching { it.name == "assemble${variant.name.capitalize()}" }.configureEach {
