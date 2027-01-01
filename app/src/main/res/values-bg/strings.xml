@@ -46,4 +46,6 @@
     <string name="no_audio_qualities">Няма налични възможности за качество на аудиото</string>
     <string name="no_subtitle_tracks">Няма налични надписи</string>
     <string name="no_track_manager">Няма система за управление на пътечките</string>
+    <string name="trending_tab_title">%1$s (%2$s)</string>
+    <string name="trending_source_unavailable">YouTube не предоставя тази услуга в тази държава. Изберете друга държава или категория в панела за филтриране.</string>
 </resources>
