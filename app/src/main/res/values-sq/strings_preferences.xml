@@ -186,4 +186,7 @@
     <string name="pref_title_import_subs_opml">Importo Pajtime nga OPML</string>
     <string name="pref_summary_import_subs_opml">Importoni pajtimet tuaja nga një kartelë OPML.</string>
     <string name="opml_file_picker_title">Përzgjidhni Kartelë OPML</string>
+    <string name="pref_title_feed_notification">Njoftim i Automatizuar Prurjeje</string>
+    <string name="privacy_control_title">Veçori privatësie</string>
+    <string name="privacy_control_message">SkyTube-i ofron këto veçori thellimi privatësie. Përdorni butonat më poshtë për t’i aktivizuar, ose çaktivizuar ato.</string>
 </resources>
