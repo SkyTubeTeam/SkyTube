@@ -46,4 +46,6 @@
     <string name="track_off">Väljas</string>
     <string name="no_track_manager">Video sisuhaldust pole saadaval</string>
     <string name="no_tracks_available">Ühtegi heli- või subtiitrite riba pole saadaval</string>
+    <string name="trending_tab_title">%1$s (%2$s)</string>
+    <string name="trending_source_unavailable">YouTube ei paku antud teenust selles riigis. Vali filtripaneelilt muu kategooria või riik.</string>
 </resources>
