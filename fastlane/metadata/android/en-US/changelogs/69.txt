@@ -1,0 +1,5 @@
+* Add new trending categories: podcasts, gaming, music and movie trailers
+* Block videos by keywords with the video blocker
+* Improved stream selection with per-format options (WebM, MP4, M4A, Opus)
+* More detailed error dialogs when playback fails
+* Fix a crash in the download service on older Android versions
