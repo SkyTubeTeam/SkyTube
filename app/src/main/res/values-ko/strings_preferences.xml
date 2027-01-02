@@ -38,7 +38,6 @@
     <string name="pref_video_download_minimum_resolution_title">동영상 다운로드 시 최소 해상도</string>
     <string name="pref_key_video_quality_title">동영상 품질 선택</string>
     <string name="pref_key_video_quality_for_downloads_title">동영상 다운로드 시 화질 선택</string>
-    <string name="pref_key_use_newer_formats_title">새로운 동영상 포맷을 시도해보세요</string>
     <string name="pref_channels_filter_category">채널 필터</string>
     <string name="pref_title_channel_filter_method">채널 걸러내기 방법</string>
     <string name="pref_summary_channel_filter_method">채널 필터링 방법 선택: %s</string>
@@ -107,7 +106,6 @@
     <string name="pref_video_blocker_category">동영상 차단기</string>
     <string name="pref_summary_playback_speed">기본 재생 속도:%s</string>
     <string name="pref_title_playback_speed">기본 재생 속도</string>
-    <string name="pref_key_use_newer_formats_summary">지원되지 않는 구형 Android 버전에서는 동영상과 소리가 저하될 수 있습니다.</string>
     <string name="pref_popup_title_video_download_folder">폴더 선택</string>
     <string name="pref_summary_download_to_separate_directories">채널 이름으로 된 폴더에 동영상을 저장합니다.</string>
     <string name="pref_summary_use_dislike_api">returnyoutubedislike.com을 이용해 싫어요 수를 복원합니다</string>

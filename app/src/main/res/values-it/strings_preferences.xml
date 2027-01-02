@@ -156,8 +156,6 @@
     <string name="pref_title_minimum_res">Risoluzione più bassa</string>
     <string name="pref_summary_maximum_res">Seleziona la risoluzione più alta: %s</string>
     <string name="pref_title_maximum_res">Risoluzione più alta</string>
-    <string name="pref_key_use_newer_formats_summary">L\'audio e il video potrebbero risentirne nelle vecchie versioni di Android senza supporto.</string>
-    <string name="pref_key_use_newer_formats_title">Prova i formati video più recenti</string>
     <string name="pref_title_enable_sponsorblock">Abilita SponsorBlock</string>
     <string name="pref_sponsorblock_category">SponsorBlock</string>
     <string name="pref_summary_open_issue">Suggerisci un\'idea o segnala un bug.</string>

@@ -144,8 +144,6 @@
     <string name="pref_summary_default_content_country">Tampilkan konten yang ditujukan untuk negara ini: %s</string>
     <string name="pref_title_default_content_country">Lokasi konten</string>
     <string name="system_default_country">Sistem</string>
-    <string name="pref_key_use_newer_formats_summary">Suara dan video mungkin bermasalah pada versi Android lama yang belum didukung.</string>
-    <string name="pref_key_use_newer_formats_title">Coba format Video terbaru</string>
     <string name="pref_title_open_issue">Buka sebuah masalah</string>
     <string name="pref_summary_open_issue">menyarankan sebuah ide atau lapor sebuah bug.</string>
     <string name="pref_title_use_dislike_api">Kembalikan kounter dislike</string>

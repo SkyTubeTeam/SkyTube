@@ -72,7 +72,6 @@
     <string name="pref_summary_lang_detection_video_filtering">Използва много ресурси за определяне на езика във видеата, и съответно за блокиране на онези, които не са на предпочитаните от Вас езици.</string>
     <string name="pref_summary_preferred_languages">Изберете предпочитаните си езици.</string>
     <string name="pref_summary_dislikes_filter">Да не се показват видеа с голям брой нехаресвания: %s</string>
-    <string name="pref_key_use_newer_formats_summary">По-старите версии на Андроид не поддържат всички формати за звук и видео.</string>
     <string name="channel_already_whitelisted">Каналът вече е добавен в списъка с разрешени.</string>
     <string name="pref_title_dislikes_filter">Нехаресвания</string>
     <string name="pref_title_license">Свободен лиценз тип „Копилефт“</string>
@@ -132,7 +131,6 @@
     <string name="add">Добавяне</string>
     <string name="pref_summary_enable_sponsorblock">Автоматично пропускане на частите от видеата, представящи спонсорите, насочващи зрителя към действия и още</string>
     <string name="pref_summary_low_views_filter">Да не се показват видеа с малко гледания: %s</string>
-    <string name="pref_key_use_newer_formats_title">Опитайте новите формати за видеата</string>
     <string name="pref_summary_screen_orientation">Ориентация на видео плейъра: %s</string>
     <string name="pref_title_channel_blacklist">Списък с блокирани канали</string>
     <string name="pref_playback_status_cleared">Състоянието на възпроизвеждане е изчистено.</string>

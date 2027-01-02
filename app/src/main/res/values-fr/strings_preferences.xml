@@ -182,8 +182,6 @@
     <string name="pref_title_minimum_res">Résolution la plus basse</string>
     <string name="pref_summary_maximum_res">Sélectionnez la résolution la plus élevée : %s</string>
     <string name="pref_title_maximum_res">Résolution la plus élevée</string>
-    <string name="pref_key_use_newer_formats_summary">La qualité du son et de la vidéo peut être diminuée sur les anciennes versions d\'Android sans prise en charge.</string>
-    <string name="pref_key_use_newer_formats_title">Essayez des formats vidéo plus récents</string>
     <string name="pref_general">Général</string>
     <string name="pref_sponsorblock_category">SponsorBlock</string>
     <string name="pref_title_credit_sponsorblock">Crédits</string>

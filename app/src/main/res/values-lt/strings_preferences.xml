@@ -31,8 +31,6 @@
     <string name="preferences">Nustatymai</string>
     <string name="pref_category_download_resolutions">Vaizdo įrašų raiška atsisiuntimui</string>
     <string name="pref_category_video_resolutions">Vaizdo įrašų raiška</string>
-    <string name="pref_key_use_newer_formats_title">Išbandyti naujesnius vaizdo įrašų formatus</string>
-    <string name="pref_key_use_newer_formats_summary">Senose „Android“ versijose be palaikymo gali nukentėti garsas ir vaizdas.</string>
     <string name="pref_title_lang_detection_video_filtering">Vaizdo įrašų kalbos filtras</string>
     <string name="pref_summary_lang_detection_video_filtering">Naudokite daug išteklių, kad aptiktumėte vaizdo įrašo kalbą ir užblokuotumėte nepageidautiną (-as) kalbą (-as).</string>
     <string name="setting_updated">Atnaujinkite vaizdo įrašus, kad galėtumėte naudoti naują nustatymą.</string>

@@ -124,9 +124,7 @@
     <string name="pref_key_video_quality_summary">Optimalizovat pro: %s</string>
     <string name="pref_key_video_quality_metered_title">Kvalita videa na zpoplatněném připojení</string>
     <string name="pref_key_video_quality_for_downloads_title">Volba kvality videí pro stahování</string>
-    <string name="pref_key_use_newer_formats_title">Zkusit novější formáty videí</string>
     <string name="pref_key_video_quality_for_downloads_summary">Optimalizovat pro: %s</string>
-    <string name="pref_key_use_newer_formats_summary">Zvuk a video může zlobit na starších verzích Android bez podpory.</string>
     <string name="pref_title_playback_speed">Výchozí rychlost přehrávání</string>
     <string name="pref_title_channel_blacklist">Seznam blokovaných kanálů</string>
     <string name="channel_blacklist_updated">Obnovte videa pro použití nového seznamu blokovaných kanálů.</string>

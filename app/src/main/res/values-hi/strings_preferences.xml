@@ -26,7 +26,6 @@
     <string name="pref_key_video_quality_for_downloads_summary">%s के लिए ऑप्टिमाइज़ करें</string>
     <string name="pref_key_video_quality_title">वीडियो कुआलिटी चयन</string>
     <string name="pref_key_video_quality_metered_title">मीटर्ड पर वीडियो कुआलिटी चयन</string>
-    <string name="pref_key_use_newer_formats_summary">समर्थन के बिना Android के पुराने संस्करणों पर ध्वनि और वीडियो प्रभावित हो सकते हैं।</string>
     <string name="channel_blacklist_updated">नए चैनल इनकार सूची को लागू करने के लिए वीडियो रिफ्रेश करें।</string>
     <string name="pref_summary_channel_filter_method">चैनल फ़िल्टरिंग विधि चुनें: %s</string>
     <string name="channel_blacklist_update_failure">दिए गए चैनल(स) को इनकार सूची से नहीं निकाला जा सका…</string>
@@ -102,7 +101,6 @@
     <string name="pref_key_video_quality_summary">%s के लिए ऑप्टिमाइज़ करें</string>
     <string name="pref_key_video_quality_metered_summary">%s के लिए ऑप्टिमाइज़ करें</string>
     <string name="pref_key_video_quality_for_downloads_title">डाउनलोड के लिए वीडियो कुआलिटी चयन</string>
-    <string name="pref_key_use_newer_formats_title">नए वीडियो फार्मेटों का प्रयास करें</string>
     <string name="pref_title_playback_speed">डिफ़ॉल्ट प्लेबैक गति</string>
     <string name="pref_summary_playback_speed">डिफ़ॉल्ट प्लेबैक गति: %s</string>
     <string name="pref_video_blocker_category">वीडियो ब्लॉकर</string>

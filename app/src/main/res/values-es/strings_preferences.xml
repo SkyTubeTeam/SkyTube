@@ -156,8 +156,6 @@
     <string name="pref_summary_default_content_country">Mostrar contenido destinado a este país: %s</string>
     <string name="pref_title_default_content_country">Contenido de pais por defecto</string>
     <string name="system_default_country">Sistema</string>
-    <string name="pref_key_use_newer_formats_summary">El sonido y el vídeo pueden sufrir en versiones antiguas de Android sin soporte.</string>
-    <string name="pref_key_use_newer_formats_title">Intentar nuevos formatos de vídeo</string>
     <string name="pref_summary_enable_sponsorblock">Omita automáticamente segmentos de video dedicados a patrocinadores, recordatorios de interacción y más</string>
     <string name="pref_sponsorblock_category">Patrocinadores</string>
     <string name="pref_general">General</string>

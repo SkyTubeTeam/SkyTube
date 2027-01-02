@@ -161,8 +161,6 @@
     <string name="system_default_country">Rendszer</string>
     <string name="pref_summary_default_content_country">Ennek az országnak szánt tartalmak megjelenítése: %s</string>
     <string name="pref_title_default_content_country">A tartalom alapértelmezett országa</string>
-    <string name="pref_key_use_newer_formats_title">Próbáljon ki újabb videóformátumokat</string>
-    <string name="pref_key_use_newer_formats_summary">A hang és a kép a régi Android verziókon nem támogatott.</string>
     <string name="pref_sponsorblock_category">SzponzorBlokk</string>
     <string name="pref_general">Általános</string>
     <string name="pref_details">Részletek</string>

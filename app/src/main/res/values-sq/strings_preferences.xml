@@ -31,7 +31,6 @@
     <string name="pref_key_video_quality_metered_title">Përzgjedhje Cilësie Videoje në Rrjete Me Kuota</string>
     <string name="pref_key_video_quality_metered_summary">Optimizoje për: %s</string>
     <string name="pref_key_video_quality_for_downloads_summary">Optimizoje për: %s</string>
-    <string name="pref_key_use_newer_formats_title">Provoni formate më të rinj Videosh</string>
     <string name="pref_video_blocker_category">Bllokues Videosh</string>
     <string name="unblock">Zhbllokoje</string>
     <string name="block">Bllokoje</string>
@@ -154,7 +153,6 @@
 \nKy program jepet me shpresën se do të jetë i dobishëm, por PA NDONJË GARANCI; madje as edhe garancinë e nënkuptuar të TREGTUESHMËRISË, apo TË TË QENIT I PËRSHTATSHËM PËR NJË QËLLIM TË CAKTUAR. Për më tepër hollësi, shihni GNU General Public License.
 \n
 \nDuhet të keni marrë një kopje të licencës GNU General Public License tok me këtë program. Nëse jo, shihni &lt;https://www.gnu.org/licenses/&gt;</string>
-    <string name="pref_key_use_newer_formats_summary">Në versione të vjetër, të pambuluar të Android-it, cilësia e zërit dhe videos mund të ketë probleme.</string>
     <string name="setting_updated">Që të përdoret rregullimi i ri, rifreskoni videot.</string>
     <string name="pref_playback_status_cleared">Gjendja e luajtjes u spastrua.</string>
     <string name="pref_title_app_language">Gjuhë Aplikacioni</string>

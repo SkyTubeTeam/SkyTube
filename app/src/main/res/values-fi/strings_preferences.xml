@@ -57,8 +57,6 @@
     <string name="pref_channels_filter_category">Kanavan suodattimet</string>
     <string name="pref_summary_enable_video_blocker">Videon estäjä.</string>
     <string name="pref_video_blocker_category">Videon estäjä</string>
-    <string name="pref_key_use_newer_formats_summary">Ääni ja video voivat kärsiä vanhoissa Android-versioissa ilman tukea.</string>
-    <string name="pref_key_use_newer_formats_title">Kokeile uudempia videoformaatteja</string>
     <string name="pref_key_video_quality_for_downloads_summary">Optimoi muotoon: %s</string>
     <string name="pref_key_video_quality_for_downloads_title">Videon laadun valinta latauksille</string>
     <string name="pref_key_video_quality_metered_summary">Optimoi muotoon: %s</string>

@@ -156,8 +156,6 @@
     <string name="pref_title_minimum_res">Niedrigste Auflösung</string>
     <string name="pref_summary_maximum_res">Wählen Sie die höchste Auflösung: %s</string>
     <string name="pref_title_maximum_res">Höchste Auflösung</string>
-    <string name="pref_key_use_newer_formats_summary">Ton und Video könnte unter alten Androidversionen ohne Unterstützung leiden.</string>
-    <string name="pref_key_use_newer_formats_title">Verwende neuere Videoformate</string>
     <string name="pref_summary_sponsorblock_category_list">Wählen Sie Kategorien zum Überspringen aus</string>
     <string name="pref_summary_enable_sponsorblock">Auto-Überspringen von Videosegmenten, welche gesponsored und/oder Interaktionerinnerungen sind und viele weitere</string>
     <string name="pref_sponsorblock_category">SponsorBlock</string>
