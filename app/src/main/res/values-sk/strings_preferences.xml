@@ -93,8 +93,6 @@
     <string name="pref_key_video_quality_title">Výber kvality videa</string>
     <string name="pref_key_video_quality_for_downloads_title">Výber kvality sťahovaného videa</string>
     <string name="pref_key_video_quality_metered_title">Výber kvality videa v meranej sieti</string>
-    <string name="pref_key_use_newer_formats_title">Skúsiť novšie formáty videa</string>
-    <string name="pref_key_use_newer_formats_summary">Na starších verziách systému Android bez podpory nemusia zvuk a video fungovať.</string>
     <string name="pref_title_playback_speed">Predvolená rýchlosť prehrávania</string>
     <string name="pref_summary_playback_speed">Predvolená rýchlosť prehrávania: %s</string>
     <string name="pref_video_blocker_category">Blokátor videa</string>

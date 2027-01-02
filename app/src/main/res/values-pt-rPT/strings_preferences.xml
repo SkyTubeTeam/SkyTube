@@ -156,8 +156,6 @@
     <string name="pref_summary_default_content_country">Mostrar conteúdo criado para este país: %s</string>
     <string name="pref_title_default_content_country">País padrão do conteúdo</string>
     <string name="system_default_country">Sistema</string>
-    <string name="pref_key_use_newer_formats_summary">O som e a imagem podem sofrer degradação em versões Android antigas.</string>
-    <string name="pref_key_use_newer_formats_title">Experimentar novos formatos</string>
     <string name="pref_sponsorblock_category">SponsorBlock</string>
     <string name="pref_title_credit_sponsorblock">Créditos</string>
     <string name="pref_summary_credit_sponsorblock">Utilizar dados SponsorBlock de https://sponsor.ajay.app</string>

@@ -92,8 +92,6 @@
     <string name="pref_video_download_minimum_resolution_title">Resolução mais baixa de download de vídeo</string>
     <string name="pref_video_download_minimum_resolution_summary">Os downloads de vídeos serão de pelo menos %s</string>
     <string name="pref_key_video_quality_for_downloads_summary">Otimize para: %s</string>
-    <string name="pref_key_use_newer_formats_summary">O som e o vídeo podem sofrer distorções em versões antigas do Android sem suporte.</string>
-    <string name="pref_key_use_newer_formats_title">Tentar novos formatos de video</string>
     <string name="pref_title_playback_speed">Velocidade padrão de reprodução</string>
     <string name="pref_summary_playback_speed">Velocidade padrão de reprodução: %s</string>
     <string name="pref_video_blocker_category">Bloqueador de vídeo</string>

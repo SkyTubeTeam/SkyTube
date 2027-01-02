@@ -40,7 +40,6 @@
     <string name="pref_summary_enable_sponsorblock">Sponsorlara, qarşılıqlı əlaqə xatırlatmalarına və daha çox şeyə həsr olunmuş video seqmentlərini avtomatik ötür</string>
     <string name="pref_key_video_quality_title">Video Keyfiyyəti Seçimi</string>
     <string name="pref_key_video_quality_metered_summary">Bunun üçün optimallaşdırın: %s</string>
-    <string name="pref_key_use_newer_formats_summary">Dəstəklənməyən köhnə Android versiyalarında səs və video problemi yarana bilər.</string>
     <string name="pref_summary_enable_video_blocker">Video Əngəlləyici.</string>
     <string name="pref_channels_filter_category">Kanal Filtrləri</string>
     <string name="pref_title_channel_whitelist">Kanal İcazə Siyahısı</string>
@@ -107,7 +106,6 @@
     <string name="pref_key_video_quality_metered_title">Ölçülmüş Bağlantıda Video Keyfiyyəti Seçimi</string>
     <string name="pref_key_video_quality_for_downloads_title">Endirmələr üçün Video Keyfiyyət Seçimi</string>
     <string name="pref_key_video_quality_for_downloads_summary">Bunun üçün optimallaşdırın: %s</string>
-    <string name="pref_key_use_newer_formats_title">Daha yeni Video formatlarını sınayın</string>
     <string name="pref_video_blocker_category">Video Əngəlləyici</string>
     <string name="pref_title_channel_filter_method">Kanal Filtri Üsulu</string>
     <string name="pref_summary_channel_filter_method">Kanal filtrləmə üsulunu seçin: %s</string>

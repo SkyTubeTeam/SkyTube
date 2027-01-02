@@ -27,7 +27,6 @@
     <string name="pref_key_video_quality_summary">இவற்றுக்கு உகந்ததாக்கவும்: %s</string>
     <string name="pref_key_video_quality_metered_summary">இவற்றுக்கு உகந்ததாக்கவும்: %s</string>
     <string name="pref_key_video_quality_for_downloads_title">பதிவிறக்கங்களுக்கான வீடியோ தர தேர்வு</string>
-    <string name="pref_key_use_newer_formats_title">புதிய வீடியோ வடிவங்களை முயற்சிக்கவும்</string>
     <string name="pref_summary_channel_filter_method">சேனல் வடிகட்டுதல் முறையைத் தேர்ந்தெடு: %s</string>
     <string name="setting_updated">புதிய அமைப்பைப் பயன்படுத்த வீடியோக்களைப் புதுப்பிக்கவும்.</string>
     <string name="pref_summary_low_views_filter">குறைந்த பார்வைகளைக் கொண்ட வீடியோக்களை வடிகட்டவும்: %s</string>
@@ -144,7 +143,6 @@
     <string name="pref_key_video_quality_for_downloads_summary">இவற்றுக்கு உகந்ததாக்கவும்: %s</string>
     <string name="pref_key_video_quality_metered_title">மீட்டரில் வீடியோ தரத் தேர்வு</string>
     <string name="pref_summary_playback_speed">இயல்புநிலை பின்னணி வேகம்: %s</string>
-    <string name="pref_key_use_newer_formats_summary">ஆதரவு இல்லாமல் பழைய ஆண்ட்ராய்டு பதிப்புகளில் ஒலி மற்றும் வீடியோ பாதிக்கப்படலாம்.</string>
     <string name="pref_title_playback_speed">இயல்புநிலை பின்னணி வேகம்</string>
     <string name="pref_summary_channel_blacklist">தடுக்கப்பட்ட சேனல்களின் பட்டியல்.</string>
     <string name="channel_blacklist_updated">புதிய சேனல் மறுப்பு பட்டியலைப் பயன்படுத்த வீடியோக்களைப் புதுப்பிக்கவும்.</string>

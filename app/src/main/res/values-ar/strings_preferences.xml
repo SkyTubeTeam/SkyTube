@@ -140,7 +140,6 @@
     <string name="pref_key_video_quality_for_downloads_summary">تحسين ل: %s</string>
     <string name="pref_key_video_quality_title">اختيار جودة الفيديو</string>
     <string name="pref_key_video_quality_summary">تحسين ل: %s</string>
-    <string name="pref_key_use_newer_formats_title">جرب تنسيقات فيديو أحدث</string>
     <string name="pref_summary_minimum_res_metered">حدد أقل دقة عند البث عبر شبكة محدودة: %s</string>
     <string name="pref_title_maximum_res_metered">أعلى دقة للشبكة المقننة</string>
     <string name="pref_category_download_resolutions">دقة الفيديو للتنزيل</string>
@@ -170,7 +169,6 @@
     <string name="pref_summary_maximum_res_metered">حدد الدقة القصوى عند البث عبر شبكة محدودة: %s</string>
     <string name="pref_title_metered_network_usage">استخدام الشبكة المقننة</string>
     <string name="pref_summary_metered_network_usage">اذا تفعل إذا كنت تستخدم شبكة مقننة لتنزيل / مشاهدة مقاطع الفيديو: %s</string>
-    <string name="pref_key_use_newer_formats_summary">قد يتأثر الصوت والفيديو في إصدارات أندرويد القديمة دون دعم.</string>
     <string name="pref_summary_enable_sponsorblock">تخطي مقاطع الفيديو تلقائيًا المخصصة للرعاة وتذكيرات التفاعل والمزيد</string>
     <string name="pref_title_sponsorblock_category_list">تخطي الشرائح</string>
     <string name="pref_title_app_language">لغة التطبيق</string>

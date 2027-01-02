@@ -129,7 +129,6 @@
     <string name="pref_disable_search_history_deleted">Το ιστορικό αναζήτησης διαγράφτηκε.</string>
     <string name="pref_key_video_quality_title">Επιλογή ποιότητας βίντεο</string>
     <string name="pref_key_video_quality_metered_summary">Βελτιστοποίησε για: %s</string>
-    <string name="pref_key_use_newer_formats_summary">Η επίδοση του ήχου και της εικόνας ενδέχεται να υποφέρει σε παλιότερες εκδόσεις Android που δεν το υποστηρίζουν.</string>
     <string name="pref_title_playback_speed">Προεπιλεγμένη ταχύτητα αναπαραγωγής</string>
     <string name="channel_whitelist_update_failure">Απέτυχε η προσθήκη του καναλιού στην λίστα επιτρεπόμενων καναλιών.</string>
     <string name="pref_summary_disable_search_history">Εκκαθαρίζει και απενεργοποιεί το ιστορικό αναζήτησης.</string>

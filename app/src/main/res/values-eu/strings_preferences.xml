@@ -144,8 +144,6 @@
     <string name="pref_summary_default_content_country">Erakuts ezazu edukia herrialde honetarako zuzendua: %s</string>
     <string name="pref_title_default_content_country">Ez-betetzea herrialdea asebete</string>
     <string name="system_default_country">Sistema</string>
-    <string name="pref_key_use_newer_formats_summary">Soinuak eta bideoak jasan ditzakete Android bertsio zaharretan laguntzarik gabe.</string>
-    <string name="pref_key_use_newer_formats_title">Bideo formato berriagoak saiatu</string>
     <string name="pref_sponsorblock_category">Babesleak</string>
     <string name="pref_general">Orokorra</string>
     <string name="pref_details">Xehetasunak</string>
