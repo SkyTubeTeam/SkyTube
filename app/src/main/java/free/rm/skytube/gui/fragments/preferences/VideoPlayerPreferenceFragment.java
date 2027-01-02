@@ -19,6 +19,7 @@ package free.rm.skytube.gui.fragments.preferences;
 
 import android.content.SharedPreferences;
 import android.content.res.XmlResourceParser;
+import android.os.Build;
 
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.os.LocaleListCompat;
@@ -50,6 +51,8 @@ public class VideoPlayerPreferenceFragment extends BasePreferenceFragment {
 	protected void showPreferencesInternal(String rootKey) {
 		addPreferencesFromResource(R.xml.preference_video_player);
 
+		hideUnsupportedFormatPreferences();
+
 		Preference creditsPref = findPreference(getString(R.string.pref_key_switch_volume_and_brightness));
 		creditsPref.setOnPreferenceClickListener(preference -> {
 			SkyTubeApp.getSettings().showTutorialAgain();
@@ -58,6 +61,25 @@ public class VideoPlayerPreferenceFragment extends BasePreferenceFragment {
 
 		configureCountrySelector();
 		configureLanguageSelector();
+	}
+
+	/**
+	 * Hides the format switches for formats this device cannot decode (VP9/WebM video and Opus
+	 * audio require API 21+), so the user is not offered switches that would change nothing.
+	 */
+	private void hideUnsupportedFormatPreferences() {
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+			return;
+		}
+		hidePreference(R.string.pref_key_allow_webm);
+		hidePreference(R.string.pref_key_allow_opus);
+	}
+
+	private void hidePreference(int keyRes) {
+		Preference pref = findPreference(getString(keyRes));
+		if (pref != null) {
+			pref.setVisible(false);
+		}
 	}
 
     private List<String> getLanguages() {

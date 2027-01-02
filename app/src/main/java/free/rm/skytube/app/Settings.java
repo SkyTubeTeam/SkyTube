@@ -24,9 +24,12 @@ import android.os.Environment;
 import androidx.annotation.StringRes;
 import androidx.preference.PreferenceManager;
 
+import org.schabi.newpipe.extractor.MediaFormat;
+
 import java.io.File;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
@@ -67,7 +70,6 @@ public class Settings {
         setDefault(sharedPreferences, R.string.pref_key_video_quality, VideoQuality.BEST_QUALITY.name());
         setDefault(sharedPreferences, R.string.pref_key_video_quality_for_downloads, VideoQuality.BEST_QUALITY.name());
         setDefault(sharedPreferences, R.string.pref_key_video_quality_on_mobile, VideoQuality.LEAST_BANDWIDTH.name());
-        setDefault(sharedPreferences, R.string.pref_key_use_newer_formats, Build.VERSION.SDK_INT > 16);
         setDefault(sharedPreferences, R.string.pref_key_playback_speed, "1.0");
         setDefault(sharedPreferences, R.string.pref_key_hide_tabs, new HashSet<>());
         setDefault(sharedPreferences, R.string.pref_key_default_tab_name, MainFragment.MOST_POPULAR_VIDEOS_FRAGMENT);
@@ -248,16 +250,69 @@ public class Settings {
             quality = VideoQuality.valueOf(qualityValue);
         }
 
-        boolean useNewFormats = prefs.getBoolean(SkyTubeApp.getStr(R.string.pref_key_use_newer_formats), false);
+        Set<MediaFormat> allowedFormats = EnumSet.noneOf(MediaFormat.class);
+        if (isWebMEnabled()) {
+            allowedFormats.add(MediaFormat.WEBM);
+        }
+        if (isMpeg4Enabled()) {
+            allowedFormats.add(MediaFormat.MPEG_4);
+            allowedFormats.add(MediaFormat.v3GPP);
+        }
+        if (isM4aEnabled()) {
+            allowedFormats.add(MediaFormat.M4A);
+        }
+        if (isOpusEnabled()) {
+            allowedFormats.add(MediaFormat.WEBMA_OPUS);
+            allowedFormats.add(MediaFormat.OPUS);
+        }
 
-        // Downloads can also use the video-only streams (the audio is fetched as a separate file).
-        // Playback additionally honours the audio language selected by the user.
-        return new StreamSelectionPolicy(!forDownload && useNewFormats, maxResolution, minResolution, quality,
+        // Video-only streams are allowed here (the audio comes as a separate stream); players
+        // that cannot play separate audio (V1 player, Chromecast) override this with
+        // withAllowVideoOnly(false).  Playback additionally honours the audio language selected
+        // by the user; downloads always use the original audio track.
+        return new StreamSelectionPolicy(true, maxResolution, minResolution, quality, Build.VERSION.SDK_INT, allowedFormats,
                 forDownload ? null : getPreferredAudioTrack());
     }
 
     public StreamSelectionPolicy getDesiredVideoResolution(boolean forDownload) {
         return getDesiredVideoResolution(forDownload, SkyTubeApp.isActiveNetworkMetered());
+    }
+
+    /**
+     * Returns whether WebM video streams may be used.  VP9 in WebM needs API 21+ to decode, so
+     * this is always false below that, whatever the stored preference says.  The default
+     * (enabled) is resolved here instead of being persisted, so that a backup restored on a
+     * device with a different API level gets that device's default rather than the old one.
+     */
+    public boolean isWebMEnabled() {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP
+                && getSharedPreferences().getBoolean(SkyTubeApp.getStr(R.string.pref_key_allow_webm), true);
+    }
+
+    /**
+     * Returns whether MPEG-4 video streams may be used.  H.264 decodes on every API level, so
+     * there is no API check; AV1 streams inside the container are filtered separately by the
+     * codec check in {@link StreamSelectionPolicy}.
+     */
+    public boolean isMpeg4Enabled() {
+        return getSharedPreferences().getBoolean(SkyTubeApp.getStr(R.string.pref_key_allow_mpeg4), true);
+    }
+
+    /**
+     * Returns whether M4A (AAC) audio streams may be used; decodable on every API level.
+     */
+    public boolean isM4aEnabled() {
+        return getSharedPreferences().getBoolean(SkyTubeApp.getStr(R.string.pref_key_allow_m4a), true);
+    }
+
+    /**
+     * Returns whether Opus audio streams may be used.  Opus needs API 21+ to decode, so this is
+     * always false below that; the default is resolved here, not persisted (see
+     * {@link #isWebMEnabled()}).
+     */
+    public boolean isOpusEnabled() {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP
+                && getSharedPreferences().getBoolean(SkyTubeApp.getStr(R.string.pref_key_allow_opus), true);
     }
 
     public boolean isDisableSearchHistory() {
@@ -484,6 +539,7 @@ public class Settings {
     }
 
     // Track preference keys
+    /** Preferred audio language code (for example "en"); same key as the new SkyTube app, so backups carry it over. */
     private static final String PREF_KEY_PREFERRED_AUDIO_TRACK = "preferred_audio_track";
     private static final String PREF_KEY_PREFERRED_AUDIO_QUALITY = "preferred_audio_quality";
     private static final String PREF_KEY_PREFERRED_SUBTITLE_TRACK = "preferred_subtitle_track";

@@ -47,33 +47,54 @@ public class StreamSelectionPolicy {
     private final VideoResolution maxResolution;
     private final VideoResolution minResolution;
     private final VideoQuality videoQuality;
+    private final int sdkInt;
+    private final Set<MediaFormat> allowedFormats;
     private final boolean allowHlsFallback;
     private final String preferredAudioLanguage;
 
+    /**
+     * Formats allowed when no explicit set is given: the video formats this policy has always
+     * supported, plus every audio format (audio streams were never format-filtered before).
+     */
+    private static final Set<MediaFormat> DEFAULT_ALLOWED_FORMATS = EnumSet.of(
+            MediaFormat.MPEG_4, MediaFormat.v3GPP, MediaFormat.WEBM,
+            MediaFormat.M4A, MediaFormat.WEBMA, MediaFormat.MP3, MediaFormat.MP2, MediaFormat.OPUS,
+            MediaFormat.OGG, MediaFormat.WEBMA_OPUS, MediaFormat.AIFF, MediaFormat.AIF,
+            MediaFormat.WAV, MediaFormat.FLAC, MediaFormat.ALAC);
+
     public StreamSelectionPolicy(boolean allowVideoOnly, VideoResolution maxResolution, VideoResolution minResolution, VideoQuality videoQuality) {
-        this(allowVideoOnly, maxResolution, minResolution, videoQuality, false, null);
+        this(allowVideoOnly, maxResolution, minResolution, videoQuality, Integer.MAX_VALUE, DEFAULT_ALLOWED_FORMATS, false, null);
     }
 
-    public StreamSelectionPolicy(boolean allowVideoOnly, VideoResolution maxResolution,
-                                 VideoResolution minResolution, VideoQuality videoQuality,
-                                 String preferredAudioLanguage) {
-        this(allowVideoOnly, maxResolution, minResolution, videoQuality, false, preferredAudioLanguage);
+    public StreamSelectionPolicy(boolean allowVideoOnly, VideoResolution maxResolution, VideoResolution minResolution, VideoQuality videoQuality, int sdkInt) {
+        this(allowVideoOnly, maxResolution, minResolution, videoQuality, sdkInt, DEFAULT_ALLOWED_FORMATS, false, null);
+    }
+
+    public StreamSelectionPolicy(boolean allowVideoOnly, VideoResolution maxResolution, VideoResolution minResolution, VideoQuality videoQuality, int sdkInt, Set<MediaFormat> allowedFormats) {
+        this(allowVideoOnly, maxResolution, minResolution, videoQuality, sdkInt, allowedFormats, false, null);
+    }
+
+    public StreamSelectionPolicy(boolean allowVideoOnly, VideoResolution maxResolution, VideoResolution minResolution, VideoQuality videoQuality, int sdkInt, Set<MediaFormat> allowedFormats, String preferredAudioLanguage) {
+        this(allowVideoOnly, maxResolution, minResolution, videoQuality, sdkInt, allowedFormats, false, preferredAudioLanguage);
     }
 
     private StreamSelectionPolicy(boolean allowVideoOnly, VideoResolution maxResolution,
                                   VideoResolution minResolution, VideoQuality videoQuality,
+                                  int sdkInt, Set<MediaFormat> allowedFormats,
                                   boolean allowHlsFallback, String preferredAudioLanguage) {
         this.allowVideoOnly = allowVideoOnly;
         this.maxResolution = maxResolution != VideoResolution.RES_UNKNOWN ? maxResolution : null;
         this.minResolution = minResolution != VideoResolution.RES_UNKNOWN ? minResolution : null;
         this.videoQuality = videoQuality;
+        this.sdkInt = sdkInt;
+        this.allowedFormats = allowedFormats.isEmpty() ? EnumSet.noneOf(MediaFormat.class) : EnumSet.copyOf(allowedFormats);
         this.allowHlsFallback = allowHlsFallback;
         this.preferredAudioLanguage = preferredAudioLanguage;
     }
 
     public StreamSelectionPolicy withAllowVideoOnly(boolean newValue) {
         return new StreamSelectionPolicy(newValue, maxResolution, minResolution, videoQuality,
-                allowHlsFallback, preferredAudioLanguage);
+                sdkInt, allowedFormats, allowHlsFallback, preferredAudioLanguage);
     }
 
     /**
@@ -89,7 +110,7 @@ public class StreamSelectionPolicy {
      */
     public StreamSelectionPolicy withHlsFallback(boolean newValue) {
         return new StreamSelectionPolicy(allowVideoOnly, maxResolution, minResolution, videoQuality,
-                newValue, preferredAudioLanguage);
+                sdkInt, allowedFormats, newValue, preferredAudioLanguage);
     }
 
     /**
@@ -101,19 +122,20 @@ public class StreamSelectionPolicy {
      */
     public StreamSelectionPolicy withResolution(VideoResolution res) {
         return new StreamSelectionPolicy(allowVideoOnly, res, res, videoQuality,
-                allowHlsFallback, preferredAudioLanguage);
+                sdkInt, allowedFormats, allowHlsFallback, preferredAudioLanguage);
     }
 
     /**
      * Returns a new policy that prefers the given audio language when an audio stream has to be
-     * picked for a video-only stream.
+     * picked for a video-only stream.  The preferred language wins over the "original" track,
+     * but only among the streams this device can actually decode.
      *
      * @param newPreferredAudioLanguage language code (for example {@code "en"}), or {@code null}
      * @return a new {@code StreamSelectionPolicy}
      */
     public StreamSelectionPolicy withLanguage(String newPreferredAudioLanguage) {
         return new StreamSelectionPolicy(allowVideoOnly, maxResolution, minResolution, videoQuality,
-                allowHlsFallback, newPreferredAudioLanguage);
+                sdkInt, allowedFormats, allowHlsFallback, newPreferredAudioLanguage);
     }
 
     public String getPreferredAudioLanguage() {
@@ -121,6 +143,7 @@ public class StreamSelectionPolicy {
     }
 
     public StreamSelection select(StreamInfo streamInfo) {
+        logStreamInfoDetails(streamInfo);
         VideoStreamWithResolution videoStreamWithResolution = pickVideo(streamInfo);
         if (videoStreamWithResolution != null) {
             if (videoStreamWithResolution.videoStream.isVideoOnly()) {
@@ -156,8 +179,14 @@ public class StreamSelectionPolicy {
             sb.append(", minResolution=").append(minResolution);
         }
         sb.append(", videoQuality=").append(videoQuality);
+        sb.append(", sdkInt=").append(sdkInt);
+        if (!allowedFormats.equals(DEFAULT_ALLOWED_FORMATS)) {
+            sb.append(", formats=").append(allowedFormats);
+        }
         sb.append(", allowHlsFallback=").append(allowHlsFallback);
-        sb.append(", preferredAudioLanguage=").append(preferredAudioLanguage);
+        if (preferredAudioLanguage != null) {
+            sb.append(", preferredAudioLanguage=").append(preferredAudioLanguage);
+        }
         sb.append('}');
         return sb.toString();
     }
@@ -185,8 +214,14 @@ public class StreamSelectionPolicy {
         sb.append("- minResolution: ").append(minResolution != null ? minResolution.name() : "*").append('\n');
         sb.append("- maxResolution: ").append(maxResolution != null ? maxResolution.name() : "*").append('\n');
         sb.append("- videoQuality: ").append(videoQuality).append('\n');
+        sb.append("- sdkInt: ").append(sdkInt).append('\n');
+        if (!allowedFormats.equals(DEFAULT_ALLOWED_FORMATS)) {
+            sb.append("- allowedFormats: ").append(allowedFormats).append('\n');
+        }
         sb.append("- allowHlsFallback: ").append(allowHlsFallback).append('\n');
-        sb.append("- preferredAudioLanguage: ").append(preferredAudioLanguage != null ? preferredAudioLanguage : "*").append('\n');
+        if (preferredAudioLanguage != null) {
+            sb.append("- preferredAudioLanguage: ").append(preferredAudioLanguage).append('\n');
+        }
 
         sb.append("\nMuxed video streams:");
         appendVideoStreams(sb, streamInfo.getVideoStreams(), false);
@@ -203,6 +238,52 @@ public class StreamSelectionPolicy {
         StreamSelection selection = select(streamInfo);
         sb.append("\n\nResult: ").append(selection != null ? "a stream is selectable" : "no suitable stream found");
         return sb.toString();
+    }
+
+    /**
+     * Logs the streams contained in the given {@link StreamInfo} together with the reason each
+     * of them is usable or filtered out by this policy.  Intended for diagnosing why
+     * {@link #select(StreamInfo)} returns {@code null}; does nothing in release builds.
+     */
+    public void logStreamInfoDetails(StreamInfo streamInfo) {
+        if (!BuildConfig.DEBUG) {
+            return;
+        }
+        List<VideoStream> videoStreams = streamInfo.getVideoStreams();
+        List<VideoStream> videoOnlyStreams = streamInfo.getVideoOnlyStreams();
+        List<AudioStream> audioStreams = streamInfo.getAudioStreams();
+        String hlsUrl = streamInfo.getHlsUrl();
+        Logger.d(this, "Policy: %s", this);
+        Logger.d(this, "StreamInfo contains: %d muxed video stream(s), %d video-only stream(s), %d audio stream(s), HLS: %s",
+                sizeOf(videoStreams), sizeOf(videoOnlyStreams), sizeOf(audioStreams),
+                hlsUrl != null && !hlsUrl.isEmpty() ? "present" : "none");
+        logVideoStreams("Muxed video", videoStreams, false);
+        logVideoStreams("Video-only", videoOnlyStreams, true);
+        if (audioStreams == null || audioStreams.isEmpty()) {
+            Logger.d(this, "Audio streams: (none)");
+        } else {
+            for (AudioStream audioStream : audioStreams) {
+                String reason = getAudioRejectionReason(audioStream, audioStreams);
+                Logger.d(this, "Audio stream %s %s", describeAudioStream(audioStream),
+                        reason == null ? "[usable]" : "[filtered: " + reason + "]");
+            }
+        }
+    }
+
+    private void logVideoStreams(String what, List<VideoStream> streams, boolean videoOnly) {
+        if (streams == null || streams.isEmpty()) {
+            Logger.d(this, "%s streams: (none)", what);
+            return;
+        }
+        for (VideoStream stream : streams) {
+            String reason = getVideoRejectionReason(stream, videoOnly);
+            Logger.d(this, "%s stream %s %s", what, describeVideoStream(stream),
+                    reason == null ? "[usable]" : "[filtered: " + reason + "]");
+        }
+    }
+
+    private static int sizeOf(List<?> list) {
+        return list != null ? list.size() : 0;
     }
 
     private void appendVideoStreams(StringBuilder sb, List<VideoStream> streams, boolean videoOnly) {
@@ -240,7 +321,11 @@ public class StreamSelectionPolicy {
             return "not a downloadable/playable URL";
         }
         if (!isAllowedVideoFormat(stream.getFormat())) {
-            return "unsupported format (" + stream.getFormat() + ")";
+            return "format " + stream.getFormat() + " is not allowed";
+        }
+        int codecMinSdk = videoCodecMinSdk(stream.getCodec());
+        if (sdkInt < codecMinSdk) {
+            return "codec " + stream.getCodec() + " requires API " + codecMinSdk + " (device is API " + sdkInt + ")";
         }
         VideoResolution resolution = VideoResolution.resolutionToVideoResolution(stream.getResolution());
         if (minResolution != null && minResolution.isBetterQualityThan(resolution)) {
@@ -287,6 +372,13 @@ public class StreamSelectionPolicy {
         if (!audioStream.isUrl()) {
             return "not a downloadable/playable URL";
         }
+        if (!isAllowedAudioFormat(audioStream.getFormat())) {
+            return "format " + audioStream.getFormat() + " is not allowed";
+        }
+        int codecMinSdk = audioCodecMinSdk(audioStream.getCodec());
+        if (sdkInt < codecMinSdk) {
+            return "codec " + audioStream.getCodec() + " requires API " + codecMinSdk + " (device is API " + sdkInt + ")";
+        }
         if (preferredAudioLanguage != null) {
             AudioStream preferred = findAudioByLanguage(audioStreams, preferredAudioLanguage);
             if (preferred != null && preferred != audioStream) {
@@ -313,7 +405,7 @@ public class StreamSelectionPolicy {
         }
         AudioStream best = null;
         for (AudioStream audioStream : audioStreams) {
-            if (audioStream != null && audioStream.isUrl() && isOriginalAudio(audioStream) && isBetter(best, audioStream)) {
+            if (audioStream != null && audioStream.isUrl() && isAllowedAudioFormat(audioStream.getFormat()) && isOriginalAudio(audioStream) && isAudioCodecSupported(audioStream) && isBetter(best, audioStream)) {
                 best = audioStream;
             }
         }
@@ -344,11 +436,16 @@ public class StreamSelectionPolicy {
 
         AudioStream best = null;
         for (AudioStream audioStream : audioStreams) {
-            if (audioStream != null && audioStream.isUrl() && isOriginalAudio(audioStream) && isBetter(best, audioStream)) {
+            if (audioStream != null && audioStream.isUrl() && isAllowedAudioFormat(audioStream.getFormat()) && isOriginalAudio(audioStream) && isAudioCodecSupported(audioStream) && isBetter(best, audioStream)) {
                 if (BuildConfig.DEBUG) {
                     Logger.d(this, "better %s -> %s", toHumanReadable(best), toHumanReadable(audioStream));
                 }
                 best = audioStream;
+            } else if (BuildConfig.DEBUG) {
+                String reason = getAudioRejectionReason(audioStream, audioStreams);
+                if (reason != null) {
+                    Logger.d(this, "rejected audio %s: %s", toHumanReadable(audioStream), reason);
+                }
             }
         }
         if (BuildConfig.DEBUG) {
@@ -357,10 +454,18 @@ public class StreamSelectionPolicy {
         return best;
     }
 
+    /**
+     * Finds the best stream matching the given language code.  Only streams this device can
+     * decode are considered, so a preferred language never selects an unsupported codec or
+     * a disabled format.
+     */
     private AudioStream findAudioByLanguage(List<AudioStream> audioStreams, String languageCode) {
         AudioStream bestMatch = null;
         for (AudioStream audioStream : audioStreams) {
             if (audioStream == null || !audioStream.isUrl() || audioStream.getAudioLocale() == null) {
+                continue;
+            }
+            if (!isAllowedAudioFormat(audioStream.getFormat()) || !isAudioCodecSupported(audioStream)) {
                 continue;
             }
             String lang = audioStream.getAudioLocale().getLanguage();
@@ -412,6 +517,10 @@ public class StreamSelectionPolicy {
             for (VideoStream vs : streams) {
                 Logger.d(this, "found %s", VideoStreamWithResolution.toHumanReadable(vs));
             }
+            if (streams.isEmpty()) {
+                Logger.d(this, "No candidate video streams (allowVideoOnly=%s, muxed=%d, videoOnly=%d)",
+                        allowVideoOnly, sizeOf(streamInfo.getVideoStreams()), sizeOf(streamInfo.getVideoOnlyStreams()));
+            }
         }
         return pick(streams);
     }
@@ -453,14 +562,14 @@ public class StreamSelectionPolicy {
     }
 
     private boolean isUsable(VideoStream stream) {
-        return stream.isUrl() && isAllowedVideoFormat(stream.getFormat());
+        return stream.isUrl() && isAllowedVideoFormat(stream.getFormat()) && isVideoCodecSupported(stream);
     }
 
     private VideoStreamWithResolution pick(Collection<VideoStream> streams) {
         VideoStreamWithResolution best = null;
         for (VideoStream stream : streams) {
             VideoStreamWithResolution videoStream = new VideoStreamWithResolution(stream);
-            if (isAllowed(videoStream.resolution) && isAllowedVideoFormat(videoStream.videoStream.getFormat()) && stream.isUrl()) {
+            if (isAllowed(videoStream.resolution) && isAllowedVideoFormat(videoStream.videoStream.getFormat()) && stream.isUrl() && isVideoCodecSupported(stream)) {
                 switch (videoQuality) {
                     case BEST_QUALITY:
                         if (videoStream.isBetterQualityThan(best)) {
@@ -479,6 +588,8 @@ public class StreamSelectionPolicy {
                         }
                         break;
                 }
+            } else if (BuildConfig.DEBUG) {
+                Logger.d(this, "rejected %s: %s", VideoStreamWithResolution.toHumanReadable(videoStream), getVideoRejectionReason(stream, false));
             }
         }
         if (BuildConfig.DEBUG) {
@@ -500,7 +611,63 @@ public class StreamSelectionPolicy {
     }
 
     private boolean isAllowedVideoFormat(MediaFormat format) {
-        return VIDEO_FORMAT_QUALITY.contains(format);
+        return allowedFormats.contains(format);
+    }
+
+    private boolean isAllowedAudioFormat(MediaFormat format) {
+        return allowedFormats.contains(format);
+    }
+
+    // Minimum API levels for platform decoders; the app bundles no software codec extensions.
+    private static final int MIN_SDK_VP9 = 21;   // Android 5.0
+    private static final int MIN_SDK_OPUS = 21;  // Android 5.0
+    private static final int MIN_SDK_AV1 = 29;   // Android 10
+    private static final int MIN_SDK_HE_AAC = 16;   // Android 4.1 (mp4a.40.5 / mp4a.40.29)
+    private static final int MIN_SDK_XHE_AAC = 28;  // Android 9 (mp4a.40.42, USAC)
+
+    /**
+     * Returns the minimum API level needed to decode the given video codec, or 0 if the codec
+     * is supported on every API level (or unknown, in which case the stream is kept).
+     */
+    private static int videoCodecMinSdk(String codec) {
+        if (codec == null) {
+            return 0;
+        }
+        if (codec.startsWith("av01")) {
+            return MIN_SDK_AV1;
+        }
+        if (codec.startsWith("vp9") || codec.startsWith("vp09")) {
+            return MIN_SDK_VP9;
+        }
+        return 0;
+    }
+
+    /**
+     * Returns the minimum API level needed to decode the given audio codec, or 0 if the codec
+     * is supported on every API level (or unknown, in which case the stream is kept).
+     */
+    private static int audioCodecMinSdk(String codec) {
+        if (codec == null) {
+            return 0;
+        }
+        if (codec.startsWith("opus")) {
+            return MIN_SDK_OPUS;
+        }
+        if (codec.startsWith("mp4a.40.42")) {
+            return MIN_SDK_XHE_AAC;
+        }
+        if (codec.startsWith("mp4a.40.29") || codec.startsWith("mp4a.40.5")) {
+            return MIN_SDK_HE_AAC;
+        }
+        return 0;
+    }
+
+    private boolean isVideoCodecSupported(VideoStream stream) {
+        return sdkInt >= videoCodecMinSdk(stream.getCodec());
+    }
+
+    private boolean isAudioCodecSupported(AudioStream stream) {
+        return sdkInt >= audioCodecMinSdk(stream.getCodec());
     }
 
     private static class VideoStreamWithResolution {

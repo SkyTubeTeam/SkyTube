@@ -588,9 +588,18 @@
     <string name="pref_key_video_quality_metered_summary">Optimize for: %s</string>
     <string name="pref_key_video_quality_for_downloads_title">Video Quality Selection for Downloads</string>
     <string name="pref_key_video_quality_for_downloads_summary">Optimize for: %s</string>
-    <string name="pref_key_use_newer_formats" translatable="false">pref_key_use_newer_formats</string>
-    <string name="pref_key_use_newer_formats_title">Try newer Video formats</string>
-    <string name="pref_key_use_newer_formats_summary">Sound and video may suffer on old Android versions without support.</string>
+    <string name="pref_key_allow_webm" translatable="false">pref_key_allow_webm</string>
+    <string name="pref_key_allow_webm_title">Allow WebM video</string>
+    <string name="pref_key_allow_webm_summary">VP8/VP9 in WebM container; needs Android 5.0+ to decode</string>
+    <string name="pref_key_allow_mpeg4" translatable="false">pref_key_allow_mpeg4</string>
+    <string name="pref_key_allow_mpeg4_title">Allow MPEG-4 video</string>
+    <string name="pref_key_allow_mpeg4_summary">H.264/AV1 in MP4/3GP container</string>
+    <string name="pref_key_allow_m4a" translatable="false">pref_key_allow_m4a</string>
+    <string name="pref_key_allow_m4a_title">Allow M4A audio</string>
+    <string name="pref_key_allow_m4a_summary">AAC in M4A container</string>
+    <string name="pref_key_allow_opus" translatable="false">pref_key_allow_opus</string>
+    <string name="pref_key_allow_opus_title">Allow Opus audio</string>
+    <string name="pref_key_allow_opus_summary">Opus in WebM container; needs Android 5.0+ to decode</string>
     <string name="pref_key_playback_speed" translatable="false">pref_key_playback_speed</string>
     <string name="pref_title_playback_speed">Default playback speed</string>
     <string name="pref_summary_playback_speed">Default playback speed:  %s</string>
