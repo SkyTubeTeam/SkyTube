@@ -1,3 +1,15 @@
+v3.009 - 2027-01-02
+ - Add new trending categories (podcasts, gaming, music, movie trailers) with a country and category filter
+ - Add keyword-based blocking to the video blocker
+ - Improve video/audio stream selection with per-format preferences (WebM, MP4, M4A, Opus)
+ - Switch to a custom fork of the Media3 player library
+ - Show a more detailed error dialog when video playback fails
+ - Fix a crash in the download service on older Android versions
+ - Remove an unnecessary dialog library and use a darker preference style
+ - Upgrade libraries
+ - Translators:
+                * Besnik Bleta, Daniel Nylander, Grzegorz J, hamburger2048, Priit Jõerüüt, vityatii, Zsombor, Любомир Василев
+
 v3.008 - 2026-12-30
  - Show detailed error dialogs with diagnostics when a download fails
  - Update NewPipeExtractor and disable xtags parsing on Android versions below API 26 to fix a native crash
