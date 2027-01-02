@@ -70,7 +70,7 @@ public class NewPipeUtils {
      *
      * @param context   used to resolve the localized message
      * @param throwable the failure raised while extracting the stream
-     * @return a user-facing explanation, or {@code null} when the failure has no message
+     * @return a user-facing explanation, or {@code null} only when {@code throwable} itself is null
      */
     @Nullable
     public static String getUserFriendlyErrorMessage(@NonNull Context context,
@@ -90,6 +90,6 @@ public class NewPipeUtils {
             }
             return context.getString(R.string.error_video_login_required);
         }
-        return message;
+        return message != null && !message.isEmpty() ? message : throwable.getClass().getSimpleName();
     }
 }
