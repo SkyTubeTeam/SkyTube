@@ -26,6 +26,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.net.ConnectivityManager;
 import android.net.wifi.WifiManager;
+import android.os.Build;
 import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.IBinder;
@@ -363,14 +364,26 @@ public class DownloadService extends Service implements Handler.Callback {
             currentHandler.post(() -> {
                 shutdownEngine(currentHandler);
                 if (thread != null) {
-                    thread.quitSafely();
+                    quitEngineThread(thread);
                 }
             });
         } else if (thread != null) {
-            thread.quitSafely();
+            quitEngineThread(thread);
         }
 
         super.onDestroy();
+    }
+
+    /**
+     * Stops the engine thread.  {@link HandlerThread#quitSafely()} requires API 18+, so older
+     * versions fall back to {@link HandlerThread#quit()}.
+     */
+    private static void quitEngineThread(@NonNull HandlerThread thread) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2) {
+            thread.quitSafely();
+        } else {
+            thread.quit();
+        }
     }
 
     /**
